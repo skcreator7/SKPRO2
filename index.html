@@ -455,6 +455,11 @@
         .disclaimer-box { background: #0a0000; padding: 15px; margin: 0; text-align: center; border-top: 1px solid rgba(255,0,0,0.3); border-bottom: 1px solid rgba(255,0,0,0.3); }
         .native-ad-wrapper, .below-tutorial-ad { margin: 0; text-align: center; display: flex; justify-content: center; align-items: center; background: #000000; padding: 20px; border-top: 1px solid rgba(0,204,255,0.15); }
 
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
         @media (max-width: 768px) {
             .bottom-popup-modal { padding: 6px 8px; }
             .popup-buttons { gap: 4px; }
@@ -739,17 +744,28 @@
         ];
         const TMDB_BASE = 'https://api.themoviedb.org/3';
         const TMDB_IMG = 'https://image.tmdb.org/t/p/w500';
+        const TMDB_IMG_ORIG = 'https://image.tmdb.org/t/p/original';
 
-        // 24-hour cache
-        const CACHE_KEY = 'sk4film_home_cache_v1';
-        const CACHE_TTL = 24 * 60 * 60 * 1000; // 24h
+        // Inline SVG placeholder (never blank, no network)
+        const SVG_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">' +
+            '<rect width="300" height="450" fill="#0a0a0a"/>' +
+            '<rect x="1" y="1" width="298" height="448" fill="none" stroke="#00ccff" stroke-opacity="0.25"/>' +
+            '<text x="150" y="210" font-family="Arial" font-size="20" fill="#00ccff" text-anchor="middle" opacity="0.85">SK4FiLM</text>' +
+            '<text x="150" y="242" font-family="Arial" font-size="12" fill="#888" text-anchor="middle">Poster N/A</text>' +
+            '</svg>'
+        );
+
+        // 24-hour cache (v3 - clears old broken caches)
+        const CACHE_KEY = 'sk4film_home_cache_v3';
+        const CACHE_TTL = 24 * 60 * 60 * 1000;
 
         let allMovies = [];
         let currentPage = 1;
         let totalPages = 1;
         let tmdbKeyIndex = 0;
 
-        // ========== CATEGORY BUTTONS (original) ==========
+        // ========== CATEGORY BUTTONS ==========
         document.querySelectorAll('.cat-btn').forEach(btn => {
             btn.addEventListener('click', function(e) {
                 e.stopPropagation();
@@ -789,19 +805,43 @@
             throw lastErr || new Error('All TMDB keys failed');
         }
 
-        // Search TMDB for a title -> returns best match object or null
-        async function tmdbFind(title) {
-            try {
-                const data = await tmdbFetch('/search/multi', 'query=' + encodeURIComponent(title) + '&include_adult=false&language=en-US&page=1');
-                const results = (data && data.results) || [];
-                const pick = results.find(r => r.media_type === 'movie') || results.find(r => r.media_type === 'tv') || results[0];
-                return pick || null;
-            } catch (e) { return null; }
+        // Clean title for better TMDB match
+        function cleanTitle(t) {
+            if (!t) return '';
+            return t
+                .replace(/\(.*?\)/g, ' ')
+                .replace(/\[.*?\]/g, ' ')
+                .replace(/\b(480p|720p|1080p|2160p|4K|HDTC|WEB-DL|WEBRip|BluRay|HEVC|x265|Hindi|Dubbed|Dual Audio|Full Movie|ORG)\b/gi, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
-        // Map TMDB result -> our movie shape
+        // Search TMDB: movie first, then tv (more reliable than multi)
+        async function tmdbFind(title) {
+            const q = cleanTitle(title) || title;
+            // Step 1: movie search
+            try {
+                const d1 = await tmdbFetch('/search/movie', 'query=' + encodeURIComponent(q) + '&include_adult=false&language=en-US&page=1');
+                const r1 = (d1 && d1.results) || [];
+                if (r1.length) return r1[0];
+            } catch (e) {}
+            // Step 2: tv search
+            try {
+                const d2 = await tmdbFetch('/search/tv', 'query=' + encodeURIComponent(q) + '&include_adult=false&language=en-US&page=1');
+                const r2 = (d2 && d2.results) || [];
+                if (r2.length) return r2[0];
+            } catch (e) {}
+            return null;
+        }
+
+        // Map TMDB result -> our movie shape (multi-level poster fallback)
         function mapTmdb(t, originalTitle) {
-            const poster = t.poster_path ? TMDB_IMG + t.poster_path : (t.backdrop_path ? TMDB_IMG + t.backdrop_path : FALLBACK_IMAGE);
+            let poster = '';
+            if (t.poster_path) poster = TMDB_IMG + t.poster_path;
+            else if (t.backdrop_path) poster = TMDB_IMG + t.backdrop_path;
+            else if (t.profile_path) poster = TMDB_IMG + t.profile_path;
+            else poster = FALLBACK_IMAGE;
+
             const date = t.release_date || t.first_air_date || '';
             const year = date ? date.slice(0, 4) : '';
             return {
@@ -815,11 +855,11 @@
                 poster_url: poster,
                 is_new: false,
                 _tmdb_id: t.id,
-                _media_type: t.media_type || 'movie'
+                _media_type: t.media_type || (t.first_air_date ? 'tv' : 'movie')
             };
         }
 
-        // ========== FORMATTERS (original) ==========
+        // ========== FORMATTERS ==========
         function formatMovieTitle(movie) {
             const title = movie.title || 'Unknown';
             const year = movie.year || '';
@@ -856,6 +896,18 @@
             document.getElementById('homeMoviesContainer').innerHTML = html;
         }
 
+        // ========== SAFE IMAGE ERROR HANDLER ==========
+        function handlePosterError(img, title) {
+            if (img.dataset.fallbackTried !== '1') {
+                img.dataset.fallbackTried = '1';
+                img.src = FALLBACK_IMAGE;
+                return;
+            }
+            img.onerror = null;
+            img.src = SVG_PLACEHOLDER;
+            console.warn('Poster failed for:', title);
+        }
+
         // ========== RENDER PAGE ==========
         function renderPage(page) {
             const container = document.getElementById('homeMoviesContainer');
@@ -874,24 +926,39 @@
                 card.className = 'movie-card';
                 let badges = m.is_new ? '<div class="new-badge">NEW</div>' : '';
                 let posterUrl = m.thumbnail_url || m.poster_url || FALLBACK_IMAGE;
-                if (!posterUrl.startsWith('http')) posterUrl = FALLBACK_IMAGE;
-                card.innerHTML = `
-                    <div class="click-overlay" onclick="handleMovieClick('${escapeJS(title)}')"></div>
-                    <div class="poster-wrapper">
-                        <img class="hq-poster" alt="${escapeHTML(title)} Hindi Dubbed Movie Download" loading="lazy" src="${posterUrl}" onerror="this.src='${FALLBACK_IMAGE}'">
-                        ${badges}
-                    </div>
-                    <div class="movie-info">
-                        <div class="movie-title">${formatMovieTitle(m)}</div>
-                        <div style="font-size:0.5rem;color:#888;">${escapeHTML(formatDate(m))}</div>
-                    </div>`;
+                if (!posterUrl || !posterUrl.startsWith('http')) posterUrl = FALLBACK_IMAGE;
+
+                const img = document.createElement('img');
+                img.className = 'hq-poster';
+                img.alt = title + ' Hindi Dubbed Movie Download';
+                img.loading = 'lazy';
+                img.src = posterUrl;
+                img.onerror = function() { handlePosterError(this, title); };
+
+                const overlay = document.createElement('div');
+                overlay.className = 'click-overlay';
+                overlay.onclick = function() { handleMovieClick(title); };
+
+                const posterWrap = document.createElement('div');
+                posterWrap.className = 'poster-wrapper';
+                posterWrap.appendChild(img);
+                if (badges) posterWrap.insertAdjacentHTML('beforeend', badges);
+
+                const info = document.createElement('div');
+                info.className = 'movie-info';
+                info.innerHTML = `<div class="movie-title">${formatMovieTitle(m)}</div>
+                    <div style="font-size:0.5rem;color:#888;">${escapeHTML(formatDate(m))}</div>`;
+
+                card.appendChild(overlay);
+                card.appendChild(posterWrap);
+                card.appendChild(info);
                 frag.appendChild(card);
             });
             container.appendChild(frag);
             updatePagination();
         }
 
-        // ========== PAGINATION (original) ==========
+        // ========== PAGINATION ==========
         function updatePagination() {
             const wrapper = document.getElementById('paginationWrapper');
             wrapper.innerHTML = '';
@@ -973,11 +1040,14 @@
                     let tmdb = null;
                     try { tmdb = await tmdbFind(t.title); } catch (e) { tmdb = null; }
                     if (tmdb) enriched[i] = mapTmdb(tmdb, t.title);
-                    else enriched[i] = {
-                        title: t.title, year: 'N/A', language: 'N/A', source: 'WEB-DL',
-                        is_dual_audio: false, release_date: 'N/A',
-                        thumbnail_url: FALLBACK_IMAGE, poster_url: FALLBACK_IMAGE, is_new: false
-                    };
+                    else {
+                        console.warn('TMDB no match:', t.title);
+                        enriched[i] = {
+                            title: t.title, year: 'N/A', language: 'N/A', source: 'WEB-DL',
+                            is_dual_audio: false, release_date: 'N/A',
+                            thumbnail_url: FALLBACK_IMAGE, poster_url: FALLBACK_IMAGE, is_new: false
+                        };
+                    }
                 }
             }
             await Promise.all(Array.from({ length: CONCURRENCY }, worker));
@@ -985,7 +1055,7 @@
             allMovies = enriched.filter(Boolean);
             totalPages = Math.ceil(allMovies.length / PER_PAGE);
             currentPage = 1;
-            writeCache(allMovies); // save 24h
+            writeCache(allMovies);
             renderPage(1);
         }
 
@@ -1004,7 +1074,7 @@
             setTimeout(loadMovies, 500);
         }
 
-        // ========== SEARCH & MENU (original) ==========
+        // ========== SEARCH & MENU ==========
         function toggleSearch() {
             const sc = document.getElementById('searchContainer');
             const md = document.getElementById('menuDropdown');
@@ -1042,7 +1112,7 @@
             else { navigator.clipboard.writeText(text + ' ' + url).then(() => alert('✅ Link copied!')); }
         }
 
-        // ========== CLOSE PANELS (original) ==========
+        // ========== CLOSE PANELS ==========
         document.addEventListener('click', function(e) {
             const sc = document.getElementById('searchContainer');
             const sb = document.getElementById('searchIconBtn');
