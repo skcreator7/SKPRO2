@@ -455,6 +455,11 @@
         .disclaimer-box { background: #0a0000; padding: 15px; margin: 0; text-align: center; border-top: 1px solid rgba(255,0,0,0.3); border-bottom: 1px solid rgba(255,0,0,0.3); }
         .native-ad-wrapper, .below-tutorial-ad { margin: 0; text-align: center; display: flex; justify-content: center; align-items: center; background: #000000; padding: 20px; border-top: 1px solid rgba(0,204,255,0.15); }
 
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
         @media (max-width: 768px) {
             .bottom-popup-modal { padding: 6px 8px; }
             .popup-buttons { gap: 4px; }
@@ -535,9 +540,6 @@
         <!-- ========== adcash Banner Ad ========== -->
         <div class="top-ad-container">
             <div id="adm-container-689"></div><script async src="https://res.oa.opera.com/x/oa.js"></script> <ins class="adsbyopera" style="display: inline-block;" data-adx-slot="s16059703140800"></ins> <script> (adsbyopera = window.adsbyopera || []).push({}); </script>
-            </div>
-</div>
-
         </div>
 
         <div class="section-box">
@@ -583,8 +585,7 @@
 
         <div class="native-ad-wrapper"><script async="async" data-cfasync="false" src="https://marksdespitelinear.com/8e6b2cb779703d534d3f31653550d640/invoke.js"></script>
 <div id="container-8e6b2cb779703d534d3f31653550d640"></div>
-
-</div></div>
+</div>
 
         <div class="section-box">
             <h2 style="color:var(--accent);text-align:center;"><i class="fas fa-play-circle me-2"></i>Tutorial Videos</h2>
@@ -730,6 +731,20 @@
         const AD_LINK = 'https://marksdespitelinear.com/pz4bcvup6?key=125e9e8790baed0c56479946bbd5e475';
         const PER_PAGE = 24;
 
+        // Inline SVG placeholder (never blank, no network)
+        const SVG_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">' +
+            '<rect width="300" height="450" fill="#0a0a0a"/>' +
+            '<rect x="1" y="1" width="298" height="448" fill="none" stroke="#00ccff" stroke-opacity="0.25"/>' +
+            '<text x="150" y="210" font-family="Arial" font-size="20" fill="#00ccff" text-anchor="middle" opacity="0.85">SK4FiLM</text>' +
+            '<text x="150" y="242" font-family="Arial" font-size="12" fill="#888" text-anchor="middle">Poster N/A</text>' +
+            '</svg>'
+        );
+
+        // 24-hour cache (v4)
+        const CACHE_KEY = 'sk4film_home_cache_v4';
+        const CACHE_TTL = 24 * 60 * 60 * 1000;
+
         let allMovies = [];
         let currentPage = 1;
         let totalPages = 1;
@@ -742,14 +757,28 @@
             });
         });
 
-        // ========== FORMAT MOVIE TITLE ==========
+        // ========== CACHE HELPERS ==========
+        function readCache() {
+            try {
+                const raw = localStorage.getItem(CACHE_KEY);
+                if (!raw) return null;
+                const obj = JSON.parse(raw);
+                if (!obj || !obj.ts || !Array.isArray(obj.movies)) return null;
+                if (Date.now() - obj.ts > CACHE_TTL) { localStorage.removeItem(CACHE_KEY); return null; }
+                return obj.movies;
+            } catch (e) { return null; }
+        }
+        function writeCache(movies) {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), movies })); } catch (e) {}
+        }
+
+        // ========== FORMATTERS ==========
         function formatMovieTitle(movie) {
             const title = movie.title || 'Unknown';
             const year = movie.year || '';
             const language = movie.language || '';
             const isDualAudio = movie.is_dual_audio || false;
             const sourceType = movie.source || movie.quality || '';
-            
             let ft = title;
             if (year && year !== 'N/A') ft += ' <span style="color:#ffaa00;">(' + year + ')</span>';
             if (language && language !== 'N/A') ft += ' <span style="color:#ff6b6b;">' + language + '</span>';
@@ -761,21 +790,17 @@
                 else if (sd.includes('BLURAY')) sd = 'BluRay';
                 ft += ' <span style="color:#2ecc71;">' + sd + '</span>';
             }
-            if (isDualAudio || language === 'Dual Audio') {
-                ft += ' <span style="color:#e74c3c;">MULTi</span>';
-            }
+            if (isDualAudio || language === 'Dual Audio') ft += ' <span style="color:#e74c3c;">MULTi</span>';
             ft += ' <span style="color:#00ccff;">Full Movie</span>';
             return ft;
         }
-
-        // ========== FORMAT DATE ==========
         function formatDate(movie) {
             if (movie.release_date && movie.release_date !== 'N/A') return movie.release_date;
             if (movie.year && movie.year !== 'N/A') return movie.year;
             return 'Coming Soon';
         }
 
-        // ========== SKELETON GRID ==========
+        // ========== SKELETON ==========
         function showSkeleton() {
             let html = '';
             for (let i = 0; i < PER_PAGE; i++) {
@@ -784,45 +809,63 @@
             document.getElementById('homeMoviesContainer').innerHTML = html;
         }
 
+        // ========== SAFE IMAGE ERROR HANDLER ==========
+        function handlePosterError(img, title) {
+            if (img.dataset.fallbackTried !== '1') {
+                img.dataset.fallbackTried = '1';
+                img.src = FALLBACK_IMAGE;
+                return;
+            }
+            img.onerror = null;
+            img.src = SVG_PLACEHOLDER;
+            console.warn('Poster failed for:', title);
+        }
+
         // ========== RENDER PAGE ==========
         function renderPage(page) {
             const container = document.getElementById('homeMoviesContainer');
             container.innerHTML = '';
-            
             const start = (page - 1) * PER_PAGE;
             const end = Math.min(start + PER_PAGE, allMovies.length);
             const movies = allMovies.slice(start, end);
-            
             if (!movies.length) {
                 container.innerHTML = '<div style="text-align:center;padding:40px;grid-column:1/-1;"><p>No movies found.</p></div>';
-                updatePagination();
-                return;
+                updatePagination(); return;
             }
-            
             const frag = document.createDocumentFragment();
             movies.forEach(m => {
                 const title = m.title || 'Unknown';
-                const isNew = m.is_new || false;
                 const card = document.createElement('div');
                 card.className = 'movie-card';
-                
-                let badges = '';
-                if (isNew) badges += '<div class="new-badge">NEW</div>';
-                
+                let badges = m.is_new ? '<div class="new-badge">NEW</div>' : '';
                 let posterUrl = m.thumbnail_url || m.poster_url || FALLBACK_IMAGE;
-                if (!posterUrl.startsWith('http')) posterUrl = FALLBACK_IMAGE;
-                
-                card.innerHTML = `
-                    <div class="click-overlay" onclick="handleMovieClick('${escapeJS(title)}')"></div>
-                    <div class="poster-wrapper">
-                        <img class="hq-poster" alt="${escapeHTML(title)} Hindi Dubbed Movie Download" loading="lazy" src="${posterUrl}" onerror="this.src='${FALLBACK_IMAGE}'">
-                        ${badges}
-                    </div>
-                    <div class="movie-info">
-                        <div class="movie-title">${formatMovieTitle(m)}</div>
-                        <div style="font-size:0.5rem;color:#888;">${escapeHTML(formatDate(m))}</div>
-                    </div>
-                `;
+                if (!posterUrl || !posterUrl.startsWith('http')) posterUrl = FALLBACK_IMAGE;
+
+                const img = document.createElement('img');
+                img.className = 'hq-poster';
+                img.alt = title + ' Hindi Dubbed Movie Download';
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.src = posterUrl;
+                img.onerror = function() { handlePosterError(this, title); };
+
+                const overlay = document.createElement('div');
+                overlay.className = 'click-overlay';
+                overlay.onclick = function() { handleMovieClick(title); };
+
+                const posterWrap = document.createElement('div');
+                posterWrap.className = 'poster-wrapper';
+                posterWrap.appendChild(img);
+                if (badges) posterWrap.insertAdjacentHTML('beforeend', badges);
+
+                const info = document.createElement('div');
+                info.className = 'movie-info';
+                info.innerHTML = `<div class="movie-title">${formatMovieTitle(m)}</div>
+                    <div style="font-size:0.5rem;color:#888;">${escapeHTML(formatDate(m))}</div>`;
+
+                card.appendChild(overlay);
+                card.appendChild(posterWrap);
+                card.appendChild(info);
                 frag.appendChild(card);
             });
             container.appendChild(frag);
@@ -834,15 +877,11 @@
             const wrapper = document.getElementById('paginationWrapper');
             wrapper.innerHTML = '';
             if (totalPages <= 1) return;
-            
-            // Prev button
             const prev = document.createElement('button');
             prev.className = 'page-btn'; prev.innerHTML = '« Prev';
             prev.disabled = currentPage === 1;
             prev.onclick = () => { if (currentPage > 1) goToPage(currentPage - 1); };
             wrapper.appendChild(prev);
-            
-            // Page numbers
             for (let i = 1; i <= totalPages; i++) {
                 if (totalPages > 10 && i > 3 && i < totalPages - 2 && i !== currentPage && i !== currentPage - 1 && i !== currentPage + 1) {
                     if (i === 4) { const dots = document.createElement('span'); dots.textContent = '...'; dots.style.cssText = 'color:#888;padding:6px;'; wrapper.appendChild(dots); }
@@ -854,16 +893,12 @@
                 btn.onclick = () => goToPage(i);
                 wrapper.appendChild(btn);
             }
-            
-            // Next button
             const next = document.createElement('button');
             next.className = 'page-btn'; next.innerHTML = 'Next »';
             next.disabled = currentPage === totalPages;
             next.onclick = () => { if (currentPage < totalPages) goToPage(currentPage + 1); };
             wrapper.appendChild(next);
         }
-
-        // ========== GO TO PAGE (WITH INTERSTITIAL) ==========
         function goToPage(pageNumber) {
             if (pageNumber !== currentPage) {
                 setTimeout(() => {
@@ -874,37 +909,41 @@
             }
         }
 
-        // ========== LOAD MOVIES ==========
+        // ========== LOAD MOVIES (FAST) ==========
         async function loadMovies() {
-            console.log('Fetching movies from:', BACKEND_URL + '/api/movies');
+            // 1) Cache first — instant render
+            const cached = readCache();
+            if (cached && cached.length) {
+                allMovies = cached;
+                totalPages = Math.ceil(allMovies.length / PER_PAGE);
+                currentPage = 1;
+                renderPage(1);
+                console.log('✅ Rendered from cache:', allMovies.length, 'movies');
+                return;
+            }
+
+            // 2) Fetch from backend (parallel poster fetch on backend)
             try {
-                const response = await fetch(BACKEND_URL + '/api/movies');
-                console.log('Response status:', response.status);
-                
-                if (!response.ok) throw new Error('HTTP ' + response.status);
-                
-                const data = await response.json();
-                console.log('Data received:', data);
-                
-                if (data && Array.isArray(data.movies) && data.movies.length > 0) {
-                    allMovies = data.movies;
+                const res = await fetch(BACKEND_URL + '/api/movies');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+
+                let movies = [];
+                if (data && Array.isArray(data.movies)) movies = data.movies;
+                else if (Array.isArray(data)) movies = data;
+
+                if (movies.length > 0) {
+                    allMovies = movies;
                     totalPages = Math.ceil(allMovies.length / PER_PAGE);
                     currentPage = 1;
-                    console.log('Loaded', allMovies.length, 'movies,', totalPages, 'pages');
+                    writeCache(allMovies);
                     renderPage(1);
-                } else if (Array.isArray(data) && data.length > 0) {
-                    // API might return array directly
-                    allMovies = data;
-                    totalPages = Math.ceil(allMovies.length / PER_PAGE);
-                    currentPage = 1;
-                    console.log('Loaded', allMovies.length, 'movies (direct array)');
-                    renderPage(1);
+                    console.log('✅ Loaded', allMovies.length, 'movies from API');
                 } else {
-                    console.warn('No movies in response');
                     showError();
                 }
-            } catch (error) {
-                console.error('Fetch error:', error);
+            } catch (e) {
+                console.error('Fetch error:', e);
                 showError();
             }
         }
@@ -918,13 +957,13 @@
                     <button onclick="retryLoad()" style="background:#28a745;color:#fff;border:none;padding:10px 25px;border-radius:5px;cursor:pointer;font-size:1rem;">🔄 Retry</button>
                 </div>`;
         }
-
         function retryLoad() {
+            localStorage.removeItem(CACHE_KEY);
             showSkeleton();
             setTimeout(loadMovies, 500);
         }
 
-        // ========== SEARCH & MENU TOGGLE ==========
+        // ========== SEARCH & MENU ==========
         function toggleSearch() {
             const sc = document.getElementById('searchContainer');
             const md = document.getElementById('menuDropdown');
@@ -932,7 +971,6 @@
             if (md && md.classList.contains('active')) { md.classList.remove('active'); document.getElementById('menuToggleBtn')?.classList.remove('active'); }
             if (sc) { sc.classList.toggle('active'); document.body.classList.toggle('search-active', sc.classList.contains('active')); if (sb) sb.classList.toggle('active', sc.classList.contains('active')); if (sc.classList.contains('active')) setTimeout(() => document.getElementById('inlineSearchInput')?.focus(), 100); }
         }
-
         function toggleMenu() {
             const md = document.getElementById('menuDropdown');
             const sc = document.getElementById('searchContainer');
@@ -940,13 +978,11 @@
             if (sc && sc.classList.contains('active')) { sc.classList.remove('active'); document.body.classList.remove('search-active'); if (sb) sb.classList.remove('active'); }
             if (md) { md.classList.toggle('active'); document.getElementById('menuToggleBtn')?.classList.toggle('active'); }
         }
-
         function doInlineSearch() {
             const q = document.getElementById('inlineSearchInput').value.trim();
             if (q.length >= 2) window.location.href = 'search.html?query=' + encodeURIComponent(q);
             else alert('Please enter at least 2 characters');
         }
-
         function handleMovieClick(title) {
             window.location.href = 'search.html?query=' + encodeURIComponent(title);
         }
@@ -954,12 +990,10 @@
         // ========== UTILS ==========
         function escapeHTML(s) { if (!s) return ''; const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
         function escapeJS(s) { if (!s) return ''; return s.replace(/[\\"']/g, '\\$&'); }
-
         function copyShareLink() {
             const msg = '🔥 Download Latest HD Movies at SK4FiLM! 🎬 https://tinyurl.com/y9ca8mcx';
             navigator.clipboard.writeText(msg).then(() => alert('✅ Copied!')).catch(() => prompt('Copy:', msg));
         }
-
         function shareLink() {
             const url = 'https://tinyurl.com/y9ca8mcx';
             const text = '🔥 Download Latest HD Movies at SK4FiLM! 🎬';
@@ -976,7 +1010,6 @@
             if (sc && sb && !sc.contains(e.target) && !sb.contains(e.target)) { sc.classList.remove('active'); document.body.classList.remove('search-active'); sb.classList.remove('active'); }
             if (md && mb && !md.contains(e.target) && !mb.contains(e.target)) { md.classList.remove('active'); mb.classList.remove('active'); }
         });
-
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 const sc = document.getElementById('searchContainer');
@@ -986,13 +1019,23 @@
             }
         });
 
-        // ========== INIT ==========
+        // ========== INIT — RENDER CACHE INSTANTLY, THEN REFRESH ==========
         window.addEventListener('load', function() {
-            showSkeleton();
-            setTimeout(loadMovies, 1000);
+            const cached = readCache();
+            if (cached && cached.length) {
+                allMovies = cached;
+                totalPages = Math.ceil(allMovies.length / PER_PAGE);
+                currentPage = 1;
+                renderPage(1);
+                console.log('⚡ Instant cache render:', allMovies.length, 'movies');
+            } else {
+                showSkeleton();
+            }
+            // Background refresh (non-blocking)
+            setTimeout(loadMovies, 300);
         });
 
-        // Expose to global
+        // Expose
         window.toggleSearch = toggleSearch;
         window.toggleMenu = toggleMenu;
         window.doInlineSearch = doInlineSearch;
