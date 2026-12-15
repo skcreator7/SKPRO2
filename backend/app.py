@@ -326,8 +326,8 @@ class Config:
     BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
     
     # Database Configuration
-    MONGODB_URI = os.environ.get("MONGODB_URI", "mongodb://localhost:27017")
-    REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379")
+    MONGODB_URI = os.environ.get("MONGODB_URI", "")
+    REDIS_URL = os.environ.get("REDIS_URL", "")
     REDIS_PASSWORD = os.environ.get("REDIS_PASSWORD", "")
     
     # ✅ FIXED: Channel Configuration - Proper negative IDs
@@ -353,16 +353,25 @@ class Config:
     VERIFICATION_DURATION = 6 * 60 * 60
     
     # Application
-    WEBSITE_URL = os.environ.get("WEBSITE_URL", "https://sk4film.vercel.app")
+    WEBSITE_URL = os.environ.get("WEBSITE_URL", "https://sk4film2.vercel.app")
     BOT_USERNAME = os.environ.get("BOT_USERNAME", "sk4filmbot")
     ADMIN_IDS = [int(x) for x in os.environ.get("ADMIN_IDS", "123456789").split(",")]
     AUTO_DELETE_TIME = int(os.environ.get("AUTO_DELETE_TIME", "5"))  # 5 minutes default
     WEB_SERVER_PORT = int(os.environ.get("PORT", 8000))
     BACKEND_URL = os.environ.get("BACKEND_URL", "https://sk4film.koyeb.app")
     
-    # API Keys for POSTERS
-    TMDB_API_KEY = os.environ.get("TMDB_API_KEY", "e547e17d4e91f3e62a571655cd1ccaff")
-    OMDB_API_KEY = os.environ.get("OMDB_API_KEY", "8265bd1c")
+    # ✅ TMDB API KEYS (8 keys rotate) — PosterFetcher handles rotation internally
+    TMDB_API_KEYS = [
+        'ae4bd1b6fce2a5648671bfc171d15ba4',
+        '257654f35e3dff105574f97fb4b97035',
+        '2f4038e83265214a0dcd6ec2eb3276f5',
+        '9e43f45f94705cc8e1d5a0400d19a7b7',
+        'af6887753365e14160254ac7f4345dd2',
+        '06f10fc8741a672af455421c239a1ffc',
+        'fb7bb23f03b6994dafc674c074d01761',
+        '09ad8ace66eec34302943272db0e8d2c',
+    ]
+    TMDB_API_KEY = TMDB_API_KEYS[0]  # Backward compatibility
     
     # 🔥 OPTIMIZATION SETTINGS
     POSTER_FETCHING_ENABLED = True
