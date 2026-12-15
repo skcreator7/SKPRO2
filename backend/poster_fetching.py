@@ -11,10 +11,8 @@ logger = logging.getLogger(__name__)
 
 TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w780"
 
-# ⚠️ IMPORTANT: ImgBB page URL direct image URL nahi hai.
-# ImgBB page kholke right-click -> "Copy image address" karo,
-# woh URL (https://i.ibb.co/xxxx/xxxx.jpg) yahan daalo.
-CUSTOM_POSTER_URL = "https://ibb.co/nNtb5NjS"
+# Direct image URL (Imgur) — custom fallback
+CUSTOM_POSTER_URL = "https://i.imgur.com/4W03aMO.png"
 
 CACHE_TTL = 3600  # 1 hour
 
