@@ -1,196 +1,733 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name='admaven-placement' content=BqTgFrHs7>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SK4FiLM - 1 Million+ Movies | Download Hindi Dubbed Movies 480p, 720p, 1080p, 4K</title>
+    <meta name="description" content="SK4FiLM offers 1 Million+ movies for download - Hindi dubbed, dual audio, 480p, 720p, 1080p, 4K. Fast downloads of Bollywood, Hollywood, South Indian films & web series.">
+    <meta name="keywords" content="SK4FiLM, 1 million movies, download movies, Hindi dubbed movies, latest movies, 480p movies, 720p movies, 1080p movies, 4K movies, Bollywood movies, Hollywood movies, South Indian movies, Tamil movies, Telugu movies, web series download, dual audio movies, HEVC x265, huge movie library, free movie download">
+    <meta name="robots" content="index, follow">
+    <meta name="copyright" content="SK4FiLM">
+    <meta name="language" content="English">
+    <meta name="author" content="SK4FiLM">
+    <meta name="revisit-after" content="1 day">
+    <meta name="rating" content="general">
+    <meta name="distribution" content="global">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sk4film.xyz/">
+    <meta property="og:title" content="SK4FiLM - 1 Million+ Movies | Download Hindi Dubbed Movies 480p, 720p, 1080p">
+    <meta property="og:description" content="Explore 1 Million+ movies on SK4FiLM - Hindi dubbed, dual audio, 480p, 720p, 1080p, 4K. Fast downloads of Bollywood, Hollywood, South Indian films & web series.">
+    <meta property="og:image" content="https://iili.io/KOlfc41.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://sk4film.xyz/">
+    <meta property="twitter:title" content="SK4FiLM - 1 Million+ Movies | Download Hindi Dubbed Movies">
+    <meta property="twitter:description" content="Explore 1 Million+ movies on SK4FiLM - Hindi dubbed, dual audio, 480p, 720p, 1080p, 4K. Fast downloads of Bollywood, Hollywood, South Indian films & web series.">
+    <meta property="twitter:image" content="https://iili.io/KOlfc41.png">
+
+    <script type="application/ld+json">  
+    {  
+      "@context": "https://schema.org",  
+      "@type": "WebSite",  
+      "name": "SK4FiLM",  
+      "url": "https://sk4film.xyz",
+      "description": "SK4FiLM offers 1 Million+ movies for download - Hindi dubbed, dual audio, 480p, 720p, 1080p, 4K. Fast downloads of Bollywood, Hollywood, South Indian films & web series.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://sk4film.xyz/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }  
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <script data-cfasync="false" src="//dcbbwymp1bhlf.cloudfront.net/?wbbcd=1725949"></script>
+    
     <style>
         :root {
-            --primary-color: #e50914;
-            --bg-color: #141414;
-            --card-bg: #1f1f1f;
-            --text-color: #ffffff;
+            --primary: #ff0000;
+            --secondary: #0066ff;
+            --accent: #00ccff;
+            --text: #f8f9fa;
+            --bg-dark: #000000;
+            --bg-card: #1a1a1a;
+            --border-color: rgba(0, 204, 255, 0.15);
         }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            font-family: 'Josefin Sans', sans-serif;
+            color: var(--text);
+            padding-top: 69px;
+            overflow-x: hidden;
+            transition: padding-top 0.3s ease;
         }
+        
+        body.search-active { padding-top: 154px; }
 
-        header {
-            background-color: #000;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #333;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 0 15px;
-        }
-
-        .search-bar {
+        .top-navbar {
+            background: #000000;
+            backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
             width: 100%;
-            padding: 15px;
-            margin-bottom: 30px;
-            border-radius: 8px;
-            border: none;
-            background-color: #333;
-            color: white;
-            font-size: 16px;
+            z-index: 1000;
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(0, 204, 255, 0.2);
         }
 
-        .movie-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 20px;
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 0 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
         }
+
+        .logo-section { display: flex; align-items: center; flex-shrink: 0; }
+        .logo-link { display: flex; align-items: center; color: white; text-decoration: none; gap: 10px; }
+        .logo-img { height: 40px; width: 40px; border-radius: 8px; box-shadow: 0 0 15px rgba(255, 0, 0, 0.3); object-fit: contain; transition: transform 0.3s ease; }
+        .logo-link:hover .logo-img { transform: scale(1.1); }
+        .brand-content { display: flex; flex-direction: column; }
+        .brand-text { font-family: 'Montserrat', sans-serif; font-size: clamp(1.2rem, 2.5vw, 1.5rem); background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; font-weight: 800; }
+        .brand-subtitle { font-size: 0.6rem; color: var(--accent); font-weight: 300; letter-spacing: 0.5px; font-style: italic; }
+        .action-buttons { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+        .search-icon-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white; border: none; width: 42px; height: 42px; border-radius: 50%;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            animation: searchPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes searchPulse {
+            0% { box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(255, 0, 0, 0.8), 0 0 35px rgba(0, 102, 255, 0.4); }
+            100% { box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4); }
+        }
+
+        .search-icon-btn:hover { transform: scale(1.15); box-shadow: 0 6px 25px rgba(255, 0, 0, 0.6); animation: none; }
+        .search-icon-btn.active { background: var(--accent); color: var(--bg-dark); animation: none; }
+
+        .menu-button {
+            background: rgba(0, 204, 255, 0.1); border: 2px solid var(--accent);
+            color: var(--accent); padding: 9px 11px; border-radius: 10px;
+            cursor: pointer; transition: all 0.3s ease;
+            animation: menuGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes menuGlow {
+            0% { box-shadow: 0 0 5px rgba(0, 204, 255, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(0, 204, 255, 0.6); }
+            100% { box-shadow: 0 0 5px rgba(0, 204, 255, 0.3); }
+        }
+
+        .menu-button:hover { background: rgba(0, 204, 255, 0.2); box-shadow: 0 0 25px rgba(0, 204, 255, 0.7); animation: none; }
+        .menu-button.active { background: var(--accent); animation: none; }
+        .menu-lines { display: flex; flex-direction: column; gap: 4px; width: 20px; }
+        .menu-line { width: 100%; height: 2px; background: var(--accent); border-radius: 2px; transition: all 0.3s ease; }
+        .menu-button.active .menu-line { background: var(--bg-dark); }
+        .menu-button.active .menu-line:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+        .menu-button.active .menu-line:nth-child(2) { opacity: 0; }
+        .menu-button.active .menu-line:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+        .search-container {
+            position: fixed; top: 69px; left: 0; right: 0; z-index: 999;
+            background: #000000; border-bottom: 2px solid var(--accent);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); padding: 0 15px;
+            max-height: 0; overflow: hidden; transition: all 0.3s ease;
+        }
+
+        .search-container.active { max-height: 85px; padding: 15px; }
+        .search-wrapper { display: flex; gap: 10px; align-items: center; max-width: 600px; margin: 0 auto; }
+
+        .inline-search-input {
+            flex: 1; background: #1a1a1a; border: 2px solid var(--accent);
+            color: white; padding: 10px 20px; font-size: 0.9rem;
+            border-radius: 25px; outline: none; transition: all 0.3s ease;
+        }
+
+        .inline-search-input:focus { box-shadow: 0 0 15px rgba(0, 204, 255, 0.5); border-color: #00e6ff; }
+
+        .inline-search-btn {
+            background: var(--accent); color: #000000; border: none;
+            padding: 10px 20px; border-radius: 25px; cursor: pointer;
+            font-weight: 600; transition: all 0.3s ease; white-space: nowrap;
+        }
+
+        .inline-search-btn:hover { background: #00e6ff; transform: scale(1.05); }
+
+        .menu-dropdown {
+            position: fixed; top: 69px; right: 15px; left: 15px;
+            background: #000000; border: 2px solid var(--accent);
+            border-radius: 15px; padding: 20px; max-height: 0;
+            overflow: hidden; opacity: 0; transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); z-index: 998;
+        }
+
+        .menu-dropdown.active { max-height: 400px; opacity: 1; }
+        .menu-dropdown h4 { color: var(--accent); margin-bottom: 15px; font-size: 1.2rem; text-align: center; }
+        .menu-links { display: flex; flex-direction: column; gap: 10px; }
+
+        .menu-link {
+            display: flex; align-items: center; gap: 10px; padding: 12px 15px;
+            background: #1a1a1a; border: 1px solid rgba(0, 204, 255, 0.3);
+            border-radius: 10px; color: white; text-decoration: none;
+            transition: all 0.3s ease; font-weight: 500;
+        }
+
+        .menu-link:hover { background: #2a2a2a; transform: translateX(5px); border-color: var(--accent); }
+        .menu-link i { font-size: 1.2rem; width: 25px; text-align: center; }
+
+        @media (min-width: 992px) {
+            body { padding-top: 90px; }
+            body.search-active { padding-top: 90px; }
+            .logo-img { height: 50px; width: 50px; }
+            .brand-text { font-size: 1.8rem; }
+            .brand-subtitle { font-size: 0.7rem; }
+            .search-icon-btn { width: 50px; height: 50px; font-size: 1.3rem; }
+            .search-container { position: static; background: transparent; border: none; box-shadow: none; padding: 0; max-height: none; overflow: visible; display: inline-flex; margin-right: 15px; }
+            .search-wrapper { width: 0; opacity: 0; overflow: hidden; transition: all 0.4s ease; }
+            .search-container.active .search-wrapper { width: 400px; opacity: 1; }
+            .menu-dropdown { position: absolute; top: calc(100% + 15px); right: 0; left: auto; width: 280px; }
+        }
+
+        .category-strip { display: flex; flex-wrap: wrap; gap: 0px; margin: 0; padding: 8px 4px; justify-content: center; background: #000000; border-bottom: 1px solid rgba(0, 204, 255, 0.15); }
+
+        .cat-btn {
+            flex: 0 1 auto; padding: 7px 14px; font-size: 0.7rem; font-weight: 700;
+            border: none; border-radius: 0; cursor: pointer; transition: all 0.3s ease;
+            text-transform: uppercase; letter-spacing: 0.5px; color: #fff;
+            background: #1a1a1a; text-align: center; font-family: 'Josefin Sans', sans-serif;
+            position: relative; overflow: hidden; border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cat-btn:hover { transform: scale(1.05); filter: brightness(1.25); z-index: 2; box-shadow: 0 8px 25px rgba(255,255,255,0.4); }
+        .cat-btn:nth-child(1) { background: #dc3545; } .cat-btn:nth-child(2) { background: #0d6efd; }
+        .cat-btn:nth-child(3) { background: #fd7e14; } .cat-btn:nth-child(4) { background: #20c997; }
+        .cat-btn:nth-child(5) { background: #6f42c1; } .cat-btn:nth-child(6) { background: #e83e8c; }
+        .cat-btn:nth-child(7) { background: #d63384; } .cat-btn:nth-child(8) { background: #fd7e14; }
+        .cat-btn:nth-child(9) { background: #198754; } .cat-btn:nth-child(10) { background: #0dcaf0; color:#000; }
+        .cat-btn:nth-child(11) { background: #adb5bd; color:#000; } .cat-btn:nth-child(12) { background: #343a40; }
+        .cat-btn:nth-child(13) { background: #6610f2; } .cat-btn:nth-child(14) { background: #d63384; }
+        .cat-btn:nth-child(15) { background: #ffc107; color:#000; } .cat-btn:nth-child(16) { background: #212529; }
+        .cat-btn:nth-child(17) { background: #20c997; } .cat-btn:nth-child(18) { background: #0d6efd; }
+        .cat-btn:nth-child(19) { background: #6f42c1; } .cat-btn:nth-child(20) { background: #fd7e14; }
+
+        .welcome-blurb { background: #000000; padding: 15px 15px; margin: 0; border-bottom: 1px solid rgba(0, 204, 255, 0.2); text-align: center; font-size: 0.95rem; line-height: 1.6; color: #e8f0f8; }
+        .welcome-blurb strong { color: var(--accent); }
+        .welcome-blurb .highlight { color: #ffcc00; }
+
+        /* ========== HIGH SEO CONTENT SECTIONS ========== */
+        .seo-hero-banner {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 50%, #000a1a 100%);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        .seo-hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.08) 0%, transparent 70%);
+            animation: rotateGlow 15s linear infinite;
+        }
+        @keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .seo-hero-banner h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.4rem, 4.5vw, 2.5rem);
+            font-weight: 800;
+            background: linear-gradient(90deg, #ff0000, #ffcc00, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            position: relative; z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+        @keyframes textGlow {
+            0% { filter: drop-shadow(0 0 5px rgba(255,0,0,0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(0,204,255,0.8)); }
+            100% { filter: drop-shadow(0 0 5px rgba(255,0,0,0.5)); }
+        }
+        .seo-hero-banner .count-up {
+            display: inline-block;
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            font-weight: 800;
+            color: #ffcc00;
+            text-shadow: 0 0 20px rgba(255,204,0,0.6), 0 0 40px rgba(255,0,0,0.4);
+            animation: countPulse 2s ease-in-out infinite;
+            position: relative; z-index: 1;
+        }
+        @keyframes countPulse {
+            0% { transform: scale(1); text-shadow: 0 0 20px rgba(255,204,0,0.6); }
+            50% { transform: scale(1.05); text-shadow: 0 0 30px rgba(255,204,0,0.9), 0 0 60px rgba(255,0,0,0.6); }
+            100% { transform: scale(1); text-shadow: 0 0 20px rgba(255,204,0,0.6); }
+        }
+        .seo-hero-banner p {
+            color: #c8d8e8;
+            font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+            max-width: 850px;
+            margin: 10px auto 0;
+            position: relative; z-index: 1;
+            line-height: 1.7;
+        }
+        .seo-hero-banner .highlight-yellow { color: #ffcc00; font-weight: 700; }
+        .seo-hero-banner .highlight-cyan { color: #00ccff; font-weight: 700; }
+        .seo-stats {
+            display: flex; justify-content: center; gap: 15px;
+            flex-wrap: wrap; margin-top: 18px;
+            position: relative; z-index: 1;
+        }
+        .seo-stat-item {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 204, 255, 0.3);
+            border-radius: 12px;
+            padding: 10px 18px;
+            min-width: 100px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .seo-stat-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 25px rgba(0, 204, 255, 0.4);
+            transform: translateY(-4px);
+        }
+        .seo-stat-item .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem; font-weight: 800;
+            color: #ffcc00; display: block;
+        }
+        .seo-stat-item .stat-label {
+            font-size: 0.65rem; color: #a0b0c0;
+            text-transform: uppercase; letter-spacing: 1px;
+            margin-top: 3px; display: block;
+        }
+
+        .seo-content-section {
+            background: #0a0a0a;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(0, 204, 255, 0.15);
+            border-bottom: 1px solid rgba(0, 204, 255, 0.15);
+            color: #d0d8e0; line-height: 1.8;
+        }
+        .seo-content-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem; color: var(--accent);
+            margin-bottom: 15px; text-align: center;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .seo-content-section h3 {
+            font-size: 1.1rem; color: #ffcc00;
+            margin-top: 22px; margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+        }
+        .seo-content-section p { font-size: 0.9rem; margin-bottom: 12px; color: #c8d2dc; }
+        .seo-content-section ul { padding-left: 20px; margin-bottom: 14px; }
+        .seo-content-section li { font-size: 0.88rem; margin-bottom: 7px; color: #b8c4d0; }
+        .seo-content-section .keyword-badge {
+            display: inline-block;
+            background: #1a1a1a;
+            border: 1px solid rgba(0, 204, 255, 0.3);
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.75rem;
+            margin: 3px 4px;
+            color: var(--accent);
+        }
+
+        #homeMoviesContainer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0px; margin: 0; padding: 0; width: 100%; background: #000000; }
+        @media (min-width: 768px) { #homeMoviesContainer { grid-template-columns: repeat(4, 1fr); } }
+        @media (min-width: 992px) { #homeMoviesContainer { grid-template-columns: repeat(6, 1fr); } }
 
         .movie-card {
-            background-color: var(--card-bg);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            position: relative;
+            background: #000000; border: none;
+            border-right: 1px solid rgba(0, 204, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 204, 255, 0.1);
+            overflow: hidden; transition: all 0.3s ease; height: 100%;
+            cursor: pointer; position: relative; display: flex; flex-direction: column;
+            animation: cardFadeIn 0.4s ease-out;
         }
 
-        .movie-card:hover {
-            transform: scale(1.05);
-            z-index: 10;
+        @keyframes cardFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .movie-card:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 20px 40px rgba(0, 204, 255, 0.4); border-color: var(--accent); z-index: 10; }
+        .click-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 10; cursor: pointer; }
+        .poster-wrapper { position: relative; aspect-ratio: 2/3; width: 100%; overflow: hidden; flex-shrink: 0; }
+        .hq-poster { width: 100%; height: 100%; object-fit: cover; object-position: center; background: #000; transition: all 0.5s ease; display: block; }
+        .movie-card:hover .hq-poster { transform: scale(1.05); filter: brightness(1.1); }
+
+        .new-badge {
+            position: absolute; top: 6px; left: 6px;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white; padding: 2px 6px; border-radius: 12px;
+            font-size: 0.55rem; font-weight: 700; z-index: 5;
+            letter-spacing: 0.3px; box-shadow: 0 0 6px rgba(255, 0, 0, 0.6);
+            animation: redPulse 1.2s ease-in-out infinite;
+            text-transform: uppercase; white-space: nowrap;
         }
 
-        .poster-container {
-            width: 100%;
-            height: 300px; /* Fixed height for consistency */
-            background-color: #2a2a2a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
+        @keyframes redPulse {
+            0% { box-shadow: 0 0 3px rgba(255, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 12px rgba(255, 0, 0, 1); transform: scale(1.02); }
+            100% { box-shadow: 0 0 3px rgba(255, 0, 0, 0.5); }
         }
 
-        .movie-poster {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .movie-info { background: #000000; padding: 8px 5px; text-align: center; border-top: 1px solid rgba(0, 204, 255, 0.2); flex-shrink: 0; min-height: 55px; display: flex; flex-direction: column; justify-content: center; }
+        .movie-title { font-size: 0.65rem; font-weight: 700; color: #ffffff; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+
+        .pagination-wrapper { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; margin: 0; padding: 15px 0; background: #000000; border-top: 1px solid rgba(0, 204, 255, 0.15); }
+
+        .page-btn { background: #1a1a1a; border: 1px solid rgba(0, 204, 255, 0.3); color: #e0e0e0; padding: 6px 14px; border-radius: 0; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.3s ease; min-width: 40px; text-align: center; }
+        .page-btn.active { background: var(--accent); color: #000; box-shadow: 0 0 20px rgba(0,204,255,0.4); border-color: var(--accent); }
+        .page-btn:hover:not(.active):not(:disabled) { background: #2a2a2a; transform: translateY(-2px); }
+        .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .bottom-popup-modal { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0, 0, 0, 0.98); backdrop-filter: blur(20px); border-top: 2px solid var(--accent); box-shadow: 0 -5px 30px rgba(0, 204, 255, 0.3); z-index: 1100; padding: 8px 10px; transition: all 0.3s ease; animation: slideUp 0.5s ease-out; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .popup-inner { display: flex; flex-direction: column; gap: 6px; max-width: 100%; margin: 0 auto; }
+        .popup-buttons { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; padding: 0; }
+        .popup-banner { display: flex; align-items: center; justify-content: center; background: #000000; min-height: auto; max-height: 50px; overflow: hidden; }
+        .banner-ad-container { width: 100%; max-width: 300px; min-height: auto; display: flex; align-items: center; justify-content: center; }
+
+        .popup-icon-btn { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 6px 10px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; min-width: 50px; max-width: 70px; height: 50px; position: relative; overflow: hidden; }
+        .popup-icon-btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.03); transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
+        .popup-icon-btn:hover::before { width: 200px; height: 200px; }
+        .popup-icon-btn:hover { background: #2a2a2a; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
+        .popup-icon-btn i { font-size: 1.1rem; transition: all 0.3s ease; position: relative; z-index: 1; line-height: 1; }
+        .popup-icon-btn span { font-size: 0.5rem; letter-spacing: 0.2px; font-weight: 500; color: #ffffff; opacity: 0.9; text-transform: uppercase; font-family: 'Josefin Sans', sans-serif; position: relative; z-index: 1; line-height: 1; white-space: nowrap; }
+        .popup-icon-btn:hover span { opacity: 1; color: var(--accent); }
+        .popup-icon-btn:nth-child(1) i { color: #0088cc; } .popup-icon-btn:nth-child(2) i { color: #f39c12; }
+        .popup-icon-btn:nth-child(3) i { color: #2ecc71; } .popup-icon-btn:nth-child(4) i { color: #e74c3c; }
+        .popup-icon-btn:nth-child(5) i { color: #9b59b6; }
+        .popup-icon-btn.live-btn i { color: #ff0000; text-shadow: 0 0 8px #ff0000; animation: livePulse 1.5s ease-in-out infinite; }
+
+        @keyframes livePulse {
+            0% { text-shadow: 0 0 5px #ff0000; transform: scale(1); }
+            50% { text-shadow: 0 0 15px #ff0000, 0 0 20px #ff0000; transform: scale(1.1); }
+            100% { text-shadow: 0 0 5px #ff0000; transform: scale(1); }
         }
 
-        .movie-info {
-            padding: 15px;
+        .popup-icon-btn.live-btn { border: 1px solid rgba(255, 0, 0, 0.3); animation: liveBorderPulse 1.5s ease-in-out infinite; }
+
+        @keyframes liveBorderPulse {
+            0% { border-color: rgba(255, 0, 0, 0.3); box-shadow: 0 0 5px rgba(255, 0, 0, 0.2); }
+            50% { border-color: rgba(255, 0, 0, 0.7); box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); }
+            100% { border-color: rgba(255, 0, 0, 0.3); box-shadow: 0 0 5px rgba(255, 0, 0, 0.2); }
         }
 
-        .movie-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .popup-icon-btn.live-btn:hover { background: #1a0000; animation: none; border-color: #ff0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+        .popup-icon-btn.live-btn:hover i { color: #ff3333; animation: none; text-shadow: 0 0 20px #ff0000; }
+        .popup-icon-btn.live-btn:hover span { color: #ff6b6b; font-weight: 700; }
+
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; margin: 0; padding: 20px 0; font-size: 0.9rem; background: #000000; border-top: 1px solid rgba(0,204,255,0.15); }
+        .footer-links a { color: var(--accent); text-decoration: none; transition: 0.3s ease; position: relative; }
+        .footer-links a:hover { color: #fff; transform: translateY(-2px); }
+        .footer-copy { text-align: center; font-size: 0.8rem; opacity: 0.7; padding: 10px 0; background: #000000; margin: 0; }
+        .top-ad-container { display: flex; justify-content: center; align-items: center; margin: 0; min-height: 0; background: #000000; border-bottom: 1px solid rgba(0, 204, 255, 0.15); overflow: hidden; }
+
+        .section-box { background: #000000; padding: 15px 0px; margin: 0; border: none; border-bottom: 1px solid rgba(0, 204, 255, 0.15); }
+        .info-box { background: #000000; padding: 20px; margin: 0; border-top: 1px solid rgba(0,204,255,0.15); border-bottom: 1px solid rgba(0,204,255,0.15); }
+        .disclaimer-box { background: #0a0000; padding: 15px; margin: 0; text-align: center; border-top: 1px solid rgba(255,0,0,0.3); border-bottom: 1px solid rgba(255,0,0,0.3); }
+        .native-ad-wrapper, .below-tutorial-ad { margin: 0; text-align: center; display: flex; justify-content: center; align-items: center; background: #000000; padding: 20px; border-top: 1px solid rgba(0,204,255,0.15); }
+
+        @media (max-width: 768px) {
+            .bottom-popup-modal { padding: 6px 8px; }
+            .popup-buttons { gap: 4px; }
+            .popup-icon-btn { padding: 5px 8px; min-width: 45px; max-width: 60px; height: 45px; border-radius: 6px; }
+            .popup-icon-btn i { font-size: 1rem; }
+            .popup-icon-btn span { font-size: 0.45rem; }
         }
 
-        .movie-meta {
-            font-size: 12px;
-            color: #aaa;
-            display: flex;
-            justify-content: space-between;
+        @media (max-width: 480px) {
+            .bottom-popup-modal { padding: 5px 6px; }
+            .popup-buttons { gap: 3px; }
+            .popup-icon-btn { padding: 4px 6px; min-width: 40px; max-width: 55px; height: 40px; border-radius: 5px; }
+            .popup-icon-btn i { font-size: 0.9rem; }
+            .popup-icon-btn span { font-size: 0.4rem; }
         }
 
-        .quality-tag {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 10px;
-            font-weight: bold;
-        }
-
-        /* Loading Spinner */
-        .loading-spinner {
-            border: 4px solid #333;
-            border-top: 4px solid var(--primary-color);
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            margin-top: 50px;
-            background-color: #000;
-            color: #777;
-            font-size: 14px;
-        }
-        
-        .stats-banner {
-            background: linear-gradient(45deg, #1a1a1a, #2d2d2d);
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            text-align: center;
-            border: 1px solid #333;
-        }
-        
-        .stats-banner h2 {
-            margin: 0 0 10px 0;
-            color: var(--primary-color);
+        @media (min-width: 992px) {
+            .bottom-popup-modal { padding: 10px 15px; }
+            .popup-buttons { gap: 8px; }
+            .popup-icon-btn { padding: 8px 12px; min-width: 60px; max-width: 80px; height: 55px; }
+            .popup-icon-btn i { font-size: 1.2rem; }
+            .popup-icon-btn span { font-size: 0.55rem; }
         }
     </style>
 </head>
 <body>
-
-    <header>
-        <a href="/" class="logo">SK4FiLM</a>
-        <div style="color: #fff;">
-            <span>Telegram</span> | <span>WhatsApp</span>
+    <nav class="top-navbar">
+        <div class="navbar-content">
+            <div class="logo-section">
+                <a href="/" class="logo-link">
+                    <img src="https://iili.io/KOlfc41.png" alt="SK4FiLM Logo" class="logo-img">
+                    <div class="brand-content">
+                        <div class="brand-text">SK4FiLM</div>
+                        <div class="brand-subtitle">1 Million+ Movies Available</div>
+                    </div>
+                </a>
+            </div>
+            <div class="action-buttons">
+                <button class="search-icon-btn" id="searchIconBtn" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+                <div class="menu-section" style="position: relative;">
+                    <button class="menu-button" id="menuToggleBtn" onclick="toggleMenu()"><div class="menu-lines"><div class="menu-line"></div><div class="menu-line"></div><div class="menu-line"></div></div></button>
+                    <div class="menu-dropdown" id="menuDropdown">
+                        <h4><i class="fas fa-share-alt me-2"></i>Follow Us</h4>
+                        <div class="menu-links">
+                            <a href="https://t.me/sk4film" target="_blank" class="menu-link"><i class="fab fa-telegram"></i><span>Telegram Channel</span></a>
+                            <a href="https://whatsapp.com/channel/0029Vb7IRSF89inj7Za3cQ0Y" target="_blank" class="menu-link"><i class="fab fa-whatsapp"></i><span>WhatsApp Channel</span></a>
+                            <a href="https://youtube.com/@Skcreator7" target="_blank" class="menu-link"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+                            <a href="https://sk4film.vercel.app/view.html" target="_blank" class="menu-link"><i class="fas fa-play-circle"></i><span>Live Stream</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </header>
+    </nav>
 
-    <div class="container">
-        <!-- Stats Banner from your content -->
-        <div class="stats-banner">
-            <h2>🎬 1 Million+ Movies Available! 🎬</h2>
-            <p>Welcome to the world's largest movie library — SK4FiLM brings you an incredible collection of 1 Million+ movies & web series.</p>
+    <div class="search-container" id="searchContainer">
+        <div class="search-wrapper">
+            <input type="text" class="inline-search-input" id="inlineSearchInput" placeholder="Search from 1M+ movies..." onkeypress="if(event.key==='Enter') doInlineSearch()">
+            <button class="inline-search-btn" onclick="doInlineSearch()"><i class="fas fa-search"></i> Search</button>
+        </div>
+    </div>
+
+    <div class="container-fluid p-0">
+        <div class="category-strip">
+            <button class="cat-btn">Bollywood</button><button class="cat-btn">Hollywood</button><button class="cat-btn">South Indian</button>
+            <button class="cat-btn">Hindi Dubbed</button><button class="cat-btn">Dual Audio</button><button class="cat-btn">Web Series</button>
+            <button class="cat-btn">Tamil</button><button class="cat-btn">Telugu</button><button class="cat-btn">Punjabi</button>
+            <button class="cat-btn">Action</button><button class="cat-btn">Thriller</button><button class="cat-btn">Crime</button>
+            <button class="cat-btn">Drama</button><button class="cat-btn">Romance</button><button class="cat-btn">Comedy</button>
+            <button class="cat-btn">Horror</button><button class="cat-btn">Mystery</button><button class="cat-btn">Adventure</button>
+            <button class="cat-btn">Fantasy</button><button class="cat-btn">Animation</button>
         </div>
 
-        <input type="text" class="search-bar" placeholder="Search Bollywood, Hollywood, South Indian, Web Series...">
+        <div class="welcome-blurb">
+            <strong>Welcome to SK4FiLM</strong> – latest Bollywood, South Indian, Hollywood, Dual Audio, Hindi Dubbed Movies & Web Series updates with quality tags like <span class="highlight">480p, 720p, 1080p, HEVC x265 and 4K</span>.
+        </div>
 
-        <h3 style="margin-bottom: 20px; border-left: 4px solid var(--primary-color); padding-left: 10px;">Latest Movies</h3>
-        
-        <!-- Movie Grid Container -->
-        <div class="movie-grid" id="movieGrid">
-            <!-- Movies will be injected here by JavaScript -->
+        <!-- ========== adcash Banner Ad ========== -->
+        <div class="top-ad-container">
+            <div id="adm-container-689"></div><script async src="https://res.oa.opera.com/x/oa.js"></script> <ins class="adsbyopera" style="display: inline-block;" data-adx-slot="s16059703140800"></ins> <script> (adsbyopera = window.adsbyopera || []).push({}); </script>
+        </div>
+
+        <div class="section-box">
+            <div style="margin-bottom:15px;padding-left:12px;"><h2 style="color:var(--accent);font-size:2rem;"><i class="fas fa-film me-3" style="color:var(--primary);"></i>Latest Movies</h2></div>
+            <div id="homeMoviesContainer"></div>
+        </div>
+
+        <div class="pagination-wrapper" id="paginationWrapper"></div>
+        <!-- ========== NEW HIGH SEO HERO BANNER (1 MILLION+ MOVIES) ========== -->
+        <div class="seo-hero-banner">
+            <h1>🎬 1 Million+ Movies Available! 🎬</h1>
+            <div class="count-up">1,000,000+</div>
+            <p>
+                Welcome to the <span class="highlight-yellow">world's largest movie library</span> — 
+                <strong>SK4FiLM</strong> brings you an incredible collection of 
+                <span class="highlight-cyan">1 Million+ movies &amp; web series</span> 
+                in Hindi dubbed, dual audio, and original languages. 
+                From classic Bollywood hits to the latest Hollywood blockbusters, 
+                South Indian action spectacles to independent world cinema — 
+                everything is just one click away in 480p, 720p, 1080p, HEVC x265, and 4K quality!
+            </p>
+            <div class="seo-stats">
+                <div class="seo-stat-item">
+                    <span class="stat-number">1M+</span>
+                    <span class="stat-label">Movies</span>
+                </div>
+                <div class="seo-stat-item">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Web Series</span>
+                </div>
+                <div class="seo-stat-item">
+                    <span class="stat-number">4K</span>
+                    <span class="stat-label">Quality</span>
+                </div>
+                <div class="seo-stat-item">
+                    <span class="stat-number">Daily</span>
+                    <span class="stat-label">Updates</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box"><h4 style="color:var(--accent);"><i class="fas fa-film me-2"></i>SK4FiLM Movies Collection — 1 Million+ Titles</h4><p style="font-size:0.95rem;line-height:1.7;margin-bottom:0;">SK4FiLM focuses on South Indian Hindi Dubbed movies, Bollywood releases and Hollywood Hindi content with quality labels like 480p, 720p, 1080p and HEVC. Our ever-growing library now boasts over <strong>1 Million+ movies and web series</strong>, making it the ultimate destination for movie lovers worldwide.</p></div>
+
+        <div class="native-ad-wrapper"><script async="async" data-cfasync="false" src="https://marksdespitelinear.com/8e6b2cb779703d534d3f31653550d640/invoke.js"></script>
+<div id="container-8e6b2cb779703d534d3f31653550d640"></div>
+</div>
+
+        <div class="section-box">
+            <h2 style="color:var(--accent);text-align:center;"><i class="fas fa-play-circle me-2"></i>Tutorial Videos</h2>
+            <div class="row gy-4 mt-2 px-2">
+                <div class="col-md-4"><div style="background:#0a0a0a;padding:15px;"><h5 style="color:var(--accent);">How to Search</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/PSQ9_KLzm8s" allowfullscreen></iframe></div></div></div>
+                <div class="col-md-4"><div style="background:#0a0a0a;padding:15px;"><h5 style="color:var(--accent);">StreamNet Link</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/fVL7DfhnwWM" allowfullscreen></iframe></div></div></div>
+                <div class="col-md-4"><div style="background:#0a0a0a;padding:15px;"><h5 style="color:var(--accent);">DiskWala Link</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/ZNKeL-pcIDw" allowfullscreen></iframe></div></div></div>
+            </div>
+        </div>
+
+        <!-- ========== NEW HIGH SEO CONTENT SECTION ========== -->
+        <section class="seo-content-section">
+            <h2>1 Million+ Movies Available — Download Latest Hindi Dubbed Movies on SK4FiLM</h2>
+            <p>
+                Welcome to <strong>SK4FiLM</strong> — the ultimate destination with a staggering <strong>1 Million+ movies available</strong> for instant download! Whether you're searching for <strong>latest Hindi dubbed movies</strong>, <strong>dual audio Hollywood blockbusters</strong>, <strong>South Indian action spectacles</strong>, or binge-worthy <strong>web series</strong>, our enormous library has something for every movie lover. With <strong>over 1,000,000 titles</strong> spanning every genre, language, and era, SK4FiLM is truly the world's largest movie download platform.
+            </p>
+            <p>
+                Our mission is simple: provide <strong>fast, safe, and high-speed downloads</strong> from a library of over <strong>1 million movies</strong> — all without buffering, annoying redirects, or hidden fees. Every title is carefully organized with proper metadata, high-quality posters, screenshots, and direct download links so you can grab your favorite film in seconds. No sign-up required, no subscription — just pure entertainment at your fingertips.
+            </p>
+
+            <h3>🎯 Explore Our Massive 1 Million+ Movie Collection</h3>
+            <ul>
+                <li><strong>1,000,000+ Movies:</strong> The largest collection on the internet — from timeless classics to the newest releases.</li>
+                <li><strong>50,000+ Web Series:</strong> Bingeworthy seasons from Netflix, Amazon Prime, Disney+, Hotstar, and more.</li>
+                <li><strong>Hindi Dubbed &amp; Dual Audio:</strong> Enjoy Hollywood and South Indian films in crystal-clear Hindi dubbing.</li>
+                <li><strong>Multiple Quality Options:</strong> 480p (data-saving), 720p (HD), 1080p (Full HD), HEVC x265, and 4K (Ultra HD).</li>
+                <li><strong>Lightning-Fast Servers:</strong> Download even large files in minutes, not hours.</li>
+                <li><strong>Zero Registration:</strong> No account needed. Just click, download, and watch.</li>
+                <li><strong>Mobile Friendly:</strong> Works perfectly on smartphones, tablets, laptops, and smart TVs.</li>
+                <li><strong>Daily Updates:</strong> New movies added every single day — often within hours of official release.</li>
+            </ul>
+
+            <h3>🎬 Popular Categories from Our 1 Million+ Library</h3>
+            <p>
+                <span class="keyword-badge">Bollywood Movies</span>
+                <span class="keyword-badge">Hollywood Hindi Dubbed</span>
+                <span class="keyword-badge">South Indian Movies</span>
+                <span class="keyword-badge">Tamil Dubbed</span>
+                <span class="keyword-badge">Telugu Dubbed</span>
+                <span class="keyword-badge">Punjabi Movies</span>
+                <span class="keyword-badge">Action</span>
+                <span class="keyword-badge">Thriller</span>
+                <span class="keyword-badge">Crime</span>
+                <span class="keyword-badge">Drama</span>
+                <span class="keyword-badge">Romance</span>
+                <span class="keyword-badge">Comedy</span>
+                <span class="keyword-badge">Horror</span>
+                <span class="keyword-badge">Mystery</span>
+                <span class="keyword-badge">Adventure</span>
+                <span class="keyword-badge">Fantasy</span>
+                <span class="keyword-badge">Animation</span>
+                <span class="keyword-badge">Web Series</span>
+            </p>
+
+            <h3>📥 How to Download from 1 Million+ Movies Library?</h3>
+            <p>
+                Downloading your favorite movie from our massive collection is incredibly easy. Just follow these simple steps:
+            </p>
+            <ul>
+                <li><strong>Step 1:</strong> Browse the latest movie grid or use the search bar to find your desired title from 1M+ options.</li>
+                <li><strong>Step 2:</strong> Click on the movie card to open the download page.</li>
+                <li><strong>Step 3:</strong> Choose your preferred quality (480p, 720p, 1080p, 4K) and language (Hindi, English, Dual Audio).</li>
+                <li><strong>Step 4:</strong> Click the download button and enjoy your movie offline!</li>
+            </ul>
+
+            <h3>🔥 Top Searches on SK4FiLM — 1 Million+ Movies</h3>
+            <p>
+                People frequently search for: <em>1 million movies download</em>, <em>latest Hindi dubbed movies download</em>, <em>new Bollywood movies 2026</em>, <em>Hollywood movies in Hindi 480p</em>, <em>South Indian Hindi dubbed movies</em>, <em>web series download 720p</em>, <em>dual audio movies 1080p</em>, <em>HEVC x265 movies</em>, <em>action movies download</em>, <em>comedy movies Hindi</em>, <em>Tamil dubbed movies</em>, <em>Telugu Hindi dubbed movies</em>, and many more. Whatever you're looking for, SK4FiLM's 1 Million+ library has you covered.
+            </p>
+
+            <h3>❓ Frequently Asked Questions (FAQ)</h3>
+            <p><strong>Q: Is SK4FiLM really offering 1 Million+ movies?</strong><br>
+            A: Yes! Our library contains over 1,000,000 movies and web series across all genres, languages, and eras. New titles are added daily.</p>
+
+            <p><strong>Q: Is SK4FiLM free to use?</strong><br>
+            A: Absolutely! All movies and web series from our 1M+ collection are completely free to download. No subscription, no hidden charges.</p>
+
+            <p><strong>Q: Can I download movies in Hindi?</strong><br>
+            A: Yes! We specialize in Hindi dubbed movies and dual audio (Hindi + English) releases from our massive library.</p>
+
+            <p><strong>Q: What video qualities are available?</strong><br>
+            A: Most movies are available in 480p, 720p, 1080p, and HEVC x265. Selected titles also offer 4K quality.</p>
+
+            <p><strong>Q: Do I need to register?</strong><br>
+            A: No registration is required. Simply browse our 1M+ library and download.</p>
+
+            <p><strong>Q: How often is the library updated?</strong><br>
+            A: We add new movies and web series daily, often within hours of their official release.</p>
+
+            <p><strong>Q: Can I request a specific movie?</strong><br>
+            A: Yes! If you can't find a movie in our 1M+ collection, contact us and we'll try to add it.</p>
+
+            <h3>⚠️ Disclaimer</h3>
+            <p style="font-size:0.85rem;color:#a0a8b0;">
+                SK4FiLM does not host any files on its own servers. All content is provided for informational and promotional purposes only. We strongly recommend users to purchase and watch movies through official platforms. If you are a copyright owner and believe your content is being shared illegally, please contact us for immediate removal.
+            </p>
+        </section>
+
+        <div class="below-tutorial-ad"><script>
+  atOptions = {
+    'key' : '5eeff77465f7a3e836837a43aaf6e8e7',
+    'format' : 'iframe',
+    'height' : 600,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script src="https://marksdespitelinear.com/5eeff77465f7a3e836837a43aaf6e8e7/invoke.js"></script>
+</div>
+
+        <div class="disclaimer-box"><p style="margin-bottom:0;"><strong><i class="fas fa-exclamation-triangle me-2"></i>Disclaimer:</strong> This Site Does Not Store Any File On The Server, It Only Links To Media Files Which Are Already Hosted on Telegram or Internet.</p></div>
+
+        <div class="footer-links"><a href="/about.html">About Us</a><a href="/contact.html">Contact Us</a><a href="/dmca.html">DMCA</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div>
+        <div class="footer-copy">Copyright © 2026. Created by <strong style="color:var(--accent);">SK4FiLM Team</strong> | 1 Million+ Movies Available | 480p, 720p, 1080p, 4K</div>
+    </div>
+
+    <div id="bottomPopupModal" class="bottom-popup-modal">
+        <div class="popup-inner">
+            <div class="popup-buttons">
+                <button class="popup-icon-btn" onclick="window.open('https://broadcaster24.com/join/CCM33FHM','_blank')"><i class="fab fa-telegram-plane"></i><span>Backup</span></button>
+                <button class="popup-icon-btn" onclick="window.open('https://github.com/sk4film/Web/releases/download/v1.0/SK4Film.apk','_blank')"><i class="fas fa-download"></i><span>App</span></button>
+                <button class="popup-icon-btn" onclick="copyShareLink()"><i class="fas fa-copy"></i><span>Copy</span></button>
+                <button class="popup-icon-btn" onclick="shareLink()"><i class="fas fa-share-alt"></i><span>Share</span></button>
+                <a href="https://t.me/+0iMDc7jCLThkNmRl" target="_blank" class="popup-icon-btn"><i class="fas fa-hand-pointer"></i><span>Request</span></a>
+                <a href="https://sk4film.vercel.app/view.html" target="_blank" class="popup-icon-btn live-btn"><i class="fas fa-play-circle"></i><span>Live</span></a>
+            </div>
         </div>
     </div>
 
     <footer>
-        <p>Copyright © 2026. Created by SK4FiLM Team | 1 Million+ Movies Available</p>
-        <p>Disclaimer: This Site Does Not Store Any File On The Server.</p>
+        <div style="display:flex;justify-content:center;padding:20px 0;background:#000;">
+            <div id="adFooterDesktop">
+                <script type="text/javascript">atOptions={'key':'3118cf3c0d1d908e59d96fac6de40e1f','format':'iframe','height':90,'width':728,'params':{}};</script>
+                <script type="text/javascript" src="//marksdespitelinear.com/3118cf3c0d1d908e59d96fac6de40e1f/invoke.js"></script>
+            </div>
+        </div>
     </footer>
 
     <script>
-        // --- CONFIGURATION ---
-        const TMDB_API_KEYS = [
+        // ========== CONFIGURATION ==========
+        const BACKEND_URL = 'https://sk4film.koyeb.app';
+        const FALLBACK_IMAGE = 'https://iili.io/fAeIwv9.th.png';
+        const AD_LINK = 'https://marksdespitelinear.com/pz4bcvup6?key=125e9e8790baed0c56479946bbd5e475';
+        const PER_PAGE = 24;
+
+        // TMDB API Keys (rotate on failure)
+        const TMDB_KEYS = [
             'ae4bd1b6fce2a5648671bfc171d15ba4',
             '257654f35e3dff105574f97fb4b97035',
             '2f4038e83265214a0dcd6ec2eb3276f5',
@@ -200,145 +737,344 @@
             'fb7bb23f03b6994dafc674c074d01761',
             '09ad8ace66eec34302943272db0e8d2c'
         ];
-        
-        // Using the first key. You can implement rotation logic if this key hits limits.
-        const CURRENT_API_KEY = TMDB_API_KEYS[0]; 
-        const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
-        const CACHE_KEY = 'sk4film_tmdb_cache';
+        const TMDB_BASE = 'https://api.themoviedb.org/3';
+        const TMDB_IMG = 'https://image.tmdb.org/t/p/w500';
 
-        // --- SAMPLE DATA (Replace this with your actual backend data loop) ---
-        // In a real scenario, this array would come from your database/backend
-        const moviesData = [
-            { title: "Pushpa", year: "2021", quality: "1080p", link: "#" },
-            { title: "KGF Chapter 2", year: "2022", quality: "4K", link: "#" },
-            { title: "Jawan", year: "2023", quality: "HEVC", link: "#" },
-            { title: "Avatar: The Way of Water", year: "2022", quality: "4K", link: "#" },
-            { title: "Pathaan", year: "2023", quality: "1080p", link: "#" },
-            { title: "RRR", year: "2022", quality: "720p", link: "#" },
-            { title: "Avengers Endgame", year: "2019", quality: "4K", link: "#" },
-            { title: "Spider-Man: No Way Home", year: "2021", quality: "1080p", link: "#" },
-            { title: "Baahubali 2", year: "2017", quality: "720p", link: "#" },
-            { title: "Dangal", year: "2016", quality: "1080p", link: "#" },
-            { title: "Leo", year: "2023", quality: "HEVC", link: "#" },
-            { title: "Salaar", year: "2023", quality: "1080p", link: "#" }
-        ];
+        // 24-hour cache
+        const CACHE_KEY = 'sk4film_home_cache_v1';
+        const CACHE_TTL = 24 * 60 * 60 * 1000; // 24h
 
-        /**
-         * Fetches poster URL from TMDB based on movie title/year
-         * Uses LocalStorage caching for 24 hours
-         */
-        async function getPosterFromTMDB(title, year = null) {
-            // Create a unique cache key for this movie
-            const movieKey = `${title.trim()}_${year || 'unknown'}`.toLowerCase();
-            
-            // Check cache first
-            let cachedData = {};
+        let allMovies = [];
+        let currentPage = 1;
+        let totalPages = 1;
+        let tmdbKeyIndex = 0;
+
+        // ========== CATEGORY BUTTONS (original) ==========
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                window.open(AD_LINK, '_blank');
+            });
+        });
+
+        // ========== CACHE HELPERS ==========
+        function readCache() {
             try {
-                cachedData = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
-            } catch (e) {
-                console.error("Cache parse error", e);
-            }
-            
-            const now = Date.now();
-            
-            // If valid cache exists and is less than 24 hours old
-            if (cachedData[movieKey] && (now - cachedData[movieKey].timestamp < CACHE_DURATION)) {
-                return cachedData[movieKey].url;
-            }
-
-            try {
-                // Search TMDB for the movie
-                const query = year ? `${title} ${year}` : title;
-                const url = `https://api.themoviedb.org/3/search/movie?api_key=${CURRENT_API_KEY}&query=${encodeURIComponent(query)}&language=en-US&page=1`;
-                
-                const response = await fetch(url);
-                
-                if (!response.ok) throw new Error('TMDB API Error');
-                
-                const data = await response.json();
-                
-                let posterUrl = '';
-                if (data.results && data.results.length > 0) {
-                    const posterPath = data.results[0].poster_path;
-                    if (posterPath) {
-                        // w500 is good for grids, use w780 or original for higher quality
-                        posterUrl = `https://image.tmdb.org/t/p/w500${posterPath}`;
-                    } else {
-                        posterUrl = 'https://via.placeholder.com/500x750/333/fff?text=No+Poster';
-                    }
-                } else {
-                    // Fallback if movie not found on TMDB
-                    posterUrl = 'https://via.placeholder.com/500x750/333/fff?text=Not+Found';
-                }
-
-                // Save to cache
-                cachedData[movieKey] = {
-                    url: posterUrl,
-                    timestamp: now
-                };
-                
-                // Prevent localStorage quota exceeded errors by limiting cache size if necessary
-                // For simplicity, we just save it here.
-                localStorage.setItem(CACHE_KEY, JSON.stringify(cachedData));
-
-                return posterUrl;
-
-            } catch (error) {
-                console.error('Error fetching poster for:', title, error);
-                return 'https://via.placeholder.com/500x750/333/fff?text=Error';
-            }
+                const raw = localStorage.getItem(CACHE_KEY);
+                if (!raw) return null;
+                const obj = JSON.parse(raw);
+                if (!obj || !obj.ts || !Array.isArray(obj.movies)) return null;
+                if (Date.now() - obj.ts > CACHE_TTL) { localStorage.removeItem(CACHE_KEY); return null; }
+                return obj.movies;
+            } catch (e) { return null; }
+        }
+        function writeCache(movies) {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), movies })); } catch (e) {}
         }
 
-        /**
-         * Renders a single movie card
-         */
-        async function renderMovieCard(movie) {
-            const card = document.createElement('div');
-            card.className = 'movie-card';
-            
-            // Initial HTML with loading spinner
-            card.innerHTML = `
-                <div class="poster-container">
-                    <div class="loading-spinner"></div>
-                </div>
-                <div class="movie-info">
-                    <div class="movie-title">${movie.title}</div>
-                    <div class="movie-meta">
-                        <span>${movie.year}</span>
-                        <span class="quality-tag">${movie.quality}</span>
+        // ========== TMDB FETCH WITH KEY ROTATION ==========
+        async function tmdbFetch(path, params = '') {
+            let lastErr = null;
+            for (let i = 0; i < TMDB_KEYS.length; i++) {
+                const key = TMDB_KEYS[(tmdbKeyIndex + i) % TMDB_KEYS.length];
+                try {
+                    const url = `${TMDB_BASE}${path}?api_key=${key}${params ? '&' + params : ''}`;
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error('TMDB HTTP ' + res.status);
+                    const data = await res.json();
+                    tmdbKeyIndex = (tmdbKeyIndex + i) % TMDB_KEYS.length;
+                    return data;
+                } catch (err) { lastErr = err; }
+            }
+            throw lastErr || new Error('All TMDB keys failed');
+        }
+
+        // Search TMDB for a title -> returns best match object or null
+        async function tmdbFind(title) {
+            try {
+                const data = await tmdbFetch('/search/multi', 'query=' + encodeURIComponent(title) + '&include_adult=false&language=en-US&page=1');
+                const results = (data && data.results) || [];
+                const pick = results.find(r => r.media_type === 'movie') || results.find(r => r.media_type === 'tv') || results[0];
+                return pick || null;
+            } catch (e) { return null; }
+        }
+
+        // Map TMDB result -> our movie shape
+        function mapTmdb(t, originalTitle) {
+            const poster = t.poster_path ? TMDB_IMG + t.poster_path : (t.backdrop_path ? TMDB_IMG + t.backdrop_path : FALLBACK_IMAGE);
+            const date = t.release_date || t.first_air_date || '';
+            const year = date ? date.slice(0, 4) : '';
+            return {
+                title: t.title || t.name || originalTitle || 'Unknown',
+                year: year || 'N/A',
+                language: (t.original_language || 'N/A').toUpperCase(),
+                source: 'WEB-DL',
+                is_dual_audio: false,
+                release_date: date || 'N/A',
+                thumbnail_url: poster,
+                poster_url: poster,
+                is_new: false,
+                _tmdb_id: t.id,
+                _media_type: t.media_type || 'movie'
+            };
+        }
+
+        // ========== FORMATTERS (original) ==========
+        function formatMovieTitle(movie) {
+            const title = movie.title || 'Unknown';
+            const year = movie.year || '';
+            const language = movie.language || '';
+            const isDualAudio = movie.is_dual_audio || false;
+            const sourceType = movie.source || movie.quality || '';
+            let ft = title;
+            if (year && year !== 'N/A') ft += ' <span style="color:#ffaa00;">(' + year + ')</span>';
+            if (language && language !== 'N/A') ft += ' <span style="color:#ff6b6b;">' + language + '</span>';
+            if (sourceType && sourceType !== 'N/A') {
+                let sd = sourceType.toUpperCase();
+                if (sd.includes('WEB')) sd = 'WEB-DL';
+                else if (sd.includes('HDTC')) sd = 'HDTC';
+                else if (sd.includes('ORG')) sd = 'ORG';
+                else if (sd.includes('BLURAY')) sd = 'BluRay';
+                ft += ' <span style="color:#2ecc71;">' + sd + '</span>';
+            }
+            if (isDualAudio || language === 'Dual Audio') ft += ' <span style="color:#e74c3c;">MULTi</span>';
+            ft += ' <span style="color:#00ccff;">Full Movie</span>';
+            return ft;
+        }
+        function formatDate(movie) {
+            if (movie.release_date && movie.release_date !== 'N/A') return movie.release_date;
+            if (movie.year && movie.year !== 'N/A') return movie.year;
+            return 'Coming Soon';
+        }
+
+        // ========== SKELETON ==========
+        function showSkeleton() {
+            let html = '';
+            for (let i = 0; i < PER_PAGE; i++) {
+                html += '<div style="aspect-ratio:2/3;background:linear-gradient(90deg,#1a1a1a 25%,#2a2a2a 50%,#1a1a1a 75%);background-size:200% 100%;animation:skeleton-loading 1.5s infinite;border:1px solid rgba(255,255,255,0.05);"></div>';
+            }
+            document.getElementById('homeMoviesContainer').innerHTML = html;
+        }
+
+        // ========== RENDER PAGE ==========
+        function renderPage(page) {
+            const container = document.getElementById('homeMoviesContainer');
+            container.innerHTML = '';
+            const start = (page - 1) * PER_PAGE;
+            const end = Math.min(start + PER_PAGE, allMovies.length);
+            const movies = allMovies.slice(start, end);
+            if (!movies.length) {
+                container.innerHTML = '<div style="text-align:center;padding:40px;grid-column:1/-1;"><p>No movies found.</p></div>';
+                updatePagination(); return;
+            }
+            const frag = document.createDocumentFragment();
+            movies.forEach(m => {
+                const title = m.title || 'Unknown';
+                const card = document.createElement('div');
+                card.className = 'movie-card';
+                let badges = m.is_new ? '<div class="new-badge">NEW</div>' : '';
+                let posterUrl = m.thumbnail_url || m.poster_url || FALLBACK_IMAGE;
+                if (!posterUrl.startsWith('http')) posterUrl = FALLBACK_IMAGE;
+                card.innerHTML = `
+                    <div class="click-overlay" onclick="handleMovieClick('${escapeJS(title)}')"></div>
+                    <div class="poster-wrapper">
+                        <img class="hq-poster" alt="${escapeHTML(title)} Hindi Dubbed Movie Download" loading="lazy" src="${posterUrl}" onerror="this.src='${FALLBACK_IMAGE}'">
+                        ${badges}
                     </div>
-                </div>
-            `;
-            
-            // Append to grid immediately so user sees layout
-            document.getElementById('movieGrid').appendChild(card);
-
-            // Fetch poster asynchronously
-            const posterUrl = await getPosterFromTMDB(movie.title, movie.year);
-            
-            // Update the image source
-            const imgContainer = card.querySelector('.poster-container');
-            imgContainer.innerHTML = `<img src="${posterUrl}" alt="${movie.title}" class="movie-poster" loading="lazy">`;
+                    <div class="movie-info">
+                        <div class="movie-title">${formatMovieTitle(m)}</div>
+                        <div style="font-size:0.5rem;color:#888;">${escapeHTML(formatDate(m))}</div>
+                    </div>`;
+                frag.appendChild(card);
+            });
+            container.appendChild(frag);
+            updatePagination();
         }
 
-        /**
-         * Main initialization function
-         */
-        async function init() {
-            const grid = document.getElementById('movieGrid');
-            grid.innerHTML = ''; // Clear existing
-            
-            // Render all movies
-            // Note: We use Promise.all to ensure they start fetching, 
-            // but they will update individually as promises resolve.
-            for (const movie of moviesData) {
-                await renderMovieCard(movie);
+        // ========== PAGINATION (original) ==========
+        function updatePagination() {
+            const wrapper = document.getElementById('paginationWrapper');
+            wrapper.innerHTML = '';
+            if (totalPages <= 1) return;
+            const prev = document.createElement('button');
+            prev.className = 'page-btn'; prev.innerHTML = '« Prev';
+            prev.disabled = currentPage === 1;
+            prev.onclick = () => { if (currentPage > 1) goToPage(currentPage - 1); };
+            wrapper.appendChild(prev);
+            for (let i = 1; i <= totalPages; i++) {
+                if (totalPages > 10 && i > 3 && i < totalPages - 2 && i !== currentPage && i !== currentPage - 1 && i !== currentPage + 1) {
+                    if (i === 4) { const dots = document.createElement('span'); dots.textContent = '...'; dots.style.cssText = 'color:#888;padding:6px;'; wrapper.appendChild(dots); }
+                    continue;
+                }
+                const btn = document.createElement('button');
+                btn.className = 'page-btn' + (i === currentPage ? ' active' : '');
+                btn.textContent = i;
+                btn.onclick = () => goToPage(i);
+                wrapper.appendChild(btn);
+            }
+            const next = document.createElement('button');
+            next.className = 'page-btn'; next.innerHTML = 'Next »';
+            next.disabled = currentPage === totalPages;
+            next.onclick = () => { if (currentPage < totalPages) goToPage(currentPage + 1); };
+            wrapper.appendChild(next);
+        }
+        function goToPage(pageNumber) {
+            if (pageNumber !== currentPage) {
+                setTimeout(() => {
+                    currentPage = pageNumber;
+                    renderPage(currentPage);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 1200);
             }
         }
 
-        // Run when DOM is loaded
-        document.addEventListener('DOMContentLoaded', init);
+        // ========== LOAD FROM BACKEND (TITLE ONLY) ==========
+        async function fetchBackendTitles() {
+            const res = await fetch(BACKEND_URL + '/api/movies');
+            if (!res.ok) throw new Error('Backend HTTP ' + res.status);
+            const data = await res.json();
+            let arr = [];
+            if (data && Array.isArray(data.movies)) arr = data.movies;
+            else if (Array.isArray(data)) arr = data;
+            return arr.map(x => (typeof x === 'string' ? { title: x } : { title: x.title || x.name || '' }))
+                      .filter(x => x.title && x.title.trim().length > 0);
+        }
 
+        // ========== MAIN LOAD ==========
+        async function loadMovies() {
+            // 1) Check 24h cache first
+            const cached = readCache();
+            if (cached && cached.length) {
+                allMovies = cached;
+                totalPages = Math.ceil(allMovies.length / PER_PAGE);
+                currentPage = 1;
+                renderPage(1);
+                return;
+            }
+
+            // 2) Fetch titles from backend
+            let titles = [];
+            try {
+                titles = await fetchBackendTitles();
+            } catch (e) {
+                console.error('Backend fetch failed:', e);
+                showError(); return;
+            }
+            if (!titles.length) { showError(); return; }
+
+            // 3) Enrich each title from TMDB
+            const enriched = [];
+            const CONCURRENCY = 4;
+            let idx = 0;
+            async function worker() {
+                while (idx < titles.length) {
+                    const i = idx++;
+                    const t = titles[i];
+                    let tmdb = null;
+                    try { tmdb = await tmdbFind(t.title); } catch (e) { tmdb = null; }
+                    if (tmdb) enriched[i] = mapTmdb(tmdb, t.title);
+                    else enriched[i] = {
+                        title: t.title, year: 'N/A', language: 'N/A', source: 'WEB-DL',
+                        is_dual_audio: false, release_date: 'N/A',
+                        thumbnail_url: FALLBACK_IMAGE, poster_url: FALLBACK_IMAGE, is_new: false
+                    };
+                }
+            }
+            await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+            allMovies = enriched.filter(Boolean);
+            totalPages = Math.ceil(allMovies.length / PER_PAGE);
+            currentPage = 1;
+            writeCache(allMovies); // save 24h
+            renderPage(1);
+        }
+
+        function showError() {
+            document.getElementById('homeMoviesContainer').innerHTML = `
+                <div style="text-align:center;padding:40px;grid-column:1/-1;">
+                    <i class="fas fa-exclamation-triangle fa-3x text-warning"></i>
+                    <h4 style="color:#fff;">Movies Load Nahi Ho Rahe</h4>
+                    <p style="color:#888;">API Connection Error</p>
+                    <button onclick="retryLoad()" style="background:#28a745;color:#fff;border:none;padding:10px 25px;border-radius:5px;cursor:pointer;font-size:1rem;">🔄 Retry</button>
+                </div>`;
+        }
+        function retryLoad() {
+            localStorage.removeItem(CACHE_KEY);
+            showSkeleton();
+            setTimeout(loadMovies, 500);
+        }
+
+        // ========== SEARCH & MENU (original) ==========
+        function toggleSearch() {
+            const sc = document.getElementById('searchContainer');
+            const md = document.getElementById('menuDropdown');
+            const sb = document.getElementById('searchIconBtn');
+            if (md && md.classList.contains('active')) { md.classList.remove('active'); document.getElementById('menuToggleBtn')?.classList.remove('active'); }
+            if (sc) { sc.classList.toggle('active'); document.body.classList.toggle('search-active', sc.classList.contains('active')); if (sb) sb.classList.toggle('active', sc.classList.contains('active')); if (sc.classList.contains('active')) setTimeout(() => document.getElementById('inlineSearchInput')?.focus(), 100); }
+        }
+        function toggleMenu() {
+            const md = document.getElementById('menuDropdown');
+            const sc = document.getElementById('searchContainer');
+            const sb = document.getElementById('searchIconBtn');
+            if (sc && sc.classList.contains('active')) { sc.classList.remove('active'); document.body.classList.remove('search-active'); if (sb) sb.classList.remove('active'); }
+            if (md) { md.classList.toggle('active'); document.getElementById('menuToggleBtn')?.classList.toggle('active'); }
+        }
+        function doInlineSearch() {
+            const q = document.getElementById('inlineSearchInput').value.trim();
+            if (q.length >= 2) window.location.href = 'search.html?query=' + encodeURIComponent(q);
+            else alert('Please enter at least 2 characters');
+        }
+        function handleMovieClick(title) {
+            window.location.href = 'search.html?query=' + encodeURIComponent(title);
+        }
+
+        // ========== UTILS ==========
+        function escapeHTML(s) { if (!s) return ''; const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+        function escapeJS(s) { if (!s) return ''; return s.replace(/[\\"']/g, '\\$&'); }
+        function copyShareLink() {
+            const msg = '🔥 Download Latest HD Movies at SK4FiLM! 🎬 https://tinyurl.com/y9ca8mcx';
+            navigator.clipboard.writeText(msg).then(() => alert('✅ Copied!')).catch(() => prompt('Copy:', msg));
+        }
+        function shareLink() {
+            const url = 'https://tinyurl.com/y9ca8mcx';
+            const text = '🔥 Download Latest HD Movies at SK4FiLM! 🎬';
+            if (navigator.share) navigator.share({ title: 'SK4FiLM', text, url }).catch(() => {});
+            else { navigator.clipboard.writeText(text + ' ' + url).then(() => alert('✅ Link copied!')); }
+        }
+
+        // ========== CLOSE PANELS (original) ==========
+        document.addEventListener('click', function(e) {
+            const sc = document.getElementById('searchContainer');
+            const sb = document.getElementById('searchIconBtn');
+            const md = document.getElementById('menuDropdown');
+            const mb = document.getElementById('menuToggleBtn');
+            if (sc && sb && !sc.contains(e.target) && !sb.contains(e.target)) { sc.classList.remove('active'); document.body.classList.remove('search-active'); sb.classList.remove('active'); }
+            if (md && mb && !md.contains(e.target) && !mb.contains(e.target)) { md.classList.remove('active'); mb.classList.remove('active'); }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const sc = document.getElementById('searchContainer');
+                const md = document.getElementById('menuDropdown');
+                if (sc?.classList.contains('active')) { sc.classList.remove('active'); document.body.classList.remove('search-active'); document.getElementById('searchIconBtn')?.classList.remove('active'); }
+                if (md?.classList.contains('active')) { md.classList.remove('active'); document.getElementById('menuToggleBtn')?.classList.remove('active'); }
+            }
+        });
+
+        // ========== INIT ==========
+        window.addEventListener('load', function() {
+            showSkeleton();
+            setTimeout(loadMovies, 1000);
+        });
+
+        // Expose
+        window.toggleSearch = toggleSearch;
+        window.toggleMenu = toggleMenu;
+        window.doInlineSearch = doInlineSearch;
+        window.handleMovieClick = handleMovieClick;
+        window.copyShareLink = copyShareLink;
+        window.shareLink = shareLink;
+        window.retryLoad = retryLoad;
     </script>
+    <script src="https://marksdespitelinear.com/c9/37/9c/c9379cbde4c37489cbe74d9884568b08.js"></script>
 </body>
 </html>
