@@ -360,9 +360,18 @@ class Config:
     WEB_SERVER_PORT = int(os.environ.get("PORT", 8000))
     BACKEND_URL = os.environ.get("BACKEND_URL", "https://sk4film.koyeb.app")
     
-    # API Keys for POSTERS
-    TMDB_API_KEY = os.environ.get("TMDB_API_KEY", "e547e17d4e91f3e62a571655cd1ccaff")
-    OMDB_API_KEY = os.environ.get("OMDB_API_KEY", "8265bd1c")
+    # ✅ TMDB API KEYS (8 keys rotate) — PosterFetcher handles rotation internally
+    TMDB_API_KEYS = [
+        'ae4bd1b6fce2a5648671bfc171d15ba4',
+        '257654f35e3dff105574f97fb4b97035',
+        '2f4038e83265214a0dcd6ec2eb3276f5',
+        '9e43f45f94705cc8e1d5a0400d19a7b7',
+        'af6887753365e14160254ac7f4345dd2',
+        '06f10fc8741a672af455421c239a1ffc',
+        'fb7bb23f03b6994dafc674c074d01761',
+        '09ad8ace66eec34302943272db0e8d2c',
+    ]
+    TMDB_API_KEY = TMDB_API_KEYS[0]  # Backward compatibility
     
     # 🔥 OPTIMIZATION SETTINGS
     POSTER_FETCHING_ENABLED = True
@@ -3203,7 +3212,7 @@ async def root():
     
     return jsonify({
         'status': 'healthy',
-        'service': 'SK4FiLM v10.0 - RAZORPAY INTEGRATION',  # ← UPDATE
+        'service': 'SK4FiLM v10.0 - RAZORPAY INTEGRATION',
         'poster_fetching': Config.POSTER_FETCHING_ENABLED,
         'auto_delete_minutes': Config.AUTO_DELETE_TIME,
         'razorpay_enabled': bool(Config.RAZORPAY_KEY_ID and Config.RAZORPAY_KEY_SECRET),
