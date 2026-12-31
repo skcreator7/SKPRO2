@@ -1019,20 +1019,13 @@
             }
         });
 
-        // ========== INIT — RENDER CACHE INSTANTLY, THEN REFRESH ==========
+        // ========== INIT — SHOW SKELETON IMMEDIATELY, THEN LOAD DATA ==========
+        // Show skeleton immediately when script loads
+        showSkeleton();
+        
+        // Then load movies (from cache or API)
         window.addEventListener('load', function() {
-            const cached = readCache();
-            if (cached && cached.length) {
-                allMovies = cached;
-                totalPages = Math.ceil(allMovies.length / PER_PAGE);
-                currentPage = 1;
-                renderPage(1);
-                console.log('⚡ Instant cache render:', allMovies.length, 'movies');
-            } else {
-                showSkeleton();
-            }
-            // Background refresh (non-blocking)
-            setTimeout(loadMovies, 300);
+            loadMovies();
         });
 
         // Expose
