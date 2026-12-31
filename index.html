@@ -210,10 +210,57 @@
             .menu-dropdown { position: absolute; top: calc(100% + 15px); right: 0; left: auto; width: 280px; }
         }
 
-        .category-strip { display: flex; flex-wrap: wrap; gap: 0px; margin: 0; padding: 8px 4px; justify-content: center; background: #000000; border-bottom: 1px solid rgba(0, 204, 255, 0.15); }
+        /* ========== SLIDING TEXT IN NAVBAR ========== */
+        .sliding-text-container {
+            position: fixed;
+            top: 69px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #0a0a0a, #1a1a1a, #0a0a0a);
+            border-bottom: 1px solid rgba(0, 204, 255, 0.2);
+            z-index: 998;
+            overflow: hidden;
+            height: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .sliding-text {
+            white-space: nowrap;
+            animation: slideText 25s linear infinite;
+            color: #e8f0f8;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding-left: 100%;
+        }
+
+        .sliding-text strong {
+            color: var(--accent);
+        }
+
+        .sliding-text .highlight {
+            color: #ffcc00;
+            font-weight: 700;
+        }
+
+        @keyframes slideText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .category-strip { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 0px; 
+            margin: 0; 
+            padding: 6px 4px; 
+            justify-content: center; 
+            background: #000000; 
+            border-bottom: 1px solid rgba(0, 204, 255, 0.15); 
+        }
 
         .cat-btn {
-            flex: 0 1 auto; padding: 7px 14px; font-size: 0.7rem; font-weight: 700;
+            flex: 0 1 auto; padding: 6px 12px; font-size: 0.65rem; font-weight: 700;
             border: none; border-radius: 0; cursor: pointer; transition: all 0.3s ease;
             text-transform: uppercase; letter-spacing: 0.5px; color: #fff;
             background: #1a1a1a; text-align: center; font-family: 'Josefin Sans', sans-serif;
@@ -232,14 +279,17 @@
         .cat-btn:nth-child(17) { background: #20c997; } .cat-btn:nth-child(18) { background: #0d6efd; }
         .cat-btn:nth-child(19) { background: #6f42c1; } .cat-btn:nth-child(20) { background: #fd7e14; }
 
-        .welcome-blurb { background: #000000; padding: 15px 15px; margin: 0; border-bottom: 1px solid rgba(0, 204, 255, 0.2); text-align: center; font-size: 0.95rem; line-height: 1.6; color: #e8f0f8; }
-        .welcome-blurb strong { color: var(--accent); }
-        .welcome-blurb .highlight { color: #ffcc00; }
+        .welcome-blurb { 
+            background: #000000; 
+            padding: 0; 
+            margin: 0; 
+            display: none;
+        }
 
         /* ========== HIGH SEO CONTENT SECTIONS ========== */
         .seo-hero-banner {
             background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 50%, #000a1a 100%);
-            padding: 30px 20px;
+            padding: 25px 15px;
             text-align: center;
             border-bottom: 2px solid var(--accent);
             position: relative;
@@ -256,13 +306,13 @@
         @keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .seo-hero-banner h1 {
             font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.4rem, 4.5vw, 2.5rem);
+            font-size: clamp(1.3rem, 4vw, 2.2rem);
             font-weight: 800;
             background: linear-gradient(90deg, #ff0000, #ffcc00, #00ccff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             position: relative; z-index: 1;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -275,7 +325,7 @@
         }
         .seo-hero-banner .count-up {
             display: inline-block;
-            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            font-size: clamp(1.6rem, 5vw, 3rem);
             font-weight: 800;
             color: #ffcc00;
             text-shadow: 0 0 20px rgba(255,204,0,0.6), 0 0 40px rgba(255,0,0,0.4);
@@ -289,25 +339,25 @@
         }
         .seo-hero-banner p {
             color: #c8d8e8;
-            font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
             max-width: 850px;
-            margin: 10px auto 0;
+            margin: 8px auto 0;
             position: relative; z-index: 1;
-            line-height: 1.7;
+            line-height: 1.6;
         }
         .seo-hero-banner .highlight-yellow { color: #ffcc00; font-weight: 700; }
         .seo-hero-banner .highlight-cyan { color: #00ccff; font-weight: 700; }
         .seo-stats {
-            display: flex; justify-content: center; gap: 15px;
-            flex-wrap: wrap; margin-top: 18px;
+            display: flex; justify-content: center; gap: 12px;
+            flex-wrap: wrap; margin-top: 15px;
             position: relative; z-index: 1;
         }
         .seo-stat-item {
             background: rgba(0, 0, 0, 0.6);
             border: 1px solid rgba(0, 204, 255, 0.3);
-            border-radius: 12px;
-            padding: 10px 18px;
-            min-width: 100px;
+            border-radius: 10px;
+            padding: 8px 15px;
+            min-width: 90px;
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
         }
@@ -318,45 +368,45 @@
         }
         .seo-stat-item .stat-number {
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.3rem; font-weight: 800;
+            font-size: 1.2rem; font-weight: 800;
             color: #ffcc00; display: block;
         }
         .seo-stat-item .stat-label {
-            font-size: 0.65rem; color: #a0b0c0;
+            font-size: 0.6rem; color: #a0b0c0;
             text-transform: uppercase; letter-spacing: 1px;
-            margin-top: 3px; display: block;
+            margin-top: 2px; display: block;
         }
 
         .seo-content-section {
             background: #0a0a0a;
-            padding: 30px 20px;
+            padding: 25px 15px;
             border-top: 1px solid rgba(0, 204, 255, 0.15);
             border-bottom: 1px solid rgba(0, 204, 255, 0.15);
             color: #d0d8e0; line-height: 1.8;
         }
         .seo-content-section h2 {
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.4rem; color: var(--accent);
-            margin-bottom: 15px; text-align: center;
+            font-size: 1.3rem; color: var(--accent);
+            margin-bottom: 12px; text-align: center;
             text-transform: uppercase; letter-spacing: 1px;
         }
         .seo-content-section h3 {
-            font-size: 1.1rem; color: #ffcc00;
-            margin-top: 22px; margin-bottom: 10px;
+            font-size: 1rem; color: #ffcc00;
+            margin-top: 18px; margin-bottom: 8px;
             border-left: 4px solid var(--primary);
-            padding-left: 12px;
+            padding-left: 10px;
         }
-        .seo-content-section p { font-size: 0.9rem; margin-bottom: 12px; color: #c8d2dc; }
-        .seo-content-section ul { padding-left: 20px; margin-bottom: 14px; }
-        .seo-content-section li { font-size: 0.88rem; margin-bottom: 7px; color: #b8c4d0; }
+        .seo-content-section p { font-size: 0.85rem; margin-bottom: 10px; color: #c8d2dc; }
+        .seo-content-section ul { padding-left: 18px; margin-bottom: 12px; }
+        .seo-content-section li { font-size: 0.83rem; margin-bottom: 6px; color: #b8c4d0; }
         .seo-content-section .keyword-badge {
             display: inline-block;
             background: #1a1a1a;
             border: 1px solid rgba(0, 204, 255, 0.3);
             border-radius: 20px;
-            padding: 3px 12px;
-            font-size: 0.75rem;
-            margin: 3px 4px;
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            margin: 2px 3px;
             color: var(--accent);
         }
 
@@ -397,12 +447,12 @@
             100% { box-shadow: 0 0 3px rgba(255, 0, 0, 0.5); }
         }
 
-        .movie-info { background: #000000; padding: 8px 5px; text-align: center; border-top: 1px solid rgba(0, 204, 255, 0.2); flex-shrink: 0; min-height: 55px; display: flex; flex-direction: column; justify-content: center; }
-        .movie-title { font-size: 0.65rem; font-weight: 700; color: #ffffff; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+        .movie-info { background: #000000; padding: 6px 4px; text-align: center; border-top: 1px solid rgba(0, 204, 255, 0.2); flex-shrink: 0; min-height: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .movie-title { font-size: 0.6rem; font-weight: 700; color: #ffffff; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
 
-        .pagination-wrapper { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; margin: 0; padding: 15px 0; background: #000000; border-top: 1px solid rgba(0, 204, 255, 0.15); }
+        .pagination-wrapper { display: flex; justify-content: center; align-items: center; gap: 4px; flex-wrap: wrap; margin: 0; padding: 12px 0; background: #000000; border-top: 1px solid rgba(0, 204, 255, 0.15); }
 
-        .page-btn { background: #1a1a1a; border: 1px solid rgba(0, 204, 255, 0.3); color: #e0e0e0; padding: 6px 14px; border-radius: 0; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.3s ease; min-width: 40px; text-align: center; }
+        .page-btn { background: #1a1a1a; border: 1px solid rgba(0, 204, 255, 0.3); color: #e0e0e0; padding: 5px 12px; border-radius: 0; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: 0.3s ease; min-width: 38px; text-align: center; }
         .page-btn.active { background: var(--accent); color: #000; box-shadow: 0 0 20px rgba(0,204,255,0.4); border-color: var(--accent); }
         .page-btn:hover:not(.active):not(:disabled) { background: #2a2a2a; transform: translateY(-2px); }
         .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -444,16 +494,16 @@
         .popup-icon-btn.live-btn:hover i { color: #ff3333; animation: none; text-shadow: 0 0 20px #ff0000; }
         .popup-icon-btn.live-btn:hover span { color: #ff6b6b; font-weight: 700; }
 
-        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; margin: 0; padding: 20px 0; font-size: 0.9rem; background: #000000; border-top: 1px solid rgba(0,204,255,0.15); }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; margin: 0; padding: 15px 0; font-size: 0.85rem; background: #000000; border-top: 1px solid rgba(0,204,255,0.15); }
         .footer-links a { color: var(--accent); text-decoration: none; transition: 0.3s ease; position: relative; }
         .footer-links a:hover { color: #fff; transform: translateY(-2px); }
-        .footer-copy { text-align: center; font-size: 0.8rem; opacity: 0.7; padding: 10px 0; background: #000000; margin: 0; }
+        .footer-copy { text-align: center; font-size: 0.75rem; opacity: 0.7; padding: 8px 0; background: #000000; margin: 0; }
         .top-ad-container { display: flex; justify-content: center; align-items: center; margin: 0; min-height: 0; background: #000000; border-bottom: 1px solid rgba(0, 204, 255, 0.15); overflow: hidden; }
 
-        .section-box { background: #000000; padding: 15px 0px; margin: 0; border: none; border-bottom: 1px solid rgba(0, 204, 255, 0.15); }
-        .info-box { background: #000000; padding: 20px; margin: 0; border-top: 1px solid rgba(0,204,255,0.15); border-bottom: 1px solid rgba(0,204,255,0.15); }
-        .disclaimer-box { background: #0a0000; padding: 15px; margin: 0; text-align: center; border-top: 1px solid rgba(255,0,0,0.3); border-bottom: 1px solid rgba(255,0,0,0.3); }
-        .native-ad-wrapper, .below-tutorial-ad { margin: 0; text-align: center; display: flex; justify-content: center; align-items: center; background: #000000; padding: 20px; border-top: 1px solid rgba(0,204,255,0.15); }
+        .section-box { background: #000000; padding: 12px 0px; margin: 0; border: none; border-bottom: 1px solid rgba(0, 204, 255, 0.15); }
+        .info-box { background: #000000; padding: 15px; margin: 0; border-top: 1px solid rgba(0,204,255,0.15); border-bottom: 1px solid rgba(0,204,255,0.15); }
+        .disclaimer-box { background: #0a0000; padding: 12px; margin: 0; text-align: center; border-top: 1px solid rgba(255,0,0,0.3); border-bottom: 1px solid rgba(255,0,0,0.3); }
+        .native-ad-wrapper, .below-tutorial-ad { margin: 0; text-align: center; display: flex; justify-content: center; align-items: center; background: #000000; padding: 15px; border-top: 1px solid rgba(0,204,255,0.15); }
 
         @keyframes skeleton-loading {
             0% { background-position: 200% 0; }
@@ -515,6 +565,13 @@
         </div>
     </nav>
 
+    <!-- ========== SLIDING TEXT BAR ========== -->
+    <div class="sliding-text-container">
+        <div class="sliding-text">
+            <strong>Welcome to SK4FiLM</strong> – latest Bollywood, South Indian, Hollywood, Dual Audio, Hindi Dubbed Movies & Web Series updates with quality tags like <span class="highlight">480p, 720p, 1080p, HEVC x265 and 4K</span>.
+        </div>
+    </div>
+
     <div class="search-container" id="searchContainer">
         <div class="search-wrapper">
             <input type="text" class="inline-search-input" id="inlineSearchInput" placeholder="Search from 1M+ movies..." onkeypress="if(event.key==='Enter') doInlineSearch()">
@@ -523,6 +580,7 @@
     </div>
 
     <div class="container-fluid p-0">
+        <!-- Categories Strip -->
         <div class="category-strip">
             <button class="cat-btn">Bollywood</button><button class="cat-btn">Hollywood</button><button class="cat-btn">South Indian</button>
             <button class="cat-btn">Hindi Dubbed</button><button class="cat-btn">Dual Audio</button><button class="cat-btn">Web Series</button>
@@ -533,8 +591,18 @@
             <button class="cat-btn">Fantasy</button><button class="cat-btn">Animation</button>
         </div>
 
-        <div class="welcome-blurb">
-            <strong>Welcome to SK4FiLM</strong> – latest Bollywood, South Indian, Hollywood, Dual Audio, Hindi Dubbed Movies & Web Series updates with quality tags like <span class="highlight">480p, 720p, 1080p, HEVC x265 and 4K</span>.
+        <!-- ========== AD PLACEMENT ========== -->
+        <div style="background: #000000; padding: 10px; text-align: center; border-bottom: 1px solid rgba(0, 204, 255, 0.2);">
+            <script>
+              atOptions = {
+                'key' : '5468e288aa04b4315e8eb86d41e05ba0',
+                'format' : 'iframe',
+                'height' : 250,
+                'width' : 300,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bancadeltempoidea.org/22/5468e288aa04b4315e8eb86d41e05ba0"></script>
         </div>
 
         <!-- ========== adcash Banner Ad ========== -->
@@ -543,11 +611,12 @@
         </div>
 
         <div class="section-box">
-            <div style="margin-bottom:15px;padding-left:12px;"><h2 style="color:var(--accent);font-size:2rem;"><i class="fas fa-film me-3" style="color:var(--primary);"></i>Latest Movies</h2></div>
+            <div style="margin-bottom:10px;padding-left:10px;"><h2 style="color:var(--accent);font-size:1.8rem;"><i class="fas fa-film me-2" style="color:var(--primary);"></i>Latest Movies</h2></div>
             <div id="homeMoviesContainer"></div>
         </div>
 
         <div class="pagination-wrapper" id="paginationWrapper"></div>
+        
         <!-- ========== NEW HIGH SEO HERO BANNER (1 MILLION+ MOVIES) ========== -->
         <div class="seo-hero-banner">
             <h1>🎬 1 Million+ Movies Available! 🎬</h1>
@@ -581,18 +650,18 @@
             </div>
         </div>
 
-        <div class="info-box"><h4 style="color:var(--accent);"><i class="fas fa-film me-2"></i>SK4FiLM Movies Collection — 1 Million+ Titles</h4><p style="font-size:0.95rem;line-height:1.7;margin-bottom:0;">SK4FiLM focuses on South Indian Hindi Dubbed movies, Bollywood releases and Hollywood Hindi content with quality labels like 480p, 720p, 1080p and HEVC. Our ever-growing library now boasts over <strong>1 Million+ movies and web series</strong>, making it the ultimate destination for movie lovers worldwide.</p></div>
+        <div class="info-box"><h4 style="color:var(--accent);font-size:1.1rem;"><i class="fas fa-film me-2"></i>SK4FiLM Movies Collection — 1 Million+ Titles</h4><p style="font-size:0.9rem;line-height:1.6;margin-bottom:0;">SK4FiLM focuses on South Indian Hindi Dubbed movies, Bollywood releases and Hollywood Hindi content with quality labels like 480p, 720p, 1080p and HEVC. Our ever-growing library now boasts over <strong>1 Million+ movies and web series</strong>, making it the ultimate destination for movie lovers worldwide.</p></div>
 
         <div class="native-ad-wrapper"><script async="async" data-cfasync="false" src="https://marksdespitelinear.com/8e6b2cb779703d534d3f31653550d640/invoke.js"></script>
 <div id="container-8e6b2cb779703d534d3f31653550d640"></div>
 </div>
 
         <div class="section-box">
-            <h2 style="color:var(--accent);text-align:center;"><i class="fas fa-play-circle me-2"></i>Tutorial Videos</h2>
-            <div class="row gy-4 mt-2 px-2">
-                <div class="col-md-4"><div style="background:#0a0a0a;padding:15px;"><h5 style="color:var(--accent);">How to Search</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/PSQ9_KLzm8s" allowfullscreen></iframe></div></div></div>
-                <div class="col-md-4"><div style="background:#0a0a0a;padding:15px;"><h5 style="color:var(--accent);">StreamNet Link</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/fVL7DfhnwWM" allowfullscreen></iframe></div></div></div>
-                <div class="col-md-4"><div style="background:#0a0a0a;padding:15px;"><h5 style="color:var(--accent);">DiskWala Link</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/ZNKeL-pcIDw" allowfullscreen></iframe></div></div></div>
+            <h2 style="color:var(--accent);text-align:center;font-size:1.3rem;"><i class="fas fa-play-circle me-2"></i>Tutorial Videos</h2>
+            <div class="row gy-3 mt-2 px-2">
+                <div class="col-md-4"><div style="background:#0a0a0a;padding:12px;"><h5 style="color:var(--accent);font-size:1rem;">How to Search</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/PSQ9_KLzm8s" allowfullscreen></iframe></div></div></div>
+                <div class="col-md-4"><div style="background:#0a0a0a;padding:12px;"><h5 style="color:var(--accent);font-size:1rem;">StreamNet Link</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/fVL7DfhnwWM" allowfullscreen></iframe></div></div></div>
+                <div class="col-md-4"><div style="background:#0a0a0a;padding:12px;"><h5 style="color:var(--accent);font-size:1rem;">DiskWala Link</h5><div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/ZNKeL-pcIDw" allowfullscreen></iframe></div></div></div>
             </div>
         </div>
 
@@ -679,7 +748,7 @@
             A: Yes! If you can't find a movie in our 1M+ collection, contact us and we'll try to add it.</p>
 
             <h3>⚠️ Disclaimer</h3>
-            <p style="font-size:0.85rem;color:#a0a8b0;">
+            <p style="font-size:0.8rem;color:#a0a8b0;">
                 SK4FiLM does not host any files on its own servers. All content is provided for informational and promotional purposes only. We strongly recommend users to purchase and watch movies through official platforms. If you are a copyright owner and believe your content is being shared illegally, please contact us for immediate removal.
             </p>
         </section>
@@ -696,7 +765,7 @@
 <script src="https://marksdespitelinear.com/5eeff77465f7a3e836837a43aaf6e8e7/invoke.js"></script>
 </div>
 
-        <div class="disclaimer-box"><p style="margin-bottom:0;"><strong><i class="fas fa-exclamation-triangle me-2"></i>Disclaimer:</strong> This Site Does Not Store Any File On The Server, It Only Links To Media Files Which Are Already Hosted on Telegram or Internet.</p></div>
+        <div class="disclaimer-box"><p style="margin-bottom:0;font-size:0.8rem;"><strong><i class="fas fa-exclamation-triangle me-2"></i>Disclaimer:</strong> This Site Does Not Store Any File On The Server, It Only Links To Media Files Which Are Already Hosted on Telegram or Internet.</p></div>
 
         <div class="footer-links"><a href="/about.html">About Us</a><a href="/contact.html">Contact Us</a><a href="/dmca.html">DMCA</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div>
         <div class="footer-copy">Copyright © 2026. Created by <strong style="color:var(--accent);">SK4FiLM Team</strong> | 1 Million+ Movies Available | 480p, 720p, 1080p, 4K</div>
@@ -716,7 +785,7 @@
     </div>
 
     <footer>
-        <div style="display:flex;justify-content:center;padding:20px 0;background:#000;">
+        <div style="display:flex;justify-content:center;padding:15px 0;background:#000;">
             <div id="adFooterDesktop">
                 <script type="text/javascript">atOptions={'key':'3118cf3c0d1d908e59d96fac6de40e1f','format':'iframe','height':90,'width':728,'params':{}};</script>
                 <script type="text/javascript" src="//marksdespitelinear.com/3118cf3c0d1d908e59d96fac6de40e1f/invoke.js"></script>
