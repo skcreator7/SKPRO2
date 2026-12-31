@@ -50,11 +50,12 @@
         /* Ad Popup Modal Styles */
         #adPopupOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);z-index:100000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
         #adPopupOverlay.active{display:flex}
-        .ad-popup-container{position:relative;background:#000;border:1px solid #1a1a1a;border-radius:8px;padding:20px;max-width:95vw;max-height:95vh;overflow:auto;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(0,204,255,.15)}
-        .ad-popup-close{position:absolute;top:-15px;right:-15px;width:36px;height:36px;background:#ff0000;border:2px solid #fff;border-radius:50%;color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:100001;transition:transform .2s;line-height:1}
+        .ad-popup-wrapper{position:relative;padding:25px;max-width:95vw;max-height:95vh;display:flex;align-items:center;justify-content:center}
+        .ad-popup-container{background:#000;border:1px solid #1a1a1a;border-radius:8px;padding:15px;overflow:auto;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(0,204,255,.15);position:relative}
+        .ad-popup-close{position:absolute;top:0;right:0;width:40px;height:40px;background:#ff0000;border:2px solid #fff;border-radius:50%;color:#fff;font-size:20px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:100002;transition:transform .2s;line-height:1}
         .ad-popup-close:hover{transform:scale(1.1);background:#cc0000}
         .ad-popup-close.visible{display:flex}
-        .ad-popup-timer{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.8);border:1px solid var(--accent);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:14px;z-index:100001;font-family:'Montserrat',sans-serif}
+        .ad-popup-timer{position:absolute;top:0;right:50px;background:rgba(0,0,0,.9);border:2px solid var(--accent);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:16px;z-index:100002;font-family:'Montserrat',sans-serif}
         #adPopupContent{min-width:300px;min-height:250px;display:flex;align-items:center;justify-content:center}
 
         .top-navbar{background:#000;backdrop-filter:blur(10px);position:fixed;top:0;left:0;right:0;height:70px;z-index:9999;box-shadow:0 2px 15px rgba(0,0,0,.8);display:flex;align-items:center;border-bottom:2px solid var(--accent)}
@@ -82,7 +83,7 @@
         #adTopDesktop,#adBottomDesktop{display:none;max-width:728px;margin:0 auto}
         #adTopMobile,#adBottomMobile{display:block;max-width:320px;margin:0 auto}
         @media(min-width:768px){#adTopDesktop,#adBottomDesktop{display:block}#adTopMobile,#adBottomMobile{display:none}.main-container{max-width:1200px;padding:8px 12px 20px}}
-        .seo-search-hero{background:linear-gradient(135deg,#0a0a0a 0%,#1a0000 50%,#000a1a 100%);padding:22px 16px;text-align:center;border:1px solid #1a1a1a;border-radius:8px;margin:10px 12px;position:relative;overflow:hidden;animation:slideDown .5s ease}
+        .seo-search-hero{background:linear-gradient(135deg,#0a0a0a 0%,#1a0000 50%,#000a1a 100%);padding:22px 16px;text-align:center;border:1px solid #1a1a1a;border-radius:8px;margin:10px 12px;position:relative;overflow:hidden}
         @media(min-width:768px){.seo-search-hero{margin:10px 0}}
         .seo-search-hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,0,0,.06) 0%,transparent 70%);animation:rotateGlow 18s linear infinite}
         @keyframes rotateGlow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
@@ -115,7 +116,7 @@
         .tutorial-card h5{color:var(--accent);font-size:.9rem;margin-bottom:10px;font-weight:700;display:flex;align-items:center;gap:6px}
         .tutorial-card .ratio{border-radius:4px;overflow:hidden;border:1px solid #1a1a1a}
         .tutorial-card p{font-size:.75rem;color:#a0b0c0;margin-top:8px;line-height:1.5}
-        .imdb-info-container{background:#0a0a0a;border:1px solid #1a1a1a;padding:16px;margin:10px 0;width:100%;animation:slideDown .5s ease}
+        .imdb-info-container{background:#0a0a0a;border:1px solid #1a1a1a;padding:16px;margin:10px 0;width:100%}
         .imdb-layout{display:flex;flex-direction:column;gap:16px}
         @media(min-width:600px){.imdb-layout{flex-direction:row;align-items:flex-start}}
         .imdb-poster-col{flex-shrink:0;width:100%;max-width:300px;margin:0 auto}
@@ -139,11 +140,10 @@
         .imdb-loading{text-align:center;padding:30px;color:var(--imdb-gold);background:#0a0a0a}
         .imdb-loading .spinner{border-color:#1a1a1a;border-top-color:var(--imdb-gold)}
         #resultsContainer{display:flex;flex-direction:column;gap:0;margin:0;width:100%;background:#000}
-        .result-card{background:#000;border-bottom:1px solid #1a1a1a;padding:16px 12px;width:100%;box-shadow:none;animation:fadeIn .5s ease;transition:background .2s ease}
+        .result-card{background:#000;border-bottom:1px solid #1a1a1a;padding:16px 12px;width:100%;box-shadow:none;transition:background .2s ease}
         @media(min-width:768px){.result-card{padding:16px}}
         .result-card:first-child{border-top:1px solid #1a1a1a}
         .result-card:hover{background:#0a0a0a;position:relative;z-index:10}
-        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
         .result-thumbnail-top{width:100%;aspect-ratio:16/9;overflow:hidden;margin-bottom:12px;background:#0a0a0a}
         .thumbnail-container{width:100%;height:100%;position:relative;cursor:pointer}
         .thumbnail-container img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
@@ -167,8 +167,7 @@
         .btn-stream-now:hover,.btn-download-main:hover{box-shadow:0 5px 15px rgba(0,0,0,.5)}
         .btn-stream-now{background:linear-gradient(45deg,#ff416c,#ff4b2b);border:none;font-family:'Josefin Sans',sans-serif}
         .btn-download-main{background:linear-gradient(45deg,#28a745,#20c997);font-family:'Josefin Sans',sans-serif}
-        .quality-dropdown{display:none;background:#0a0a0a;border:1px solid #1a1a1a;padding:10px;margin-top:6px;border-radius:4px;animation:slideDown .3s ease}
-        @keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+        .quality-dropdown{display:none;background:#0a0a0a;border:1px solid #1a1a1a;padding:10px;margin-top:6px;border-radius:4px}
         .action-btn-wrap{display:flex;flex-direction:column;flex:1}
         .quality-option-2click{padding:10px 12px;border-radius:4px;color:#fff;font-weight:600;font-size:14px;text-align:center;cursor:pointer;border:none;margin:4px;display:inline-block;transition:all .2s;font-family:'Josefin Sans',sans-serif}
         .quality-option-2click:active{transform:scale(.95)}
@@ -188,8 +187,7 @@
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
         #redirectOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:none;align-items:center;justify-content:center;z-index:999999;backdrop-filter:blur(10px)}
         #redirectOverlay.active{display:flex}
-        .redirect-content{text-align:center;background:#0a0a0a;padding:40px 30px;border:2px solid #1a1a1a;max-width:350px;width:90%;animation:slideUp .5s ease}
-        @keyframes slideUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+        .redirect-content{text-align:center;background:#0a0a0a;padding:40px 30px;border:2px solid #1a1a1a;max-width:350px;width:90%}
         .redirect-content i{font-size:60px;color:#00ccff;margin-bottom:20px;animation:bounce 1s infinite}
         @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
         .redirect-timer{font-size:48px;font-weight:800;color:#00ccff;margin:20px 0}
@@ -216,10 +214,12 @@
 
 <!-- Ad Popup Modal -->
 <div id="adPopupOverlay">
-    <div class="ad-popup-container">
+    <div class="ad-popup-wrapper">
         <button class="ad-popup-close" id="adPopupClose" onclick="closeAdPopup()">✕</button>
         <div class="ad-popup-timer" id="adPopupTimer">10</div>
-        <div id="adPopupContent"></div>
+        <div class="ad-popup-container">
+            <div id="adPopupContent"></div>
+        </div>
     </div>
 </div>
 
@@ -320,7 +320,6 @@ function showAdPopup(){
     const timerEl=document.getElementById('adPopupTimer');
     if(!overlay||!content)return;
     
-    // Reset state
     content.innerHTML='';
     closeBtn.classList.remove('visible');
     timerEl.style.display='flex';
@@ -328,7 +327,6 @@ function showAdPopup(){
     overlay.classList.add('active');
     document.body.style.overflow='hidden';
     
-    // Inject ad script
     content.innerHTML='<div id="container-a91ad92b5ff942f52b29d220333b7bbc"></div>';
     const s=document.createElement('script');
     s.async=true;
@@ -337,7 +335,6 @@ function showAdPopup(){
     s.src='https://bellnewyork.org/21/a91ad92b5ff942f52b29d220333b7bbc';
     content.appendChild(s);
     
-    // Start countdown
     let count=10;
     if(adPopupTimer)clearInterval(adPopupTimer);
     adPopupTimer=setInterval(()=>{
@@ -366,7 +363,7 @@ function triggerAdPopupIfNew(){
 }
 
 // ========== MENU ==========
-function toggleMenu(){const d=document.getElementById('menuDropdown');if(!d)return;d.style.display=d.style.display==='block'?'none':'block';if(d.style.display==='block')d.style.animation='slideUp .3s ease'}
+function toggleMenu(){const d=document.getElementById('menuDropdown');if(!d)return;d.style.display=d.style.display==='block'?'none':'block'}
 document.addEventListener('click',function(e){const b=document.getElementById('menuToggleBtn'),d=document.getElementById('menuDropdown');if(b&&d&&!b.contains(e.target)&&!d.contains(e.target))d.style.display='none'});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){const d=document.getElementById('menuDropdown');if(d)d.style.display='none'}});
 
@@ -412,7 +409,7 @@ async function fetchIMDbInfo(t,y=''){
     }catch(e){console.error('IMDb error:',e);return null}
 }
 
-// ========== RENDER IMDB (NO TRAILER) ==========
+// ========== RENDER IMDB ==========
 function renderIMDbInfo(d){
     if(!d)return'';
     const rating=d.imdbRating!=='N/A'?d.imdbRating:'N/A';
@@ -444,7 +441,6 @@ function renderIMDbInfo(d){
     h+='<div class="imdb-right-col">';
     h+=`<h2 class="imdb-title">${escapeHtml(title)}</h2>`;
     h+=`<span class="imdb-year-badge"><i class="far fa-calendar-alt me-1"></i>${year}</span>`;
-    
     h+='<div class="imdb-synopsis"><div class="imdb-synopsis-title"><i class="fas fa-book-open me-2"></i>Short Story / Synopsis</div>';
     h+=`<div class="imdb-synopsis-text">${plot}</div></div>`;
     h+='</div></div></div>';
@@ -460,7 +456,6 @@ function getValidSearchQuery(){const s=document.getElementById('searchInput');re
 function triggerBackgroundSmartlink(){try{const l=document.createElement('a');l.href=SMARTLINK_LINK;l.target='_blank';l.rel='noopener noreferrer';l.style.display='none';document.body.appendChild(l);l.click();document.body.removeChild(l);const sc=document.getElementById('smartlinkContainer');if(sc){const f=document.createElement('iframe');f.src=SMARTLINK_LINK;f.style.cssText='width:0;height:0;border:none;opacity:0;position:absolute;pointer-events:none';sc.innerHTML='';sc.appendChild(f)}}catch(e){console.error('Smartlink error:',e)}}
 
 async function performSearchWithPopup(page=1){
-    // Trigger ad popup on search if not shown yet
     triggerAdPopupIfNew();
     
     const rc=document.getElementById('resultsContainer'),ri=document.getElementById('resultsInfo'),pc=document.getElementById('paginationContainer'),ic=document.getElementById('imdbInfoContainer');
@@ -527,7 +522,6 @@ const sb=document.getElementById('searchButton'),si=document.getElementById('sea
 if(sb){sb.addEventListener('click',e=>{e.preventDefault();performSearchWithPopup(1)});sb.addEventListener('touchend',e=>{e.preventDefault();performSearchWithPopup(1)})}
 if(si){si.addEventListener('keypress',e=>{if(e.key==='Enter'){e.preventDefault();performSearchWithPopup(1)}});si.addEventListener('keydown',e=>{if(e.key==='Escape'){si.value='';si.blur()}})}
 
-// Trigger ad popup on page load
 window.addEventListener('load',()=>{
     const p=new URLSearchParams(window.location.search),q=p.get('query'),pg=parseInt(p.get('page'))||1;
     if(q&&si){si.value=q;performSearchWithPopup(pg)}
