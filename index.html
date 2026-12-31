@@ -825,7 +825,7 @@
     <script>
         // ========== CONFIGURATION ==========
         const BACKEND_URL = 'https://sk4film.koyeb.app';
-        const TMDB_API_KEY = 'fb7bb23f03b6994dafc674c074d01761'; // ⚠️ Yahan apni TMDB API Key dalein
+        const TMDB_API_KEY = 'fb7bb23f03b6994dafc674c074d01761'; // ✅ Your API Key Added
         const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w300';
         const FALLBACK_IMAGE = 'https://iili.io/fAeIwv9.th.png';
         const AD_LINK = 'https://marksdespitelinear.com/pz4bcvup6?key=125e9e8790baed0c56479946bbd5e475';
@@ -909,32 +909,61 @@
             document.getElementById('homeMoviesContainer').innerHTML = html;
         }
 
-        // ========== GET TMDB POSTER URL ==========
-        function getTmdbPosterUrl(tmdbId) {
-            if (!tmdbId || tmdbId === 'N/A' || tmdbId === null) return null;
-            return `${TMDB_IMAGE_BASE}${tmdbId}`;
+        // ========== SMART TMDB POSTER LOADER ==========
+        async function getSmartPosterUrl(movie) {
+            // 1. Try direct TMDB ID first (Fastest)
+            if (movie.tmdb_id && movie.tmdb_id !== 'N/A') {
+                let id = movie.tmdb_id.toString().replace(/^\//, ''); // Remove leading slash if present
+                // Check if it looks like a full path (contains /)
+                if (id.includes('/')) {
+                    id = id.split('/').pop(); // Extract just the filename/ID part
+                }
+                return `${TMDB_IMAGE_BASE}${id}`;
+            }
+
+            // 2. Fallback: Search TMDB by Title (Slower but reliable)
+            if (movie.title && movie.title !== 'Unknown') {
+                try {
+                    const cleanTitle = movie.title.replace(/\(\d{4}\)/g, '').trim(); // Remove year for better search
+                    const res = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}&include_adult=false`);
+                    const data = await res.json();
+                    
+                    if (data.results && data.results.length > 0 && data.results[0].poster_path) {
+                        return `${TMDB_IMAGE_BASE}${data.results[0].poster_path}`;
+                    }
+                } catch (e) {
+                    console.warn('TMDB Search failed for:', movie.title);
+                }
+            }
+
+            return null;
         }
 
         // ========== RENDER PAGE ==========
-        function renderPage(page) {
+        async function renderPage(page) {
             const container = document.getElementById('homeMoviesContainer');
             container.innerHTML = '';
             const start = (page - 1) * PER_PAGE;
             const end = Math.min(start + PER_PAGE, allMovies.length);
             const movies = allMovies.slice(start, end);
+            
             if (!movies.length) {
                 container.innerHTML = '<div style="text-align:center;padding:40px;grid-column:1/-1;"><p>No movies found.</p></div>';
                 updatePagination(); return;
             }
+
             const frag = document.createDocumentFragment();
-            movies.forEach(m => {
+            
+            // Load posters asynchronously for better UX
+            const renderPromises = movies.map(async (m) => {
                 const title = m.title || 'Unknown';
                 const card = document.createElement('div');
                 card.className = 'movie-card';
                 let badges = m.is_new ? '<div class="new-badge">NEW</div>' : '';
                 
-                // Get poster URL from TMDB ID
-                let posterUrl = getTmdbPosterUrl(m.tmdb_id) || FALLBACK_IMAGE;
+                // Get poster URL using smart loader
+                let posterUrl = await getSmartPosterUrl(m);
+                if (!posterUrl) posterUrl = FALLBACK_IMAGE;
 
                 const img = document.createElement('img');
                 img.className = 'hq-poster';
@@ -972,6 +1001,8 @@
                 card.appendChild(info);
                 frag.appendChild(card);
             });
+
+            await Promise.all(renderPromises);
             container.appendChild(frag);
             updatePagination();
         }
