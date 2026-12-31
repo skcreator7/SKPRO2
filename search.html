@@ -218,6 +218,73 @@
         .search-btn:hover { background: linear-gradient(45deg, #ff3333, #3388ff); }
         .search-btn:active { transform: scale(0.95); }
         
+        /* ========== TRENDING SECTION ========== */
+        .trending-section {
+            margin: 10px 12px;
+            padding: 15px;
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+        }
+        @media (min-width: 768px) {
+            .trending-section { margin: 10px 0; }
+        }
+        .trending-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: var(--imdb-gold);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+        }
+        .trending-card {
+            background: #000;
+            border: 1px solid #1a1a1a;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .trending-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,204,255,0.2);
+        }
+        .trending-poster {
+            width: 100%;
+            aspect-ratio: 2/3;
+            object-fit: cover;
+            background: #111;
+        }
+        .trending-info {
+            padding: 8px;
+        }
+        .trending-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+        .trending-meta {
+            font-size: 0.65rem;
+            color: #888;
+            display: flex;
+            justify-content: space-between;
+        }
+        .trending-rating { color: var(--imdb-gold); }
+
         /* ========== HIGH SEO HERO BANNER ========== */
         .seo-search-hero {
             background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 50%, #000a1a 100%);
@@ -313,49 +380,6 @@
             font-size: 0.58rem; color: #a0b0c0;
             text-transform: uppercase; letter-spacing: 0.8px;
             margin-top: 2px; display: block;
-        }
-
-        /* ========== SEO POPULAR SEARCHES CHIPS ========== */
-        .seo-popular-searches {
-            background: #0a0a0a;
-            border: 1px solid #1a1a1a;
-            border-radius: 8px;
-            padding: 12px;
-            margin: 10px 12px;
-        }
-        @media (min-width: 768px) {
-            .seo-popular-searches { margin: 10px 0; }
-        }
-        .seo-popular-searches .ps-title {
-            font-size: 0.75rem;
-            color: #ffcc00;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .ps-chip {
-            display: inline-block;
-            background: #000;
-            border: 1px solid rgba(0,204,255,0.25);
-            border-radius: 18px;
-            padding: 5px 12px;
-            font-size: 0.7rem;
-            color: #00ccff;
-            margin: 3px 3px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            text-decoration: none;
-        }
-        .ps-chip:hover {
-            background: #111;
-            border-color: var(--accent);
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,204,255,0.25);
         }
 
         /* ========== SEO CONTENT SECTION ========== */
@@ -473,7 +497,7 @@
             line-height: 1.5;
         }
 
-        /* IMDb Info Section */
+        /* ========== REDESIGNED IMDB INFO SECTION ========== */
         .imdb-info-container {
             background: #0a0a0a;
             border: 1px solid #1a1a1a;
@@ -483,232 +507,160 @@
             animation: slideDown 0.5s ease;
         }
         
-        @media (min-width: 768px) {
-            .imdb-info-container {
-                border-radius: 8px;
-                margin: 10px 0;
-            }
-        }
-        
-        .imdb-header {
+        .imdb-main-layout {
             display: flex;
-            align-items: flex-start;
+            flex-direction: column;
             gap: 16px;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #1a1a1a;
-            flex-wrap: wrap;
+        }
+        @media (min-width: 600px) {
+            .imdb-main-layout { flex-direction: row; }
         }
         
-        .imdb-poster-container {
+        .imdb-poster-col {
             flex-shrink: 0;
             width: 100%;
-            max-width: 200px;
+            max-width: 220px;
             margin: 0 auto;
         }
+        @media (min-width: 600px) {
+            .imdb-poster-col { width: 220px; margin: 0; }
+        }
         
-        @media (max-width: 480px) {
-            .imdb-poster-container {
-                max-width: 100%;
-            }
+        .imdb-poster-wrapper {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+            background: #000;
         }
         
         .imdb-poster {
             width: 100%;
             aspect-ratio: 2/3;
             object-fit: cover;
-            background: #000000;
-            border: 1px solid #1a1a1a;
             display: block;
         }
         
-        @media (min-width: 481px) {
-            .imdb-poster {
-                width: 200px;
-                height: 300px;
-                aspect-ratio: auto;
-            }
-            .imdb-poster-container {
-                width: auto;
-                max-width: none;
-                margin: 0;
-            }
+        .imdb-rating-overlay {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(4px);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid rgba(245, 197, 24, 0.3);
         }
+        .imdb-rating-overlay i { color: var(--imdb-gold); font-size: 12px; }
+        .imdb-rating-overlay span { color: #fff; font-weight: 700; font-size: 14px; }
         
-        .imdb-header-info {
+        .imdb-details-col {
             flex: 1;
             min-width: 0;
-            width: 100%;
         }
         
-        @media (min-width: 481px) {
-            .imdb-header-info {
-                width: auto;
-            }
-        }
-        
-        .imdb-logo-rating {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-        
-        .imdb-logo {
-            background: var(--imdb-gold);
-            color: #000;
-            font-weight: 900;
-            font-size: 20px;
-            padding: 4px 10px;
-            border-radius: 4px;
+        .imdb-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+            line-height: 1.2;
             font-family: 'Montserrat', sans-serif;
-            letter-spacing: 1px;
         }
         
-        .imdb-rating {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: #000000;
-            padding: 6px 12px;
+        .imdb-year-badge {
+            display: inline-block;
+            background: rgba(245, 197, 24, 0.15);
+            color: var(--imdb-gold);
+            padding: 2px 10px;
             border-radius: 4px;
-            border: 1px solid #1a1a1a;
-        }
-        
-        .imdb-star {
-            color: var(--imdb-gold);
-            font-size: 20px;
-        }
-        
-        .imdb-score {
-            font-size: 24px;
-            font-weight: 700;
-            color: white;
-        }
-        
-        .imdb-votes {
-            font-size: 11px;
-            color: #999;
-        }
-        
-        .imdb-movie-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: white;
-            margin: 8px 0 4px 0;
-            word-break: break-word;
-        }
-        
-        .imdb-movie-year {
-            font-size: 14px;
-            color: var(--imdb-gold);
+            font-size: 13px;
             font-weight: 600;
+            margin-bottom: 12px;
+            border: 1px solid rgba(245, 197, 24, 0.3);
         }
         
-        .imdb-details {
+        .imdb-meta-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            gap: 6px;
             margin-bottom: 12px;
         }
-        
-        @media (min-width: 600px) {
-            .imdb-details {
-                grid-template-columns: repeat(3, 1fr);
-            }
+        @media (min-width: 480px) {
+            .imdb-meta-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (min-width: 768px) {
+            .imdb-meta-grid { grid-template-columns: repeat(4, 1fr); }
         }
         
-        @media (min-width: 900px) {
-            .imdb-details {
-                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            }
-        }
-        
-        .imdb-detail-item {
-            background: #000000;
-            padding: 10px;
+        .imdb-meta-item {
+            background: #000;
+            border: 1px solid #1a1a1a;
             border-radius: 4px;
+            padding: 8px 6px;
             text-align: center;
-            border: 1px solid #1a1a1a;
-            transition: all 0.2s;
         }
-        
-        .imdb-detail-item:hover {
-            background: #111111;
-        }
-        
-        .imdb-detail-label {
-            font-size: 10px;
-            color: #888;
+        .imdb-meta-label {
+            font-size: 9px;
+            color: #666;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
-        
-        .imdb-detail-value {
-            font-size: 13px;
-            font-weight: 600;
+        .imdb-meta-value {
+            font-size: 12px;
             color: #ddd;
-        }
-        
-        .imdb-plot {
-            background: #000000;
-            padding: 12px;
-            border-radius: 4px;
-            margin-top: 12px;
-            border: 1px solid #1a1a1a;
-            border-left: 2px solid var(--imdb-gold);
-        }
-        
-        .imdb-plot-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--imdb-gold);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .imdb-plot-text {
-            font-size: 13px;
-            line-height: 1.6;
-            color: #bbb;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         
         .imdb-genres {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 10px;
+            gap: 5px;
+            margin-bottom: 12px;
         }
-        
         .imdb-genre-tag {
-            background: #000000;
-            color: #ccc;
-            padding: 4px 10px;
+            background: #000;
+            color: var(--accent);
+            padding: 3px 10px;
             border-radius: 20px;
             font-size: 11px;
-            border: 1px solid #1a1a1a;
-            transition: all 0.2s;
+            border: 1px solid rgba(0,204,255,0.3);
         }
         
-        .imdb-genre-tag:hover {
-            background: #111111;
-            border-color: #333;
-        }
-        
-        .imdb-additional-info {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
+        .imdb-trailer-container {
             margin-top: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
         }
         
-        @media (min-width: 600px) {
-            .imdb-additional-info {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .imdb-synopsis {
+            background: #000;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+            border-left: 3px solid var(--imdb-gold);
+            border: 1px solid #1a1a1a;
+        }
+        .imdb-synopsis-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--imdb-gold);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .imdb-synopsis-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #bbb;
         }
         
         .imdb-loading {
@@ -717,7 +669,6 @@
             color: var(--imdb-gold);
             background: #0a0a0a;
         }
-        
         .imdb-loading .spinner {
             border-color: #1a1a1a;
             border-top-color: var(--imdb-gold);
@@ -1158,24 +1109,29 @@
         <button class="search-btn" id="searchButton" aria-label="Search"><i class="fas fa-search"></i></button>
     </div>
 
-    <!-- ========== POPULAR SEARCHES CHIPS ========== -->
-    <div class="seo-popular-searches">
-        <div class="ps-title"><i class="fas fa-fire"></i> Popular Searches</div>
-        <span class="ps-chip" onclick="quickSearch('Animal 2023')">Animal 2023</span>
-        <span class="ps-chip" onclick="quickSearch('Jawan')">Jawan</span>
-        <span class="ps-chip" onclick="quickSearch('Pathaan')">Pathaan</span>
-        <span class="ps-chip" onclick="quickSearch('KGF Chapter 2')">KGF Chapter 2</span>
-        <span class="ps-chip" onclick="quickSearch('RRR')">RRR</span>
-        <span class="ps-chip" onclick="quickSearch('Pushpa')">Pushpa</span>
-        <span class="ps-chip" onclick="quickSearch('Leo 2023')">Leo 2023</span>
-        <span class="ps-chip" onclick="quickSearch('Salaar')">Salaar</span>
-        <span class="ps-chip" onclick="quickSearch('Dunki')">Dunki</span>
-        <span class="ps-chip" onclick="quickSearch('Tiger 3')">Tiger 3</span>
-        <span class="ps-chip" onclick="quickSearch('Oppenheimer')">Oppenheimer</span>
-        <span class="ps-chip" onclick="quickSearch('Barbie 2023')">Barbie 2023</span>
-        <span class="ps-chip" onclick="quickSearch('John Wick 4')">John Wick 4</span>
-        <span class="ps-chip" onclick="quickSearch('Fast X')">Fast X</span>
-        <span class="ps-chip" onclick="quickSearch('Mission Impossible')">Mission Impossible</span>
+    <!-- ========== TRENDING THIS MONTH SECTION ========== -->
+    <div class="trending-section" id="trendingSection">
+        <div class="trending-title"><i class="fas fa-fire-alt"></i> Trending This Month</div>
+        <div class="trending-grid" id="trendingGrid">
+            <div style="grid-column: 1/-1; text-align: center; padding: 20px; color: #666;">
+                <div class="spinner" style="width: 30px; height: 30px; border-width: 3px; margin-bottom: 10px;"></div>
+                <span style="font-size: 12px;">Loading trending movies...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== NEW AD BELOW TRENDING ========== -->
+    <div class="ad-container" style="margin: 10px 12px; min-height: 260px;">
+        <script>
+          atOptions = {
+            'key' : '5468e288aa04b4315e8eb86d41e05ba0',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bancadeltempoidea.org/22/5468e288aa04b4315e8eb86d41e05ba0"></script>
     </div>
 
     <!-- Results Info -->
@@ -1241,30 +1197,6 @@
             <li><strong>Mobile Optimized:</strong> Perfect search experience on smartphones and tablets.</li>
         </ul>
 
-        <h3>🔥 Popular Movie Searches</h3>
-        <p>
-            <span class="kw-badge">Animal 2023</span>
-            <span class="kw-badge">Jawan</span>
-            <span class="kw-badge">Pathaan</span>
-            <span class="kw-badge">KGF Chapter 2</span>
-            <span class="kw-badge">RRR</span>
-            <span class="kw-badge">Pushpa</span>
-            <span class="kw-badge">Leo 2023</span>
-            <span class="kw-badge">Salaar</span>
-            <span class="kw-badge">Dunki</span>
-            <span class="kw-badge">Tiger 3</span>
-            <span class="kw-badge">Oppenheimer</span>
-            <span class="kw-badge">Barbie 2023</span>
-            <span class="kw-badge">John Wick 4</span>
-            <span class="kw-badge">Fast X</span>
-            <span class="kw-badge">Mission Impossible</span>
-            <span class="kw-badge">South Indian Hindi Dubbed</span>
-            <span class="kw-badge">Tamil Dubbed Movies</span>
-            <span class="kw-badge">Telugu Hindi Dubbed</span>
-            <span class="kw-badge">Web Series Download</span>
-            <span class="kw-badge">HEVC x265 Movies</span>
-        </p>
-
         <h3>📥 How to Search &amp; Download from 1 Million+ Library?</h3>
         <ul>
             <li><strong>Step 1:</strong> Type the movie title in the search box above (e.g., "Animal 2023").</li>
@@ -1291,9 +1223,6 @@
 
         <p><strong>Q: Can I search Hindi dubbed movies specifically?</strong><br>
         A: Yes! Our library includes a huge collection of Hindi dubbed and dual audio releases.</p>
-
-        <p><strong>Q: What if I can't find a movie?</strong><br>
-        A: Contact us via Telegram or WhatsApp and we'll try to add it from our 1M+ collection.</p>
 
         <h3>⚠️ Disclaimer</h3>
         <p style="font-size:0.78rem;color:#a0a8b0;">
@@ -1399,16 +1328,6 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// ========== QUICK SEARCH (for Popular Search chips) ==========
-function quickSearch(query) {
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-        searchInput.value = query;
-        performSearchWithPopup(1);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-}
-
 // ========== GLOBALS ==========
 const API_ENDPOINTS = ['https://sk4film.koyeb.app', 'https://sk4film-backup.herokuapp.com', 'https://sk4film-alternate.onrender.com'];
 const FALLBACK_THUMBNAIL = 'https://iili.io/fAeIwv9.th.png';
@@ -1429,6 +1348,60 @@ let pendingTelegramLink = '';
 
 const searchCache = new Map();
 const imdbCache = new Map();
+
+// ========== TRENDING MOVIES FETCHER ==========
+async function loadTrendingMovies() {
+    const grid = document.getElementById('trendingGrid');
+    if (!grid) return;
+    
+    try {
+        // Fetch popular/trending movies from OMDb
+        const response = await fetch(`${OMDB_API_URL}?apikey=${OMDB_API_KEY}&s=movie&type=movie&y=2024&page=1`);
+        const data = await response.json();
+        
+        if (data.Response === 'True' && data.Search && data.Search.length > 0) {
+            let html = '';
+            // Show first 10 trending movies
+            const trending = data.Search.slice(0, 10);
+            
+            trending.forEach(movie => {
+                const poster = movie.Poster !== 'N/A' ? movie.Poster : FALLBACK_THUMBNAIL;
+                html += `
+                    <div class="trending-card" onclick="quickSearch('${escapeHtml(movie.Title)} ${movie.Year}')">
+                        <img src="${poster}" alt="${escapeHtml(movie.Title)}" class="trending-poster" loading="lazy" onerror="this.src='${FALLBACK_THUMBNAIL}'">
+                        <div class="trending-info">
+                            <div class="trending-name">${escapeHtml(movie.Title)}</div>
+                            <div class="trending-meta">
+                                <span>${movie.Year}</span>
+                                <span class="trending-rating"><i class="fas fa-star"></i> ${movie.Type === 'movie' ? 'Movie' : 'Series'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+        } else {
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#666;font-size:13px;">Unable to load trending movies. Try searching manually.</div>';
+        }
+    } catch (error) {
+        console.error('Trending fetch error:', error);
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#666;font-size:13px;">Failed to load trending. Check your connection.</div>';
+    }
+}
+
+// Load trending on page load
+window.addEventListener('DOMContentLoaded', loadTrendingMovies);
+
+// ========== QUICK SEARCH ==========
+function quickSearch(query) {
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.value = query;
+        performSearchWithPopup(1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
 
 // ========== EXTRACT TITLE AND YEAR ==========
 function extractTitleAndYear(query) {
@@ -1504,6 +1477,20 @@ async function fetchIMDbInfo(movieTitle, movieYear = '') {
     }
 }
 
+// ========== AUTO FETCH YOUTUBE TRAILER ==========
+async function fetchYouTubeTrailer(movieTitle, movieYear) {
+    try {
+        const query = encodeURIComponent(`${movieTitle} ${movieYear} official trailer`);
+        // Using YouTube oEmbed as a lightweight check, then embed
+        const response = await fetch(`https://www.youtube.com/results?search_query=${query}`);
+        // Since we can't parse YouTube search directly due to CORS, 
+        // we'll use a direct embed approach with search fallback
+        return `https://www.youtube.com/embed?listType=search&list=${query}`;
+    } catch (e) {
+        return null;
+    }
+}
+
 function renderIMDbInfo(imdbData) {
     if (!imdbData) return '';
     
@@ -1523,60 +1510,72 @@ function renderIMDbInfo(imdbData) {
     const poster = imdbData.Poster !== 'N/A' ? imdbData.Poster : '';
     const type = imdbData.Type || 'movie';
     const country = imdbData.Country !== 'N/A' ? imdbData.Country : 'N/A';
-    const production = imdbData.Production !== 'N/A' ? imdbData.Production : 'N/A';
+    
+    // Build YouTube trailer embed URL
+    const trailerEmbedUrl = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(title + ' ' + year + ' official trailer hindi')}`;
     
     let html = '<div class="imdb-info-container">';
+    html += '<div class="imdb-main-layout">';
     
-    html += '<div class="imdb-header">';
-    
-    html += '<div class="imdb-poster-container">';
+    // LEFT: Poster with Rating Overlay
+    html += '<div class="imdb-poster-col">';
+    html += '<div class="imdb-poster-wrapper">';
     if (poster && poster !== 'N/A') {
-        html += `<img src="${poster}" alt="${escapeHtml(title)}" class="imdb-poster" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'imdb-poster\\' style=\\'display:flex;align-items:center;justify-content:center;background:#000;border:1px solid #1a1a1a;min-height:200px;\\'><i class=\\'fas fa-film\\' style=\\'font-size:40px;color:#333;\\'></i></div>';">`;
+        html += `<img src="${poster}" alt="${escapeHtml(title)}" class="imdb-poster" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;background:#000;min-height:300px;\\'><i class=\\'fas fa-film\\' style=\\'font-size:40px;color:#333;\\'></i></div>';">`;
     } else {
-        html += `<div class="imdb-poster" style="display:flex;align-items:center;justify-content:center;background:#000;border:1px solid #1a1a1a;min-height:200px;"><i class="fas fa-film" style="font-size:40px;color:#333;"></i></div>`;
+        html += `<div style="display:flex;align-items:center;justify-content:center;background:#000;min-height:300px;width:100%;aspect-ratio:2/3;"><i class="fas fa-film" style="font-size:40px;color:#333;"></i></div>`;
     }
-    html += '</div>';
+    // Rating overlay on poster
+    html += `<div class="imdb-rating-overlay"><i class="fas fa-star"></i><span>${rating}</span><span style="font-size:10px;color:#aaa;">/10</span></div>`;
+    html += '</div>'; // end poster-wrapper
     
-    html += '<div class="imdb-header-info">';
-    html += '<div class="imdb-logo-rating">';
-    html += '<span class="imdb-logo">IMDb</span>';
-    html += '<div class="imdb-rating">';
-    html += '<i class="fas fa-star imdb-star"></i>';
-    html += `<span class="imdb-score">${rating}</span><span style="color:#999;font-size:14px;">/10</span>`;
-    if (votes !== 'N/A') html += `<span class="imdb-votes">(${votes})</span>`;
-    html += '</div></div>';
-    html += `<h3 class="imdb-movie-title">${escapeHtml(title)}</h3>`;
-    html += `<span class="imdb-movie-year"><i class="far fa-calendar-alt me-1"></i>${year}</span>`;
-    html += '</div></div>';
+    // Trailer below poster
+    html += `<div class="imdb-trailer-container"><div class="ratio ratio-16x9"><iframe src="${trailerEmbedUrl}" allowfullscreen loading="lazy" style="border:none;"></iframe></div></div>`;
+    html += '</div>'; // end poster-col
     
-    html += '<div class="imdb-details">';
-    html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Runtime</div><div class="imdb-detail-value">${runtime}</div></div>`;
-    html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Rated</div><div class="imdb-detail-value">${rated}</div></div>`;
-    html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Language</div><div class="imdb-detail-value">${language}</div></div>`;
-    html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Type</div><div class="imdb-detail-value" style="text-transform:capitalize;">${type}</div></div>`;
-    if (country !== 'N/A') html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Country</div><div class="imdb-detail-value">${country}</div></div>`;
-    if (boxOffice !== 'N/A') html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Box Office</div><div class="imdb-detail-value">${boxOffice}</div></div>`;
-    html += '</div>';
+    // RIGHT: Details
+    html += '<div class="imdb-details-col">';
+    html += `<h2 class="imdb-title">${escapeHtml(title)}</h2>`;
+    html += `<span class="imdb-year-badge"><i class="far fa-calendar-alt me-1"></i>${year}</span>`;
     
+    // Meta Grid
+    html += '<div class="imdb-meta-grid">';
+    html += `<div class="imdb-meta-item"><div class="imdb-meta-label">Runtime</div><div class="imdb-meta-value">${runtime}</div></div>`;
+    html += `<div class="imdb-meta-item"><div class="imdb-meta-label">Rated</div><div class="imdb-meta-value">${rated}</div></div>`;
+    html += `<div class="imdb-meta-item"><div class="imdb-meta-label">Language</div><div class="imdb-meta-value">${language}</div></div>`;
+    html += `<div class="imdb-meta-item"><div class="imdb-meta-label">Type</div><div class="imdb-meta-value" style="text-transform:capitalize;">${type}</div></div>`;
+    if (country !== 'N/A') html += `<div class="imdb-meta-item"><div class="imdb-meta-label">Country</div><div class="imdb-meta-value">${country}</div></div>`;
+    if (boxOffice !== 'N/A') html += `<div class="imdb-meta-item"><div class="imdb-meta-label">Box Office</div><div class="imdb-meta-value">${boxOffice}</div></div>`;
+    if (director !== 'N/A') html += `<div class="imdb-meta-item"><div class="imdb-meta-label">Director</div><div class="imdb-meta-value">${director}</div></div>`;
+    if (votes !== 'N/A') html += `<div class="imdb-meta-item"><div class="imdb-meta-label">Votes</div><div class="imdb-meta-value">${votes}</div></div>`;
+    html += '</div>'; // end meta-grid
+    
+    // Genres
     if (genres.length > 0 && genres[0] !== 'N/A') {
         html += '<div class="imdb-genres">';
         genres.forEach(genre => { html += `<span class="imdb-genre-tag">${genre}</span>`; });
         html += '</div>';
     }
     
-    html += '<div class="imdb-plot">';
-    html += '<div class="imdb-plot-title"><i class="fas fa-book-open me-2"></i>Short Story / Synopsis</div>';
-    html += `<div class="imdb-plot-text">${plot}</div>`;
+    // Cast
+    if (actors !== 'N/A') {
+        html += `<div style="margin-bottom:10px;"><span style="font-size:11px;color:#666;text-transform:uppercase;">Cast:</span> <span style="font-size:12px;color:#ccc;">${actors}</span></div>`;
+    }
+    
+    // Awards
+    if (awards !== 'N/A') {
+        html += `<div style="margin-bottom:10px;"><span style="font-size:11px;color:#666;text-transform:uppercase;">Awards:</span> <span style="font-size:12px;color:#ccc;">${awards}</span></div>`;
+    }
+    
+    // Synopsis
+    html += '<div class="imdb-synopsis">';
+    html += '<div class="imdb-synopsis-title"><i class="fas fa-book-open me-2"></i>Short Story / Synopsis</div>';
+    html += `<div class="imdb-synopsis-text">${plot}</div>`;
     html += '</div>';
     
-    html += '<div class="imdb-additional-info">';
-    if (director !== 'N/A') html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Director</div><div class="imdb-detail-value" style="font-size:12px;">${director}</div></div>`;
-    if (actors !== 'N/A') html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Cast</div><div class="imdb-detail-value" style="font-size:12px;line-height:1.4;">${actors}</div></div>`;
-    if (awards !== 'N/A') html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Awards</div><div class="imdb-detail-value" style="font-size:12px;">${awards}</div></div>`;
-    if (production !== 'N/A') html += `<div class="imdb-detail-item"><div class="imdb-detail-label">Production</div><div class="imdb-detail-value" style="font-size:12px;">${production}</div></div>`;
-    html += '</div>';
-    
-    html += '</div>';
+    html += '</div>'; // end details-col
+    html += '</div>'; // end main-layout
+    html += '</div>'; // end container
     return html;
 }
 
@@ -1754,7 +1753,7 @@ function generateQualityOptions(qualityOptions, result) {
     html += '</div>'; return html;
 }
 
-// ========== 🆕 WATCH quality options (opens view.html player directly, no Telegram redirect) ==========
+// ========== WATCH quality options ==========
 function generateWatchQualityOptions(qualityOptions, result) {
     if (!qualityOptions || typeof qualityOptions !== 'object') return '<p style="color:#999;margin:0;">No options available</p>';
     let html = '<div style="display:flex;flex-wrap:wrap;gap:8px;">'; let count = 0;
@@ -1793,8 +1792,6 @@ function handleQualityClick(telegramLink) {
 
 function triggerAdLink() { triggerBackgroundSmartlink(); }
 
-// 🆕 Generic toggle used by both Watch and Download quality dropdowns —
-// closes any other open dropdown so only one shows at a time.
 function toggleQualityDropdown(id) {
     const dropdown = document.getElementById(id);
     if (!dropdown) return;
@@ -1822,7 +1819,6 @@ function renderResults(results, pagination) {
         if (postContent && postContent.trim().length > 0) html += createPostContent(postContent, index);
         if (hasFile) {
             if (hasQualities) {
-                // 🆕 Each button's dropdown sits directly under that same button
                 html += `<div class="action-buttons-container">
                     <div class="action-btn-wrap">
                         <button class="btn-stream-now" onclick="toggleWatch(${index})"><i class="fas fa-play-circle"></i> Watch Now <i class="fas fa-chevron-down ms-1"></i></button>
