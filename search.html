@@ -129,10 +129,6 @@
         .imdb-right-col{flex:1;min-width:0}
         .imdb-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;line-height:1.2;font-family:'Montserrat',sans-serif}
         .imdb-year-badge{display:inline-block;background:rgba(245,197,24,.15);color:var(--imdb-gold);padding:2px 10px;border-radius:4px;font-size:13px;font-weight:600;margin-bottom:12px;border:1px solid rgba(245,197,24,.3)}
-        .imdb-trailer-box{margin-top:12px;border-radius:6px;overflow:hidden;border:1px solid #1a1a1a}
-        .imdb-trailer-label{font-size:.7rem;color:#666;text-transform:uppercase;letter-spacing:.5px;padding:6px 10px;background:#000;border-bottom:1px solid #1a1a1a;display:flex;align-items:center;gap:6px}
-        .imdb-trailer-loading{display:flex;align-items:center;justify-content:center;padding:40px;background:#000;color:#666;font-size:13px;gap:8px}
-        .imdb-trailer-loading .mini-spinner{width:20px;height:20px;border:2px solid #1a1a1a;border-top:2px solid var(--accent);border-radius:50%;animation:spin .8s linear infinite}
         .imdb-synopsis{background:#000;padding:12px;border-radius:4px;margin-top:12px;border-left:3px solid var(--imdb-gold);border:1px solid #1a1a1a}
         .imdb-synopsis-title{font-size:.7rem;font-weight:700;color:var(--imdb-gold);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
         .imdb-synopsis-text{font-size:13px;line-height:1.6;color:#bbb}
@@ -321,16 +317,6 @@ let hasUserSeenRedirect=localStorage.getItem(REDIRECT_KEY)==='true';
 let currentQuery='',currentPage=1,redirectTimeout=null,redirectCountdown=3,pendingTelegramLink='';
 const searchCache=new Map(),imdbCache=new Map();
 
-// ========== INVIDIOUS INSTANCES (No API Key Needed) ==========
-const INVIDIOUS_INSTANCES=[
-    'https://inv.nadeko.net',
-    'https://invidious.fdn.fr',
-    'https://iv.ggtyler.dev',
-    'https://invidious.lunar.icu',
-    'https://yt.artemislena.eu',
-    'https://invidious.privacyredirect.com'
-];
-
 // ========== TRENDING ==========
 async function loadTrendingMovies(){
     const list=document.getElementById('trendingList');if(!list)return;
@@ -376,65 +362,7 @@ async function fetchIMDbInfo(t,y=''){
     }catch(e){console.error('IMDb error:',e);return null}
 }
 
-// ========== 🔧 TRAILER FETCH WITHOUT API KEY (Invidious + oEmbed) ==========
-async function fetchTrailerVideoId(title, year) {
-    const queries = [
-        `${title} ${year} official trailer`,
-        `${title} official trailer hindi`,
-        `${title} ${year} trailer`
-    ];
-
-    // Method 1: Try Invidious API instances (no key needed, no CORS issues)
-    for (const instance of INVIDIOUS_INSTANCES) {
-        for (const query of queries) {
-            try {
-                const url = `${instance}/api/v1/search?q=${encodeURIComponent(query)}&type=video&page=1`;
-                const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 5000);
-                const response = await fetch(url, { signal: controller.signal });
-                clearTimeout(timeout);
-                
-                if (response.ok) {
-                    const data = await response.json();
-                    if (data && data.length > 0) {
-                        // Prefer videos with "trailer" or "official" in title
-                        const best = data.find(v => {
-                            const vt = (v.title || '').toLowerCase();
-                            return vt.includes('trailer') || vt.includes('official');
-                        }) || data[0];
-                        
-                        if (best && best.videoId) {
-                            console.log(`✅ Trailer found via ${instance}: ${best.videoId}`);
-                            return best.videoId;
-                        }
-                    }
-                }
-            } catch (e) {
-                console.warn(`❌ ${instance} failed:`, e.message);
-                continue;
-            }
-        }
-    }
-
-    // Method 2: Fallback - YouTube oEmbed with known trailer patterns
-    // Many studios use predictable video IDs. Try common patterns.
-    try {
-        const oembedUrl = `https://www.youtube.com/oembed?url=https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' ' + year + ' official trailer')}&format=json`;
-        const r = await fetch(oembedUrl);
-        if (r.ok) {
-            const d = await r.json();
-            // Extract video ID from thumbnail URL if available
-            if (d.thumbnail_url) {
-                const match = d.thumbnail_url.match(/vi\/([a-zA-Z0-9_-]{11})/);
-                if (match && match[1]) return match[1];
-            }
-        }
-    } catch (e) { /* ignore */ }
-
-    return null;
-}
-
-// ========== RENDER IMDB ==========
+// ========== RENDER IMDB (NO TRAILER) ==========
 function renderIMDbInfo(d){
     if(!d)return'';
     const rating=d.imdbRating!=='N/A'?d.imdbRating:'N/A';
@@ -467,43 +395,11 @@ function renderIMDbInfo(d){
     h+=`<h2 class="imdb-title">${escapeHtml(title)}</h2>`;
     h+=`<span class="imdb-year-badge"><i class="far fa-calendar-alt me-1"></i>${year}</span>`;
     
-    // Trailer box with loading state
-    h+='<div class="imdb-trailer-box" id="trailerBox">';
-    h+='<div class="imdb-trailer-label"><i class="fab fa-youtube me-1"></i> Official Trailer</div>';
-    h+='<div class="imdb-trailer-loading" id="trailerLoading"><div class="mini-spinner"></div><span>Loading trailer...</span></div>';
-    h+='</div>';
-    
+    // Synopsis only (trailer removed)
     h+='<div class="imdb-synopsis"><div class="imdb-synopsis-title"><i class="fas fa-book-open me-2"></i>Short Story / Synopsis</div>';
     h+=`<div class="imdb-synopsis-text">${plot}</div></div>`;
     h+='</div></div></div>';
-    
-    // Async load trailer
-    setTimeout(()=>loadTrailerAsync(title,year),100);
     return h;
-}
-
-// ========== ASYNC TRAILER LOADER (NO API KEY) ==========
-async function loadTrailerAsync(title, year) {
-    const box = document.getElementById('trailerBox');
-    const loading = document.getElementById('trailerLoading');
-    if (!box || !loading) return;
-
-    const videoId = await fetchTrailerVideoId(title, year);
-
-    if (videoId) {
-        // ✅ Success: Embed direct YouTube video
-        loading.outerHTML = `<div class="ratio ratio-16x9"><iframe src="https://www.youtube.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1" allowfullscreen loading="lazy" style="border:none;background:#000"></iframe></div>`;
-    } else {
-        // ❌ Fallback: Show YouTube search link button
-        const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' ' + year + ' official trailer')}`;
-        loading.outerHTML = `<div class="imdb-trailer-error">
-            <i class="fab fa-youtube" style="font-size:24px;color:#ff0000;margin-bottom:8px;display:block"></i>
-            <p style="margin-bottom:10px">Trailer could not be auto-loaded</p>
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#ff0000;color:#fff;padding:8px 18px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:600;transition:all .2s">
-                <i class="fas fa-search"></i> Search on YouTube
-            </a>
-        </div>`;
-    }
 }
 
 function showIMDbLoading(){const c=document.getElementById('imdbInfoContainer');if(c)c.innerHTML='<div class="imdb-info-container" style="border-color:#1a1a1a"><div class="imdb-loading"><div class="spinner" style="border-top-color:#f5c518;width:40px;height:40px"></div><p style="color:#f5c518;margin-top:15px;font-size:15px"><i class="fas fa-database me-2"></i>Loading movie info from IMDb...</p></div></div>'}
