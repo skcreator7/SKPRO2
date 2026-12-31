@@ -67,24 +67,10 @@
         .menu-lines div{width:20px;height:2px;background:#00ccff;margin:3px 0;border-radius:2px}
         .main-container{width:100%;max-width:100%;margin:0 auto;padding:8px 0 20px;background:#000}
         .results-wrapper{width:100%;background:#000}
-
-        /* ========== AD CONTAINERS - AUTO HIDE WHEN EMPTY ========== */
-        .ad-container{text-align:center;margin:8px 0;min-height:auto;background:#0a0a0a;border-radius:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #1a1a1a;width:100%;transition:all .3s ease}
-        .ad-container.ad-empty{display:none!important;margin:0!important;padding:0!important;border:none!important;min-height:0!important;height:0!important;overflow:hidden!important}
+        .ad-container{text-align:center;margin:8px 0;min-height:auto;background:#0a0a0a;border-radius:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #1a1a1a;width:100%}
         #adTopDesktop,#adBottomDesktop{display:none;max-width:728px;margin:0 auto}
         #adTopMobile,#adBottomMobile{display:block;max-width:320px;margin:0 auto}
         @media(min-width:768px){#adTopDesktop,#adBottomDesktop{display:block}#adTopMobile,#adBottomMobile{display:none}.main-container{max-width:1200px;padding:8px 12px 20px}}
-
-        /* ========== TRENDING: NO BACKGROUND, TEXT ONLY WITH FIRE ========== */
-        .trending-section{margin:6px 12px;padding:4px 0}
-        @media(min-width:768px){.trending-section{margin:6px 0}}
-        .trending-list{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-        .trending-chip{display:inline-flex;align-items:center;gap:4px;background:transparent;border:none;padding:3px 0;font-size:.72rem;color:#aaa;cursor:pointer;transition:color .2s ease;text-decoration:none;white-space:nowrap;font-family:'Josefin Sans',sans-serif;font-weight:600}
-        .trending-chip i{color:#ff6600;font-size:.6rem}
-        .trending-chip:hover{color:#fff}
-        .trending-chip:active{opacity:.7}
-        .trending-sep{color:#333;font-size:.5rem;user-select:none}
-
         .seo-search-hero{background:linear-gradient(135deg,#0a0a0a 0%,#1a0000 50%,#000a1a 100%);padding:22px 16px;text-align:center;border:1px solid #1a1a1a;border-radius:8px;margin:10px 12px;position:relative;overflow:hidden;animation:slideDown .5s ease}
         @media(min-width:768px){.seo-search-hero{margin:10px 0}}
         .seo-search-hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,0,0,.06) 0%,transparent 70%);animation:rotateGlow 18s linear infinite}
@@ -205,8 +191,7 @@
         .error-state i{animation:pulse 2s infinite}
         .bottom-ads{margin:20px 12px 10px}
         @media(min-width:768px){.bottom-ads{margin:20px 0 10px}}
-        .bottom-ad-container{text-align:center;margin:15px 0;padding:10px;background:#0a0a0a;border:1px solid #1a1a1a;width:100%;transition:all .3s ease}
-        .bottom-ad-container.ad-empty{display:none!important;margin:0!important;padding:0!important;border:none!important;height:0!important;overflow:hidden!important}
+        .bottom-ad-container{text-align:center;margin:15px 0;padding:10px;background:#0a0a0a;border:1px solid #1a1a1a;width:100%}
         .results-loading{text-align:center;padding:40px;background:#000}
         .spinner{width:50px;height:50px;border:4px solid #1a1a1a;border-top:4px solid #00ccff;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 20px}
         @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
@@ -247,25 +232,16 @@
     </div>
 </nav>
 <div class="main-container">
-    <!-- Top Ads -->
-    <div class="ad-container" id="adTopContainer">
+    <div class="ad-container">
         <div id="adTopDesktop"><script type="text/javascript">atOptions={'key':'3118cf3c0d1d908e59d96fac6de40e1f','format':'iframe','height':90,'width':728,'params':{}};</script><script type="text/javascript" src="//marksdespitelinear.com/3118cf3c0d1d908e59d96fac6de40e1f/invoke.js"></script></div>
         <div id="adTopMobile"><script type="text/javascript">atOptions={'key':'c628de75b51e4c70d2f3bebebbaaf335','format':'iframe','height':50,'width':320,'params':{}};</script><script type="text/javascript" src="//marksdespitelinear.com/c628de75b51e4c70d2f3bebebbaaf335/invoke.js"></script></div>
     </div>
-
-    <!-- Trending: No background, text only with fire icon -->
-    <div class="trending-section" id="trendingSection">
-        <div class="trending-list" id="trendingList"><span style="font-size:.72rem;color:#555;">Loading...</span></div>
-    </div>
-
-    <!-- Ad Below Trending -->
-    <div class="ad-container" id="adMidContainer" style="margin:10px 12px;min-height:260px;">
+    <div id="resultsInfo" class="results-info" style="display:none;"></div>
+    <div id="imdbInfoContainer"></div>
+    <div class="ad-container" style="margin:10px 12px;min-height:260px;">
         <script>atOptions={'key':'5468e288aa04b4315e8eb86d41e05ba0','format':'iframe','height':250,'width':300,'params':{}};</script>
         <script data-cfasync="false" src="https://bancadeltempoidea.org/22/5468e288aa04b4315e8eb86d41e05ba0"></script>
     </div>
-
-    <div id="resultsInfo" class="results-info" style="display:none;"></div>
-    <div id="imdbInfoContainer"></div>
     <div class="results-wrapper"><div id="resultsContainer"></div></div>
     <div id="paginationContainer"></div>
     <div class="tutorial-section">
@@ -290,11 +266,10 @@
         <h3>⚠️ Disclaimer</h3>
         <p style="font-size:.78rem;color:#a0a8b0;">SK4FiLM does not host any files. All content is for informational purposes only.</p>
     </div>
-    <!-- Bottom Ads -->
-    <div class="bottom-ads" id="bottomAdsContainer">
-        <div class="bottom-ad-container" id="adBot1"><script type="text/javascript">atOptions={'key':'3118cf3c0d1d908e59d96fac6de40e1f','format':'iframe','height':90,'width':728,'params':{}};</script><script type="text/javascript" src="//marksdespitelinear.com/3118cf3c0d1d908e59d96fac6de40e1f/invoke.js"></script></div>
-        <div class="bottom-ad-container" id="adBot2"><script async="async" data-cfasync="false" src="//marksdespitelinear.com/5573755ef934011c90bfd5fd2a87ab2a/invoke.js"></script><div id="container-5573755ef934011c90bfd5fd2a87ab2a"></div></div>
-        <div class="bottom-ad-container" id="adBot3"><script type="text/javascript">atOptions={'key':'c628de75b51e4c70d2f3bebebbaaf335','format':'iframe','height':50,'width':320,'params':{}};</script><script type="text/javascript" src="//marksdespitelinear.com/c628de75b51e4c70d2f3bebebbaaf335/invoke.js"></script></div>
+    <div class="bottom-ads">
+        <div class="bottom-ad-container"><script type="text/javascript">atOptions={'key':'3118cf3c0d1d908e59d96fac6de40e1f','format':'iframe','height':90,'width':728,'params':{}};</script><script type="text/javascript" src="//marksdespitelinear.com/3118cf3c0d1d908e59d96fac6de40e1f/invoke.js"></script></div>
+        <div class="bottom-ad-container"><script async="async" data-cfasync="false" src="//marksdespitelinear.com/5573755ef934011c90bfd5fd2a87ab2a/invoke.js"></script><div id="container-5573755ef934011c90bfd5fd2a87ab2a"></div></div>
+        <div class="bottom-ad-container"><script type="text/javascript">atOptions={'key':'c628de75b51e4c70d2f3bebebbaaf335','format':'iframe','height':50,'width':320,'params':{}};</script><script type="text/javascript" src="//marksdespitelinear.com/c628de75b51e4c70d2f3bebebbaaf335/invoke.js"></script></div>
     </div>
     <div class="seo-search-hero">
         <h1>🔍 Search from 1 Million+ Movies! 🎬</h1>
@@ -332,112 +307,6 @@ let hasUserSeenRedirect=localStorage.getItem(REDIRECT_KEY)==='true';
 let currentQuery='',currentPage=1,redirectTimeout=null,redirectCountdown=3,pendingTelegramLink='';
 const searchCache=new Map(),imdbCache=new Map();
 
-// ========== AD EMPTY DETECTION ==========
-function initAdObserver(){
-    const observer=new MutationObserver(()=>{checkAllAds()});
-    observer.observe(document.body,{childList:true,subtree:true});
-    // Check after ads have had time to load
-    setTimeout(checkAllAds,3000);
-    setTimeout(checkAllAds,6000);
-    setTimeout(checkAllAds,10000);
-}
-
-function checkAllAds(){
-    // Check top ad container
-    const topContainer=document.getElementById('adTopContainer');
-    if(topContainer){
-        const desktop=topContainer.querySelector('#adTopDesktop');
-        const mobile=topContainer.querySelector('#adTopMobile');
-        const hasDesktopContent=desktop&&desktop.offsetHeight>5&&desktop.innerHTML.trim().length>50;
-        const hasMobileContent=mobile&&mobile.offsetHeight>5&&mobile.innerHTML.trim().length>50;
-        // Also check for iframes that actually rendered
-        const iframes=topContainer.querySelectorAll('iframe');
-        let hasVisibleIframe=false;
-        iframes.forEach(f=>{if(f.offsetHeight>5)hasVisibleIframe=true});
-        if(!hasDesktopContent&&!hasMobileContent&&!hasVisibleIframe){
-            topContainer.classList.add('ad-empty');
-        }
-    }
-    // Check mid ad container
-    const midContainer=document.getElementById('adMidContainer');
-    if(midContainer){
-        const iframes=midContainer.querySelectorAll('iframe');
-        let hasContent=false;
-        iframes.forEach(f=>{if(f.offsetHeight>5)hasContent=true});
-        if(!hasContent&&midContainer.offsetHeight<10){
-            midContainer.classList.add('ad-empty');
-        }
-    }
-    // Check bottom ad containers individually
-    ['adBot1','adBot2','adBot3'].forEach(id=>{
-        const el=document.getElementById(id);
-        if(el){
-            const iframes=el.querySelectorAll('iframe');
-            let hasContent=false;
-            iframes.forEach(f=>{if(f.offsetHeight>5)hasContent=true});
-            const innerDiv=el.querySelector('div[id]');
-            if(innerDiv&&innerDiv.offsetHeight>5)hasContent=true;
-            if(!hasContent&&el.offsetHeight<10){
-                el.classList.add('ad-empty');
-            }
-        }
-    });
-    // If all bottom ads are empty, hide the wrapper too
-    const botWrapper=document.getElementById('bottomAdsContainer');
-    if(botWrapper){
-        const visibleAds=botWrapper.querySelectorAll('.bottom-ad-container:not(.ad-empty)');
-        if(visibleAds.length===0)botWrapper.style.display='none';
-    }
-}
-
-window.addEventListener('DOMContentLoaded',initAdObserver);
-
-// ========== TRENDING: BOLLYWOOD + HOLLYWOOD + TOLLYWOOD MIXED ==========
-async function loadTrendingMovies(){
-    const list=document.getElementById('trendingList');if(!list)return;
-    try{
-        // Fetch 2 from each category in parallel
-        const[bollyRes,hollyRes,tollyRes]=await Promise.all([
-            fetch(`${OMDB_API_URL}?apikey=${OMDB_API_KEY}&s=hindi&type=movie&y=2024&page=1`).then(r=>r.json()).catch(()=>null),
-            fetch(`${OMDB_API_URL}?apikey=${OMDB_API_KEY}&s=english&type=movie&y=2024&page=1`).then(r=>r.json()).catch(()=>null),
-            fetch(`${OMDB_API_URL}?apikey=${OMDB_API_KEY}&s=telugu&type=movie&y=2024&page=1`).then(r=>r.json()).catch(()=>null)
-        ]);
-
-        const bolly=(bollyRes&&bollyRes.Response==='True'&&bollyRes.Search)?bollyRes.Search.slice(0,2):[];
-        const holly=(hollyRes&&hollyRes.Response==='True'&&hollyRes.Search)?hollyRes.Search.slice(0,2):[];
-        const tolly=(tollyRes&&tollyRes.Response==='True'&&tollyRes.Search)?tollyRes.Search.slice(0,2):[];
-
-        // Interleave: Bolly, Holly, Tolly, Bolly, Holly, Tolly
-        const allMovies=[];
-        const maxLen=Math.max(bolly.length,holly.length,tolly.length);
-        for(let i=0;i<maxLen;i++){
-            if(i<bolly.length)allMovies.push(bolly[i]);
-            if(i<holly.length)allMovies.push(holly[i]);
-            if(i<tolly.length)allMovies.push(tolly[i]);
-        }
-
-        const final=allMovies.slice(0,6);
-
-        if(final.length>0){
-            let h='';
-            final.forEach((m,i)=>{
-                const s=escapeHtml(m.Title).replace(/'/g,"\\'");
-                h+=`<span class="trending-chip" onclick="quickSearch('${s} ${m.Year}')"><i class="fas fa-fire"></i>${escapeHtml(m.Title)}</span>`;
-                if(i<final.length-1)h+='<span class="trending-sep">•</span>';
-            });
-            list.innerHTML=h;
-        }else{
-            list.innerHTML='<span style="font-size:.72rem;color:#555;">No trending data</span>';
-        }
-    }catch(e){
-        console.error('Trending error:',e);
-        list.innerHTML='<span style="font-size:.72rem;color:#555;">Trending unavailable</span>';
-    }
-}
-window.addEventListener('DOMContentLoaded',loadTrendingMovies);
-
-function quickSearch(q){const s=document.getElementById('searchInput');if(s){s.value=q;performSearchWithPopup(1);window.scrollTo({top:0,behavior:'smooth'})}}
-
 // ========== EXTRACT TITLE/YEAR ==========
 function extractTitleAndYear(q){
     let t=q.trim(),y='';
@@ -466,7 +335,7 @@ async function fetchIMDbInfo(t,y=''){
     }catch(e){console.error('IMDb error:',e);return null}
 }
 
-// ========== RENDER IMDB ==========
+// ========== RENDER IMDB (NO TRAILER) ==========
 function renderIMDbInfo(d){
     if(!d)return'';
     const rating=d.imdbRating!=='N/A'?d.imdbRating:'N/A';
@@ -483,18 +352,23 @@ function renderIMDbInfo(d){
     const poster=d.Poster!=='N/A'?d.Poster:'';
     const type=d.Type||'movie';
     const country=d.Country!=='N/A'?d.Country:'N/A';
+    
     const rows=[{l:'Runtime',v:runtime},{l:'Rated',v:rated},{l:'Language',v:language},{l:'Type',v:type},{l:'Country',v:country},{l:'Box Office',v:boxOffice},{l:'Director',v:director},{l:'Votes',v:votes}];
     let ov=`<div class="imdb-overlay-rating"><i class="fas fa-star"></i> ${rating}<span style="font-size:.6rem;color:#888;font-weight:400;">/10</span></div>`;
     rows.forEach(r=>{if(r.v!=='N/A')ov+=`<div class="imdb-overlay-row"><span class="imdb-overlay-label">${r.l}</span><span class="imdb-overlay-value">${escapeHtml(r.v)}</span></div>`});
     if(genres.length>0&&genres[0]!=='N/A'){ov+='<div class="imdb-overlay-genres">';genres.forEach(g=>{ov+=`<span class="imdb-overlay-genre">${g}</span>`});ov+='</div>'}
+    
     let h='<div class="imdb-info-container"><div class="imdb-layout">';
     h+='<div class="imdb-poster-col"><div class="imdb-poster-wrap">';
     if(poster&&poster!=='N/A')h+=`<img src="${poster}" alt="${escapeHtml(title)}" class="imdb-poster" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;background:#000;min-height:360px;width:100%;aspect-ratio:2/3\\'><i class=\\'fas fa-film\\' style=\\'font-size:40px;color:#333\\'></i></div>'">`;
     else h+='<div style="display:flex;align-items:center;justify-content:center;background:#000;min-height:360px;width:100%;aspect-ratio:2/3"><i class="fas fa-film" style="font-size:40px;color:#333"></i></div>';
     h+=`<div class="imdb-poster-overlay">${ov}</div></div></div>`;
+    
     h+='<div class="imdb-right-col">';
     h+=`<h2 class="imdb-title">${escapeHtml(title)}</h2>`;
     h+=`<span class="imdb-year-badge"><i class="far fa-calendar-alt me-1"></i>${year}</span>`;
+    
+    // Synopsis only (trailer removed)
     h+='<div class="imdb-synopsis"><div class="imdb-synopsis-title"><i class="fas fa-book-open me-2"></i>Short Story / Synopsis</div>';
     h+=`<div class="imdb-synopsis-text">${plot}</div></div>`;
     h+='</div></div></div>';
@@ -577,7 +451,7 @@ window.addEventListener('load',()=>{const p=new URLSearchParams(window.location.
 window.addEventListener('popstate',()=>{const p=new URLSearchParams(window.location.search),q=p.get('query'),pg=parseInt(p.get('page'))||1;if(q&&si){si.value=q;performSearchWithPopup(pg)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.action-buttons-container')&&!e.target.closest('.quality-dropdown'))document.querySelectorAll('.quality-dropdown').forEach(d=>{d.style.display='none'})});
 
-window.triggerAdLink=triggerAdLink;window.toggleDownload=toggleDownload;window.toggleWatch=toggleWatch;window.handleQualityClick=handleQualityClick;window.closeRedirect=closeRedirect;window.togglePostContent=togglePostContent;window.performSearchWithPopup=performSearchWithPopup;window.toggleMenu=toggleMenu;window.quickSearch=quickSearch;
+window.triggerAdLink=triggerAdLink;window.toggleDownload=toggleDownload;window.toggleWatch=toggleWatch;window.handleQualityClick=handleQualityClick;window.closeRedirect=closeRedirect;window.togglePostContent=togglePostContent;window.performSearchWithPopup=performSearchWithPopup;window.toggleMenu=toggleMenu;
 </script>
 <script async src="https://res.oa.opera.com/x/oa.js"></script><ins class="adsbyopera" style="display:inline-block" data-adx-slot="s16059772934080"></ins><script>(adsbyopera=window.adsbyopera||[]).push({})</script>
 </body>
