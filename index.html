@@ -21,7 +21,17 @@
     <meta property="og:title" content="SK4FiLM - 1 Million+ Movies | Download Hindi Dubbed Movies 480p, 720p, 1080p">
     <meta property="og:description" content="Explore 1 Million+ movies on SK4FiLM - Hindi dubbed, dual audio, 480p, 720p, 1080p, 4K. Fast downloads of Bollywood, Hollywood, South Indian films & web series.">
     <meta property="og:image" content="https://image.tmdb.org/t/p/w500/placeholder.jpg">
-    
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="750">
+    <meta property="og:image:type" content="image/jpeg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://sk4film.xyz/">
+    <meta property="twitter:title" content="SK4FiLM - 1 Million+ Movies | Download Hindi Dubbed Movies">
+    <meta property="twitter:description" content="Explore 1 Million+ movies on SK4FiLM - Hindi dubbed, dual audio, 480p, 720p, 1080p, 4K. Fast downloads of Bollywood, Hollywood, South Indian films & web series.">
+    <meta property="twitter:image" content="https://image.tmdb.org/t/p/w500/placeholder.jpg">
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://iili.io/KOlfc41.png">
     <link rel="apple-touch-icon" href="https://iili.io/KOlfc41.png">
@@ -53,7 +63,7 @@
       "@type": "WebSite",
       "name": "SK4FiLM",
       "url": "https://sk4film.xyz",
-      "description": "SK4FiLM offers 1 Million+ movies for download - Hindi dubbed, dual audio, 480p, 720p, 1080p, 4K.",
+      "description": "SK4FiLM offers 1 Million+ movies for download - Hindi dubbed, dual audio, 480p, 720p, 1080p, 4K. Fast downloads of Bollywood, Hollywood, South Indian films & web series.",
       "potentialAction": {
         "@type": "SearchAction",
         "target": "https://sk4film.xyz/search?q={search_term_string}",
@@ -438,28 +448,31 @@
             border-bottom: 1px solid rgba(0, 204, 255, 0.1);
             overflow: hidden; transition: all 0.3s ease; height: 100%;
             cursor: pointer; position: relative; display: flex; flex-direction: column;
+            animation: cardFadeIn 0.4s ease-out;
         }
+
+        @keyframes cardFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         .movie-card:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 20px 40px rgba(0, 204, 255, 0.4); border-color: var(--accent); z-index: 10; }
         .click-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 10; cursor: pointer; }
         .poster-wrapper { position: relative; aspect-ratio: 2/3; width: 100%; overflow: hidden; flex-shrink: 0; background: #111; }
         
-        /* SKELETON EFFECT FOR POSTER */
-        .hq-poster { 
-            width: 100%; height: 100%; object-fit: cover; object-position: center; 
+        /* Skeleton Effect for Individual Posters */
+        .poster-skeleton {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
             background-size: 200% 100%;
             animation: skeleton-loading 1.5s infinite;
-            display: block; 
-            opacity: 0; 
-            transition: opacity 0.5s ease;
-        }
-        .hq-poster.loaded { 
-            opacity: 1; 
-            animation: none; 
-            background: #000;
+            z-index: 1;
         }
         
+        .hq-poster { 
+            width: 100%; height: 100%; object-fit: cover; object-position: center; 
+            background: #000; transition: opacity 0.5s ease; display: block; 
+            opacity: 0; position: relative; z-index: 2;
+        }
+        .hq-poster.loaded { opacity: 1; }
         .movie-card:hover .hq-poster { transform: scale(1.05); filter: brightness(1.1); }
 
         .new-badge {
@@ -830,9 +843,10 @@
         const FALLBACK_IMAGE = 'https://iili.io/fAeIwv9.th.png';
         const AD_LINK = 'https://marksdespitelinear.com/pz4bcvup6?key=125e9e8790baed0c56479946bbd5e475';
         const PER_PAGE = 24;
+        const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w300';
 
-        // ✅ MULTIPLE API KEYS FOR ROTATION
-        let tmdb_keys = [
+        // API Keys Rotation
+        const tmdb_keys = [
             'fb7bb23f03b6994dafc674c074d01761', 'e55425032d3d0f371fc776f302e7c09b',
             '8301a21598f8b45668d5711a814f01f6', '8cf43ad9c085135b9479ad5cf6bbcbda',
             'da63548086e399ffc910fbc08526df05', '13e53ff644a8bd4ba37b3e1044ad24f3',
@@ -843,15 +857,13 @@
             'af6887753365e14160254ac7f4345dd2', '06f10fc8741a672af455421c239a1ffc',
             'fb7bb23f03b6994dafc674c074d01761', '09ad8ace66eec34302943272db0e8d2c'
         ];
-        let imdb_keys = [
-            '4b447405', 'eb0c0475', '7776cbde', 'ff28f90b', '6c3a2d45',
-            'b07b58c8', 'ad04b643', 'a95b5205', '777d9323', '2c2c3314',
-            'b5cff164', '89a9f57d', '73a9858a', 'efbd8357'
-        ];
-        
-        let current_tmdb_key_index = 0;
-        let current_imdb_key_index = 0;
-        const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w300';
+        let tmdb_key_index = 0;
+
+        function getNextTmdbKey() {
+            const key = tmdb_keys[tmdb_key_index];
+            tmdb_key_index = (tmdb_key_index + 1) % tmdb_keys.length;
+            return key;
+        }
 
         // Inline SVG placeholder
         const SVG_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -931,53 +943,78 @@
             document.getElementById('homeMoviesContainer').innerHTML = html;
         }
 
-        // ========== GET NEXT API KEY ==========
-        function getNextTmdbKey() {
-            const key = tmdb_keys[current_tmdb_key_index];
-            current_tmdb_key_index = (current_tmdb_key_index + 1) % tmdb_keys.length;
-            return key;
-        }
-        function getNextImdbKey() {
-            const key = imdb_keys[current_imdb_key_index];
-            current_imdb_key_index = (current_imdb_key_index + 1) % imdb_keys.length;
-            return key;
+        // ========== POSTER FETCHER (LAZY) ==========
+        async function fetchPosterForCard(cardElement, movie) {
+            const imgElement = cardElement.querySelector('.hq-poster');
+            const skeleton = cardElement.querySelector('.poster-skeleton');
+            
+            // 1. Check if backend already provided a valid URL (optional optimization)
+            // If backend sends thumbnail_url, use it first.
+            if (movie.thumbnail_url && movie.thumbnail_url.startsWith('http')) {
+                imgElement.src = movie.thumbnail_url;
+                imgElement.onload = () => {
+                    imgElement.classList.add('loaded');
+                    if(skeleton) skeleton.style.display = 'none';
+                };
+                imgElement.onerror = () => searchTmdb(movie.title, movie.year, imgElement, skeleton);
+                return;
+            }
+
+            // 2. Search TMDB
+            await searchTmdb(movie.title, movie.year, imgElement, skeleton);
         }
 
-        // ========== SMART POSTER LOADER (ASYNC) ==========
-        async function fetchPosterUrl(title, year) {
-            if (!title) return null;
-            
-            // Clean title
-            const cleanTitle = title.replace(/\(\d{4}\)/g, '').trim();
-            
-            // 1. Try TMDB Search
+        async function searchTmdb(title, year, imgElement, skeleton) {
+            if (!title) {
+                setFallback(imgElement, skeleton);
+                return;
+            }
+
+            const apiKey = getNextTmdbKey();
+            const cleanTitle = title.replace(/\([^)]*\)/g, '').trim(); // Remove brackets content
+            const query = encodeURIComponent(cleanTitle);
+            const url = `https://api.themoviedb.org/3/search/movie?api_key=${apiKey}&query=${query}&include_adult=false`;
+
             try {
-                const apiKey = getNextTmdbKey();
-                const res = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${apiKey}&query=${encodeURIComponent(cleanTitle)}&include_adult=false`);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.results && data.results.length > 0 && data.results[0].poster_path) {
-                        return `${TMDB_IMAGE_BASE}${data.results[0].poster_path}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.results && data.results.length > 0) {
+                    // Find best match (simple logic: first result)
+                    const posterPath = data.results[0].poster_path;
+                    if (posterPath) {
+                        const fullUrl = `${TMDB_IMG_BASE}${posterPath}`;
+                        imgElement.src = fullUrl;
+                        imgElement.onload = () => {
+                            imgElement.classList.add('loaded');
+                            if(skeleton) skeleton.style.display = 'none';
+                        };
+                        imgElement.onerror = () => setFallback(imgElement, skeleton);
+                        return;
                     }
                 }
-            } catch (e) { console.warn('TMDB failed', e); }
-
-            // 2. Try OMDB (IMDb) if TMDB fails
-            try {
-                const omdbKey = getNextImdbKey();
-                const res = await fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(cleanTitle)}&y=${year}&apikey=${omdbKey}`);
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.Poster && data.Poster !== 'N/A') {
-                        return data.Poster;
-                    }
-                }
-            } catch (e) { console.warn('OMDB failed', e); }
-
-            return null;
+                setFallback(imgElement, skeleton);
+            } catch (e) {
+                console.warn('TMDB Fetch Error:', e);
+                setFallback(imgElement, skeleton);
+            }
         }
 
-        // ========== RENDER PAGE (INSTANT TITLES + SKELETON POSTERS) ==========
+        function setFallback(imgElement, skeleton) {
+            imgElement.src = FALLBACK_IMAGE;
+            imgElement.onload = () => {
+                imgElement.classList.add('loaded');
+                if(skeleton) skeleton.style.display = 'none';
+            };
+            // If fallback also fails
+            imgElement.onerror = () => {
+                imgElement.src = SVG_PLACEHOLDER;
+                imgElement.classList.add('loaded');
+                if(skeleton) skeleton.style.display = 'none';
+            };
+        }
+
+        // ========== RENDER PAGE (INSTANT TITLES) ==========
         function renderPage(page) {
             const container = document.getElementById('homeMoviesContainer');
             container.innerHTML = '';
@@ -991,106 +1028,44 @@
             }
 
             const frag = document.createDocumentFragment();
-            
-            movies.forEach((m, index) => {
+
+            movies.forEach(m => {
                 const title = m.title || 'Unknown';
                 const card = document.createElement('div');
                 card.className = 'movie-card';
+                
+                // Badges
                 let badges = m.is_new ? '<div class="new-badge">NEW</div>' : '';
-                
-                // Initial Poster URL (Fallback or Cached)
-                let initialPoster = m.thumbnail_url || m.poster_url || FALLBACK_IMAGE;
-                if (!initialPoster.startsWith('http') && !initialPoster.startsWith('data')) initialPoster = FALLBACK_IMAGE;
 
-                const img = document.createElement('img');
-                img.className = 'hq-poster';
-                img.alt = title + ' Hindi Dubbed Movie Download';
-                img.loading = 'lazy';
-                img.decoding = 'async';
-                img.src = initialPoster;
-                
-                // If image loads successfully, mark as loaded (remove skeleton)
-                img.onload = function() { 
-                    // Check if it's the fallback image, if so, keep skeleton logic active for JS fetch
-                    if(this.src !== FALLBACK_IMAGE && this.src !== SVG_PLACEHOLDER) {
-                        this.classList.add('loaded'); 
-                    }
-                };
-                img.onerror = function() { 
-                    this.src = SVG_PLACEHOLDER;
-                };
+                // Structure: Wrapper -> Skeleton + Img + Overlay
+                // Skeleton stays until image loads
+                card.innerHTML = `
+                    <div class="click-overlay"></div>
+                    <div class="poster-wrapper">
+                        <div class="poster-skeleton"></div>
+                        <img class="hq-poster" alt="${title}" loading="lazy" decoding="async" src="${SVG_PLACEHOLDER}">
+                        ${badges}
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-title">${formatMovieTitle(m)}</div>
+                        <div style="font-size:0.5rem;color:#888;">${escapeHTML(formatDate(m))}</div>
+                    </div>
+                `;
 
-                // Store reference for async update
-                img.dataset.title = title;
-                img.dataset.year = m.year || '';
-                img.dataset.index = index;
+                // Click Handler
+                card.querySelector('.click-overlay').onclick = () => handleMovieClick(title);
 
-                const overlay = document.createElement('div');
-                overlay.className = 'click-overlay';
-                overlay.onclick = function() { handleMovieClick(title); };
-
-                const posterWrap = document.createElement('div');
-                posterWrap.className = 'poster-wrapper';
-                posterWrap.appendChild(img);
-                if (badges) posterWrap.insertAdjacentHTML('beforeend', badges);
-
-                const info = document.createElement('div');
-                info.className = 'movie-info';
-                info.innerHTML = `<div class="movie-title">${formatMovieTitle(m)}</div>
-                    <div style="font-size:0.5rem;color:#888;">${escapeHTML(formatDate(m))}</div>`;
-
-                card.appendChild(overlay);
-                card.appendChild(posterWrap);
-                card.appendChild(info);
                 frag.appendChild(card);
+
+                // Trigger Lazy Poster Load (Non-blocking)
+                // Use setTimeout to ensure DOM is painted first
+                setTimeout(() => {
+                    fetchPosterForCard(card, m);
+                }, 0); 
             });
 
             container.appendChild(frag);
             updatePagination();
-
-            // Start Progressive Poster Loading (Batch 6x6)
-            progressiveLoadPosters(container.querySelectorAll('.hq-poster'));
-        }
-
-        // ========== PROGRESSIVE LOADING LOGIC ==========
-        async function progressiveLoadPosters(images) {
-            const batchSize = 6; // Load 6 at a time
-            
-            for (let i = 0; i < images.length; i += batchSize) {
-                const batch = Array.from(images).slice(i, i + batchSize);
-                
-                // Process batch in parallel
-                const promises = batch.map(async (img) => {
-                    // Skip if already loaded a real image
-                    if (img.classList.contains('loaded') && img.src !== FALLBACK_IMAGE) return;
-
-                    const title = img.dataset.title;
-                    const year = img.dataset.year;
-                    
-                    // Fetch fresh poster URL
-                    const newUrl = await fetchPosterUrl(title, year);
-                    
-                    if (newUrl) {
-                        // Preload image before showing
-                        const tempImg = new Image();
-                        tempImg.src = newUrl;
-                        tempImg.onload = () => {
-                            img.src = newUrl;
-                            img.classList.add('loaded');
-                        };
-                    } else {
-                        // If fetch fails, ensure fallback is shown but skeleton stops
-                        if(img.src === FALLBACK_IMAGE) img.classList.add('loaded');
-                    }
-                });
-
-                await Promise.all(promises);
-                
-                // Small delay between batches to prevent browser freeze
-                if (i + batchSize < images.length) {
-                    await new Promise(r => setTimeout(r, 100));
-                }
-            }
         }
 
         // ========== PAGINATION ==========
@@ -1128,26 +1103,23 @@
             }
         }
 
-        // ========== LOAD MOVIES (FAST) ==========
+        // ========== LOAD MOVIES ==========
         async function loadMovies() {
-            // 1) Cache first — instant render
+            // 1. Cache First (Instant)
             const cached = readCache();
             if (cached && cached.length) {
                 allMovies = cached;
                 totalPages = Math.ceil(allMovies.length / PER_PAGE);
                 currentPage = 1;
-                renderPage(1);
-                console.log('✅ Rendered from cache:', allMovies.length, 'movies');
-                // Refresh cache in background
-                fetchAndCacheMovies();
+                renderPage(1); // Renders titles + skeletons immediately
+                console.log('✅ Rendered from cache');
+                
+                // Background refresh optional
+                // fetch(BACKEND_URL + '/api/movies').then(...)
                 return;
             }
 
-            // 2) Fetch from backend
-            await fetchAndCacheMovies();
-        }
-
-        async function fetchAndCacheMovies() {
+            // 2. Fetch from Backend
             try {
                 const res = await fetch(BACKEND_URL + '/api/movies');
                 if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1162,19 +1134,14 @@
                     totalPages = Math.ceil(allMovies.length / PER_PAGE);
                     currentPage = 1;
                     writeCache(allMovies);
-                    
-                    // Only render if not already rendered from cache
-                    if (document.getElementById('homeMoviesContainer').children.length === 0 || 
-                        document.querySelector('.skeleton-loading')) {
-                        renderPage(1);
-                    }
-                    console.log('✅ Loaded', allMovies.length, 'movies from API');
+                    renderPage(1);
+                    console.log('✅ Loaded from API');
                 } else {
                     showError();
                 }
             } catch (e) {
                 console.error('Fetch error:', e);
-                if (allMovies.length === 0) showError();
+                showError();
             }
         }
 
@@ -1249,7 +1216,8 @@
         });
 
         // ========== INIT ==========
-        showSkeleton();
+        showSkeleton(); // Show main skeleton immediately
+        
         window.addEventListener('load', function() {
             loadMovies();
         });
