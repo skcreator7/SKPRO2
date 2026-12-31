@@ -71,6 +71,7 @@
             -webkit-font-smoothing: antialiased;
         }
         
+        /* ========== NAVBAR WITH INTEGRATED SEARCH ========== */
         .top-navbar {
             background: #000000;
             backdrop-filter: blur(10px);
@@ -92,31 +93,101 @@
             margin: 0 auto;
             padding: 0 15px;
             height: 100%;
+            gap: 10px;
         }
-        .logo-section { display: flex; align-items: center; text-decoration: none; color: white; }
-        .logo-img { height: 45px; width: 45px; margin-right: 10px; border-radius: 10px; object-fit: contain; }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            flex-shrink: 0;
+        }
+        .logo-img {
+            height: 40px;
+            width: 40px;
+            margin-right: 8px;
+            border-radius: 10px;
+            object-fit: contain;
+        }
         .brand-content { display: flex; flex-direction: column; }
         .brand-text {
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.4rem;
+            font-size: 1.2rem;
             background: linear-gradient(90deg, #ff0000, #0066ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             line-height: 1.2;
             font-weight: 800;
         }
-        .brand-subtitle { font-size: 0.65rem; color: #00ccff; font-weight: 300; }
-        .menu-section { position: relative; }
+        .brand-subtitle { font-size: 0.55rem; color: #00ccff; font-weight: 300; }
+        
+        /* Search in Navbar */
+        .nav-search-wrap {
+            flex: 1;
+            max-width: 480px;
+            position: relative;
+            margin: 0 8px;
+        }
+        .nav-search-input {
+            background: #0a0a0a;
+            border: 1.5px solid #1a1a1a;
+            border-radius: 50px;
+            padding: 8px 40px 8px 16px;
+            color: white;
+            font-size: 14px;
+            width: 100%;
+            height: 40px;
+            transition: all 0.3s ease;
+            font-family: 'Josefin Sans', sans-serif;
+        }
+        .nav-search-input:focus { 
+            border-color: #00ccff; 
+            outline: none;
+            box-shadow: 0 0 12px rgba(0,204,255,0.25);
+            background: #000000;
+        }
+        .nav-search-input::placeholder { color: rgba(255,255,255,0.35); font-size: 13px; }
+        .nav-search-btn {
+            position: absolute;
+            right: 3px;
+            top: 3px;
+            background: linear-gradient(45deg, #ff0000, #0066ff);
+            border: none;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+            font-size: 13px;
+        }
+        .nav-search-btn:hover { background: linear-gradient(45deg, #ff3333, #3388ff); }
+        .nav-search-btn:active { transform: scale(0.92); }
+        
+        /* Mobile: hide brand subtitle, shrink logo */
+        @media (max-width: 576px) {
+            .brand-subtitle { display: none; }
+            .brand-text { font-size: 1rem; }
+            .logo-img { height: 34px; width: 34px; margin-right: 6px; }
+            .nav-search-input { font-size: 13px; padding: 8px 38px 8px 14px; height: 38px; }
+            .nav-search-btn { width: 32px; height: 32px; font-size: 12px; }
+            .navbar-content { padding: 0 10px; gap: 6px; }
+        }
+        
+        .menu-section { position: relative; flex-shrink: 0; }
         .menu-button {
             background: rgba(0,204,255,0.15);
             border: 2px solid var(--accent);
             border-radius: 12px;
-            padding: 10px 12px;
+            padding: 8px 10px;
             cursor: pointer;
             transition: all 0.3s ease;
         }
         .menu-button:hover { background: rgba(0,204,255,0.25); transform: scale(1.05); }
-        .menu-lines div { width: 22px; height: 2px; background: #00ccff; margin: 4px 0; border-radius: 2px; }
+        .menu-lines div { width: 20px; height: 2px; background: #00ccff; margin: 3px 0; border-radius: 2px; }
         
         .main-container {
             width: 100%; max-width: 100%; margin: 0 auto;
@@ -138,58 +209,50 @@
             .main-container { max-width: 1200px; padding: 8px 12px 20px; }
         }
         
-        .search-container { margin: 8px 12px 12px; position: relative; }
-        @media (min-width: 768px) { .search-container { margin: 8px 0 12px; } }
-        .search-box {
-            background: #0a0a0a; border: 2px solid #1a1a1a; border-radius: 50px;
-            padding: 12px 20px; color: white; font-size: 16px; width: 100%;
-            height: 50px; transition: all 0.3s ease; padding-right: 55px;
-        }
-        .search-box:focus { 
-            border-color: #00ccff; outline: none;
-            box-shadow: 0 0 15px rgba(0,204,255,0.3); background: #000000;
-        }
-        .search-box::placeholder { color: rgba(255,255,255,0.4); }
-        .search-btn {
-            position: absolute; right: 5px; top: 5px;
-            background: linear-gradient(45deg, #ff0000, #0066ff);
-            border: none; border-radius: 50px; width: 42px; height: 42px;
-            color: white; cursor: pointer; display: flex;
-            align-items: center; justify-content: center; transition: transform 0.2s;
-        }
-        .search-btn:hover { background: linear-gradient(45deg, #ff3333, #3388ff); }
-        .search-btn:active { transform: scale(0.95); }
-        
-        /* ========== MINIMAL TRENDING TITLES ONLY ========== */
+        /* ========== TRENDING BUTTON CHIPS WITH FIRE ICON ========== */
         .trending-section {
-            margin: 6px 12px;
-            padding: 8px 10px;
+            margin: 8px 12px;
+            padding: 10px 12px;
             background: #0a0a0a;
             border: 1px solid #1a1a1a;
-            border-radius: 6px;
+            border-radius: 8px;
         }
-        @media (min-width: 768px) { .trending-section { margin: 6px 0; } }
+        @media (min-width: 768px) { .trending-section { margin: 8px 0; } }
         .trending-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 8px;
+            gap: 6px;
             align-items: center;
         }
-        .trending-item {
-            font-size: 0.68rem;
-            color: #aaa;
+        .trending-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #000;
+            border: 1px solid rgba(255,100,0,0.3);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 0.72rem;
+            color: #ddd;
             cursor: pointer;
-            transition: color 0.2s;
+            transition: all 0.25s ease;
+            text-decoration: none;
             white-space: nowrap;
-            line-height: 1.4;
-            padding: 2px 0;
+            font-family: 'Josefin Sans', sans-serif;
+            font-weight: 600;
         }
-        .trending-item:hover { color: var(--accent); }
-        .trending-sep {
-            color: #333;
-            font-size: 0.6rem;
-            user-select: none;
+        .trending-chip i {
+            color: #ff6600;
+            font-size: 0.65rem;
         }
+        .trending-chip:hover {
+            background: rgba(255,100,0,0.1);
+            border-color: #ff6600;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255,100,0,0.2);
+        }
+        .trending-chip:active { transform: scale(0.96); }
 
         /* ========== SEO HERO BANNER ========== */
         .seo-search-hero {
@@ -277,11 +340,6 @@
         .seo-search-content p { font-size: 0.85rem; color: #c8d2dc; margin-bottom: 10px; }
         .seo-search-content ul { padding-left: 18px; margin-bottom: 12px; }
         .seo-search-content li { font-size: 0.82rem; color: #b8c4d0; margin-bottom: 6px; }
-        .seo-search-content .kw-badge {
-            display: inline-block; background: #000;
-            border: 1px solid rgba(0,204,255,0.3); border-radius: 16px;
-            padding: 3px 10px; font-size: 0.7rem; margin: 3px 3px; color: var(--accent);
-        }
 
         /* ========== TUTORIALS ========== */
         .tutorial-section {
@@ -311,36 +369,21 @@
         .tutorial-card .ratio { border-radius: 4px; overflow: hidden; border: 1px solid #1a1a1a; }
         .tutorial-card p { font-size: 0.75rem; color: #a0b0c0; margin-top: 8px; line-height: 1.5; }
 
-        /* ========== REDESIGNED IMDB: POSTER WITH FULL OVERLAY ========== */
+        /* ========== IMDB: POSTER WITH FULL OVERLAY ========== */
         .imdb-info-container {
             background: #0a0a0a; border: 1px solid #1a1a1a;
             padding: 16px; margin: 10px 0; width: 100%;
             animation: slideDown 0.5s ease;
         }
-        
-        .imdb-layout {
-            display: flex; flex-direction: column; gap: 16px;
-        }
-        @media (min-width: 600px) {
-            .imdb-layout { flex-direction: row; align-items: flex-start; }
-        }
-        
-        .imdb-poster-col {
-            flex-shrink: 0; width: 100%; max-width: 240px; margin: 0 auto;
-        }
-        @media (min-width: 600px) {
-            .imdb-poster-col { width: 240px; margin: 0; }
-        }
-        
+        .imdb-layout { display: flex; flex-direction: column; gap: 16px; }
+        @media (min-width: 600px) { .imdb-layout { flex-direction: row; align-items: flex-start; } }
+        .imdb-poster-col { flex-shrink: 0; width: 100%; max-width: 240px; margin: 0 auto; }
+        @media (min-width: 600px) { .imdb-poster-col { width: 240px; margin: 0; } }
         .imdb-poster-wrap {
             position: relative; border-radius: 6px; overflow: hidden;
             border: 1px solid #1a1a1a; background: #000;
         }
-        .imdb-poster {
-            width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block;
-        }
-        
-        /* Full metadata overlay on poster */
+        .imdb-poster { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
         .imdb-poster-overlay {
             position: absolute; bottom: 0; left: 0; right: 0;
             background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 60%, transparent 100%);
@@ -359,17 +402,13 @@
             margin-bottom: 4px;
         }
         .imdb-overlay-rating i { font-size: 0.7rem; }
-        .imdb-overlay-genres {
-            display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px;
-        }
+        .imdb-overlay-genres { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
         .imdb-overlay-genre {
             font-size: 0.55rem; background: rgba(0,204,255,0.15);
             color: var(--accent); padding: 1px 6px; border-radius: 8px;
             border: 1px solid rgba(0,204,255,0.2);
         }
-        
         .imdb-right-col { flex: 1; min-width: 0; }
-        
         .imdb-title {
             font-size: 22px; font-weight: 800; color: #fff;
             margin-bottom: 4px; line-height: 1.2;
@@ -381,8 +420,6 @@
             font-size: 13px; font-weight: 600; margin-bottom: 12px;
             border: 1px solid rgba(245,197,24,0.3);
         }
-        
-        /* Standalone Trailer */
         .imdb-trailer-box {
             margin-top: 12px; border-radius: 6px; overflow: hidden;
             border: 1px solid #1a1a1a;
@@ -392,8 +429,6 @@
             letter-spacing: 0.5px; padding: 6px 10px; background: #000;
             border-bottom: 1px solid #1a1a1a;
         }
-        
-        /* Standalone Synopsis */
         .imdb-synopsis {
             background: #000; padding: 12px; border-radius: 4px;
             margin-top: 12px; border-left: 3px solid var(--imdb-gold);
@@ -404,14 +439,10 @@
             margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;
         }
         .imdb-synopsis-text { font-size: 13px; line-height: 1.6; color: #bbb; }
-        
         .imdb-loading { text-align: center; padding: 30px; color: var(--imdb-gold); background: #0a0a0a; }
         .imdb-loading .spinner { border-color: #1a1a1a; border-top-color: var(--imdb-gold); }
         
-        #resultsContainer { 
-            display: flex; flex-direction: column; gap: 0; margin: 0; 
-            width: 100%; background: #000000;
-        }
+        #resultsContainer { display: flex; flex-direction: column; gap: 0; margin: 0; width: 100%; background: #000000; }
         .result-card {
             background: #000000; border-bottom: 1px solid #1a1a1a;
             padding: 16px 12px; width: 100%; box-shadow: none;
@@ -420,14 +451,8 @@
         @media (min-width: 768px) { .result-card { padding: 16px; } }
         .result-card:first-child { border-top: 1px solid #1a1a1a; }
         .result-card:hover { background: #0a0a0a; position: relative; z-index: 10; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .result-thumbnail-top {
-            width: 100%; aspect-ratio: 16/9; overflow: hidden;
-            margin-bottom: 12px; background: #0a0a0a;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .result-thumbnail-top { width: 100%; aspect-ratio: 16/9; overflow: hidden; margin-bottom: 12px; background: #0a0a0a; }
         .thumbnail-container { width: 100%; height: 100%; position: relative; cursor: pointer; }
         .thumbnail-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
         .thumbnail-container:hover img { transform: scale(1.05); }
@@ -449,10 +474,7 @@
             border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 2;
             background: var(--primary); color: white;
         }
-        .result-title { 
-            font-size: 18px; font-weight: 700; color: #00ccff; 
-            margin-bottom: 10px; word-break: break-word;
-        }
+        .result-title { font-size: 18px; font-weight: 700; color: #00ccff; margin-bottom: 10px; word-break: break-word; }
         .result-post-content {
             background: #0a0a0a; border: 1px solid #1a1a1a; padding: 12px; 
             margin: 10px 0; font-size: 14px; position: relative; line-height: 1.6;
@@ -486,10 +508,7 @@
             display: none; background: #0a0a0a; border: 1px solid #1a1a1a;
             padding: 10px; margin-top: 6px; border-radius: 4px; animation: slideDown 0.3s ease;
         }
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         .action-btn-wrap { display: flex; flex-direction: column; flex: 1; }
         .quality-option-2click {
             padding: 10px 12px; border-radius: 4px; color: white; font-weight: 600;
@@ -538,10 +557,7 @@
             border: 2px solid #1a1a1a; max-width: 350px; width: 90%;
             animation: slideUp 0.5s ease;
         }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
         .redirect-content i { font-size: 60px; color: #00ccff; margin-bottom: 20px; animation: bounce 1s infinite; }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         .redirect-timer { font-size: 48px; font-weight: 800; color: #00ccff; margin: 20px 0; }
@@ -577,15 +593,23 @@
 </head>
 <body>
 
+<!-- ========== NAVBAR WITH SEARCH INTEGRATED ========== -->
 <nav class="top-navbar">
     <div class="navbar-content">
         <a href="/" class="logo-section">
             <img src="https://i.ibb.co/YBJXssx1/ic-launcher.png" alt="SK4FiLM Logo" class="logo-img">
             <div class="brand-content">
                 <div class="brand-text">SK4FiLM</div>
-                <div class="brand-subtitle">1 Million+ Movies Available</div>
+                <div class="brand-subtitle">1 Million+ Movies</div>
             </div>
         </a>
+        
+        <!-- SEARCH BAR IN NAVBAR -->
+        <div class="nav-search-wrap">
+            <input type="text" id="searchInput" class="nav-search-input" placeholder="Search movies... (e.g., Animal 2023)" aria-label="Search movies">
+            <button class="nav-search-btn" id="searchButton" aria-label="Search"><i class="fas fa-search"></i></button>
+        </div>
+        
         <div class="menu-section">
             <button class="menu-button" onclick="toggleMenu()" id="menuToggleBtn" aria-label="Menu">
                 <div class="menu-lines"><div></div><div></div><div></div></div>
@@ -618,16 +642,10 @@
         <div id="adTopMobile"><script type="text/javascript">atOptions={'key':'c628de75b51e4c70d2f3bebebbaaf335','format':'iframe','height':50,'width':320,'params':{}};</script><script type="text/javascript" src="//marksdespitelinear.com/c628de75b51e4c70d2f3bebebbaaf335/invoke.js"></script></div>
     </div>
 
-    <!-- Search Section -->
-    <div class="search-container">
-        <input type="text" id="searchInput" class="search-box" placeholder="Search from 1M+ movies... (e.g., Animal 2023, Jawan)" aria-label="Search movies">
-        <button class="search-btn" id="searchButton" aria-label="Search"><i class="fas fa-search"></i></button>
-    </div>
-
-    <!-- ========== MINIMAL TRENDING: 6 TITLES ONLY, NO HEADER ========== -->
+    <!-- ========== TRENDING: BUTTON CHIPS WITH FIRE ICON ========== -->
     <div class="trending-section" id="trendingSection">
         <div class="trending-list" id="trendingList">
-            <span style="font-size:0.68rem;color:#555;">Loading...</span>
+            <span style="font-size:0.72rem;color:#555;padding:5px 12px;">Loading trending...</span>
         </div>
     </div>
 
@@ -778,7 +796,7 @@ let hasUserSeenRedirect = localStorage.getItem(REDIRECT_KEY) === 'true';
 let currentQuery = '', currentPage = 1, redirectTimeout = null, redirectCountdown = 3, pendingTelegramLink = '';
 const searchCache = new Map(), imdbCache = new Map();
 
-// ========== MINIMAL TRENDING: 6 TITLES ONLY ==========
+// ========== TRENDING: 6 BUTTON CHIPS WITH FIRE ICON ==========
 async function loadTrendingMovies() {
     const list = document.getElementById('trendingList');
     if (!list) return;
@@ -788,18 +806,17 @@ async function loadTrendingMovies() {
         if (data.Response === 'True' && data.Search && data.Search.length > 0) {
             const trending = data.Search.slice(0, 6);
             let html = '';
-            trending.forEach((movie, i) => {
+            trending.forEach(movie => {
                 const safeTitle = escapeHtml(movie.Title).replace(/'/g, "\\'");
-                html += `<span class="trending-item" onclick="quickSearch('${safeTitle} ${movie.Year}')">${escapeHtml(movie.Title)}</span>`;
-                if (i < trending.length - 1) html += `<span class="trending-sep">•</span>`;
+                html += `<span class="trending-chip" onclick="quickSearch('${safeTitle} ${movie.Year}')"><i class="fas fa-fire"></i>${escapeHtml(movie.Title)}</span>`;
             });
             list.innerHTML = html;
         } else {
-            list.innerHTML = '<span style="font-size:0.68rem;color:#555;">No trending data available</span>';
+            list.innerHTML = '<span style="font-size:0.72rem;color:#555;padding:5px 12px;">No trending data available</span>';
         }
     } catch (error) {
         console.error('Trending error:', error);
-        list.innerHTML = '<span style="font-size:0.68rem;color:#555;">Trending unavailable</span>';
+        list.innerHTML = '<span style="font-size:0.72rem;color:#555;padding:5px 12px;">Trending unavailable</span>';
     }
 }
 window.addEventListener('DOMContentLoaded', loadTrendingMovies);
@@ -862,7 +879,6 @@ async function fetchIMDbInfo(movieTitle, movieYear = '') {
 // ========== RENDER IMDB WITH FULL POSTER OVERLAY ==========
 function renderIMDbInfo(imdbData) {
     if (!imdbData) return '';
-    
     const rating = imdbData.imdbRating !== 'N/A' ? imdbData.imdbRating : 'N/A';
     const votes = imdbData.imdbVotes !== 'N/A' ? parseInt(imdbData.imdbVotes).toLocaleString() : 'N/A';
     const runtime = imdbData.Runtime !== 'N/A' ? imdbData.Runtime : 'N/A';
@@ -877,10 +893,8 @@ function renderIMDbInfo(imdbData) {
     const poster = imdbData.Poster !== 'N/A' ? imdbData.Poster : '';
     const type = imdbData.Type || 'movie';
     const country = imdbData.Country !== 'N/A' ? imdbData.Country : 'N/A';
-    
     const trailerEmbedUrl = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(title + ' ' + year + ' official trailer hindi')}`;
     
-    // Build overlay rows
     const overlayRows = [
         { label: 'Runtime', value: runtime },
         { label: 'Rated', value: rated },
@@ -893,15 +907,12 @@ function renderIMDbInfo(imdbData) {
     ];
     
     let overlayHtml = '';
-    // Rating first
     overlayHtml += `<div class="imdb-overlay-rating"><i class="fas fa-star"></i> ${rating}<span style="font-size:0.6rem;color:#888;font-weight:400;">/10</span></div>`;
-    // Meta rows
     overlayRows.forEach(row => {
         if (row.value !== 'N/A') {
             overlayHtml += `<div class="imdb-overlay-row"><span class="imdb-overlay-label">${row.label}</span><span class="imdb-overlay-value">${escapeHtml(row.value)}</span></div>`;
         }
     });
-    // Genres
     if (genres.length > 0 && genres[0] !== 'N/A') {
         overlayHtml += '<div class="imdb-overlay-genres">';
         genres.forEach(g => { overlayHtml += `<span class="imdb-overlay-genre">${g}</span>`; });
@@ -909,8 +920,6 @@ function renderIMDbInfo(imdbData) {
     }
     
     let html = '<div class="imdb-info-container"><div class="imdb-layout">';
-    
-    // LEFT: Poster with full overlay
     html += '<div class="imdb-poster-col"><div class="imdb-poster-wrap">';
     if (poster && poster !== 'N/A') {
         html += `<img src="${poster}" alt="${escapeHtml(title)}" class="imdb-poster" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;background:#000;min-height:360px;width:100%;aspect-ratio:2/3;\\'><i class=\\'fas fa-film\\' style=\\'font-size:40px;color:#333;\\'></i></div>';">`;
@@ -918,27 +927,15 @@ function renderIMDbInfo(imdbData) {
         html += `<div style="display:flex;align-items:center;justify-content:center;background:#000;min-height:360px;width:100%;aspect-ratio:2/3;"><i class="fas fa-film" style="font-size:40px;color:#333;"></i></div>`;
     }
     html += `<div class="imdb-poster-overlay">${overlayHtml}</div>`;
-    html += '</div></div>'; // end poster-wrap, poster-col
+    html += '</div></div>';
     
-    // RIGHT: Title + Year + Trailer + Synopsis
     html += '<div class="imdb-right-col">';
     html += `<h2 class="imdb-title">${escapeHtml(title)}</h2>`;
     html += `<span class="imdb-year-badge"><i class="far fa-calendar-alt me-1"></i>${year}</span>`;
-    
-    // Standalone Trailer
-    html += `<div class="imdb-trailer-box">`;
-    html += `<div class="imdb-trailer-label"><i class="fab fa-youtube me-1"></i> Official Trailer</div>`;
-    html += `<div class="ratio ratio-16x9"><iframe src="${trailerEmbedUrl}" allowfullscreen loading="lazy" style="border:none;"></iframe></div>`;
-    html += `</div>`;
-    
-    // Standalone Synopsis
-    html += '<div class="imdb-synopsis">';
-    html += '<div class="imdb-synopsis-title"><i class="fas fa-book-open me-2"></i>Short Story / Synopsis</div>';
-    html += `<div class="imdb-synopsis-text">${plot}</div>`;
-    html += '</div>';
-    
-    html += '</div>'; // end right-col
-    html += '</div></div>'; // end layout, container
+    html += `<div class="imdb-trailer-box"><div class="imdb-trailer-label"><i class="fab fa-youtube me-1"></i> Official Trailer</div><div class="ratio ratio-16x9"><iframe src="${trailerEmbedUrl}" allowfullscreen loading="lazy" style="border:none;"></iframe></div></div>`;
+    html += '<div class="imdb-synopsis"><div class="imdb-synopsis-title"><i class="fas fa-book-open me-2"></i>Short Story / Synopsis</div>';
+    html += `<div class="imdb-synopsis-text">${plot}</div></div>`;
+    html += '</div></div></div>';
     return html;
 }
 
@@ -1143,6 +1140,7 @@ function renderPagination(pag) {
 window.changePage = function(page) { if (page > 0) { performSearchWithPopup(page); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
 function closeRedirect() { if (redirectTimeout) { clearInterval(redirectTimeout); redirectTimeout = null; } const ro = document.getElementById('redirectOverlay'); if (ro) ro.classList.remove('active'); pendingTelegramLink = ''; }
 
+// Event Listeners - now targeting navbar search elements
 const searchButton = document.getElementById('searchButton'), searchInput = document.getElementById('searchInput');
 if (searchButton) { searchButton.addEventListener('click', e => { e.preventDefault(); performSearchWithPopup(1); }); searchButton.addEventListener('touchend', e => { e.preventDefault(); performSearchWithPopup(1); }); }
 if (searchInput) { searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') { e.preventDefault(); performSearchWithPopup(1); } }); searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') { searchInput.value = ''; searchInput.blur(); } }); }
