@@ -46,6 +46,17 @@
         :root{--primary:#ff0000;--secondary:#0066ff;--accent:#00ccff;--bg-dark:#000;--card-bg:#000;--card-border:#1a1a1a;--imdb-gold:#f5c518}
         html,body{width:100%;overflow-x:hidden;position:relative}
         body{font-family:'Josefin Sans',sans-serif;background:#000;color:#f8f9fa;min-height:100vh;padding-top:70px;font-size:16px;-webkit-font-smoothing:antialiased}
+        
+        /* Ad Popup Modal Styles */
+        #adPopupOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);z-index:100000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+        #adPopupOverlay.active{display:flex}
+        .ad-popup-container{position:relative;background:#000;border:1px solid #1a1a1a;border-radius:8px;padding:20px;max-width:95vw;max-height:95vh;overflow:auto;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(0,204,255,.15)}
+        .ad-popup-close{position:absolute;top:-15px;right:-15px;width:36px;height:36px;background:#ff0000;border:2px solid #fff;border-radius:50%;color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:100001;transition:transform .2s;line-height:1}
+        .ad-popup-close:hover{transform:scale(1.1);background:#cc0000}
+        .ad-popup-close.visible{display:flex}
+        .ad-popup-timer{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.8);border:1px solid var(--accent);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:14px;z-index:100001;font-family:'Montserrat',sans-serif}
+        #adPopupContent{min-width:300px;min-height:250px;display:flex;align-items:center;justify-content:center}
+
         .top-navbar{background:#000;backdrop-filter:blur(10px);position:fixed;top:0;left:0;right:0;height:70px;z-index:9999;box-shadow:0 2px 15px rgba(0,0,0,.8);display:flex;align-items:center;border-bottom:2px solid var(--accent)}
         .navbar-content{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1200px;margin:0 auto;padding:0 15px;height:100%;gap:10px}
         .logo-section{display:flex;align-items:center;text-decoration:none;color:white;flex-shrink:0}
@@ -202,6 +213,16 @@
     </style>
 </head>
 <body>
+
+<!-- Ad Popup Modal -->
+<div id="adPopupOverlay">
+    <div class="ad-popup-container">
+        <button class="ad-popup-close" id="adPopupClose" onclick="closeAdPopup()">✕</button>
+        <div class="ad-popup-timer" id="adPopupTimer">10</div>
+        <div id="adPopupContent"></div>
+    </div>
+</div>
+
 <nav class="top-navbar">
     <div class="navbar-content">
         <a href="/" class="logo-section">
@@ -288,6 +309,62 @@
 <div id="smartlinkContainer"></div>
 <div class="toast" id="toast"></div>
 <script>
+// ========== AD POPUP ==========
+let adPopupTimer=null;
+const AD_POPUP_KEY='sk4film_ad_popup_shown';
+
+function showAdPopup(){
+    const overlay=document.getElementById('adPopupOverlay');
+    const content=document.getElementById('adPopupContent');
+    const closeBtn=document.getElementById('adPopupClose');
+    const timerEl=document.getElementById('adPopupTimer');
+    if(!overlay||!content)return;
+    
+    // Reset state
+    content.innerHTML='';
+    closeBtn.classList.remove('visible');
+    timerEl.style.display='flex';
+    timerEl.textContent='10';
+    overlay.classList.add('active');
+    document.body.style.overflow='hidden';
+    
+    // Inject ad script
+    content.innerHTML='<div id="container-a91ad92b5ff942f52b29d220333b7bbc"></div>';
+    const s=document.createElement('script');
+    s.async=true;
+    s.fetchPriority='high';
+    s.setAttribute('data-cfasync','false');
+    s.src='https://bellnewyork.org/21/a91ad92b5ff942f52b29d220333b7bbc';
+    content.appendChild(s);
+    
+    // Start countdown
+    let count=10;
+    if(adPopupTimer)clearInterval(adPopupTimer);
+    adPopupTimer=setInterval(()=>{
+        count--;
+        if(timerEl)timerEl.textContent=count;
+        if(count<=0){
+            clearInterval(adPopupTimer);
+            adPopupTimer=null;
+            if(timerEl)timerEl.style.display='none';
+            if(closeBtn)closeBtn.classList.add('visible');
+        }
+    },1000);
+}
+
+function closeAdPopup(){
+    const overlay=document.getElementById('adPopupOverlay');
+    if(overlay)overlay.classList.remove('active');
+    document.body.style.overflow='';
+    if(adPopupTimer){clearInterval(adPopupTimer);adPopupTimer=null}
+    localStorage.setItem(AD_POPUP_KEY,'true');
+}
+
+function triggerAdPopupIfNew(){
+    if(localStorage.getItem(AD_POPUP_KEY)==='true')return;
+    showAdPopup();
+}
+
 // ========== MENU ==========
 function toggleMenu(){const d=document.getElementById('menuDropdown');if(!d)return;d.style.display=d.style.display==='block'?'none':'block';if(d.style.display==='block')d.style.animation='slideUp .3s ease'}
 document.addEventListener('click',function(e){const b=document.getElementById('menuToggleBtn'),d=document.getElementById('menuDropdown');if(b&&d&&!b.contains(e.target)&&!d.contains(e.target))d.style.display='none'});
@@ -368,7 +445,6 @@ function renderIMDbInfo(d){
     h+=`<h2 class="imdb-title">${escapeHtml(title)}</h2>`;
     h+=`<span class="imdb-year-badge"><i class="far fa-calendar-alt me-1"></i>${year}</span>`;
     
-    // Synopsis only (trailer removed)
     h+='<div class="imdb-synopsis"><div class="imdb-synopsis-title"><i class="fas fa-book-open me-2"></i>Short Story / Synopsis</div>';
     h+=`<div class="imdb-synopsis-text">${plot}</div></div>`;
     h+='</div></div></div>';
@@ -384,6 +460,9 @@ function getValidSearchQuery(){const s=document.getElementById('searchInput');re
 function triggerBackgroundSmartlink(){try{const l=document.createElement('a');l.href=SMARTLINK_LINK;l.target='_blank';l.rel='noopener noreferrer';l.style.display='none';document.body.appendChild(l);l.click();document.body.removeChild(l);const sc=document.getElementById('smartlinkContainer');if(sc){const f=document.createElement('iframe');f.src=SMARTLINK_LINK;f.style.cssText='width:0;height:0;border:none;opacity:0;position:absolute;pointer-events:none';sc.innerHTML='';sc.appendChild(f)}}catch(e){console.error('Smartlink error:',e)}}
 
 async function performSearchWithPopup(page=1){
+    // Trigger ad popup on search if not shown yet
+    triggerAdPopupIfNew();
+    
     const rc=document.getElementById('resultsContainer'),ri=document.getElementById('resultsInfo'),pc=document.getElementById('paginationContainer'),ic=document.getElementById('imdbInfoContainer');
     let q=getValidSearchQuery();
     if(!q){if(rc)rc.innerHTML='<div class="error-state"><i class="fas fa-search fa-3x mb-3" style="color:#00ccff"></i><h4>Enter a search term</h4><p>Example: Animal 2023, Jawan</p></div>';if(ri)ri.style.display='none';if(pc)pc.innerHTML='';if(ic)ic.innerHTML='';return}
@@ -447,11 +526,17 @@ function closeRedirect(){if(redirectTimeout){clearInterval(redirectTimeout);redi
 const sb=document.getElementById('searchButton'),si=document.getElementById('searchInput');
 if(sb){sb.addEventListener('click',e=>{e.preventDefault();performSearchWithPopup(1)});sb.addEventListener('touchend',e=>{e.preventDefault();performSearchWithPopup(1)})}
 if(si){si.addEventListener('keypress',e=>{if(e.key==='Enter'){e.preventDefault();performSearchWithPopup(1)}});si.addEventListener('keydown',e=>{if(e.key==='Escape'){si.value='';si.blur()}})}
-window.addEventListener('load',()=>{const p=new URLSearchParams(window.location.search),q=p.get('query'),pg=parseInt(p.get('page'))||1;if(q&&si){si.value=q;performSearchWithPopup(pg)}});
+
+// Trigger ad popup on page load
+window.addEventListener('load',()=>{
+    const p=new URLSearchParams(window.location.search),q=p.get('query'),pg=parseInt(p.get('page'))||1;
+    if(q&&si){si.value=q;performSearchWithPopup(pg)}
+    else{triggerAdPopupIfNew()}
+});
 window.addEventListener('popstate',()=>{const p=new URLSearchParams(window.location.search),q=p.get('query'),pg=parseInt(p.get('page'))||1;if(q&&si){si.value=q;performSearchWithPopup(pg)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.action-buttons-container')&&!e.target.closest('.quality-dropdown'))document.querySelectorAll('.quality-dropdown').forEach(d=>{d.style.display='none'})});
 
-window.triggerAdLink=triggerAdLink;window.toggleDownload=toggleDownload;window.toggleWatch=toggleWatch;window.handleQualityClick=handleQualityClick;window.closeRedirect=closeRedirect;window.togglePostContent=togglePostContent;window.performSearchWithPopup=performSearchWithPopup;window.toggleMenu=toggleMenu;
+window.triggerAdLink=triggerAdLink;window.toggleDownload=toggleDownload;window.toggleWatch=toggleWatch;window.handleQualityClick=handleQualityClick;window.closeRedirect=closeRedirect;window.togglePostContent=togglePostContent;window.performSearchWithPopup=performSearchWithPopup;window.toggleMenu=toggleMenu;window.closeAdPopup=closeAdPopup;
 </script>
 <script async src="https://res.oa.opera.com/x/oa.js"></script><ins class="adsbyopera" style="display:inline-block" data-adx-slot="s16059772934080"></ins><script>(adsbyopera=window.adsbyopera||[]).push({})</script>
 </body>
